@@ -214,6 +214,9 @@ select{background:var(--panel);border:1px solid var(--line);border-radius:6px;pa
 .klmain{display:flex;align-items:center;gap:8px;padding:2px 0 4px;cursor:pointer}
 .marow.kl .kln{flex:1;min-width:0;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .klpre{width:48px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:4px 5px;color:inherit;font:inherit;font-size:12px}
+.marow input[type=time]{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:3px 3px;color:inherit;font:inherit;font-size:11.5px;width:74px;min-width:0;flex:none}
+.marow.ses select{width:54px;flex:none}.sesbox .marow.kl2 .kln{flex:none;font-size:12px;margin-right:2px}.sesbox .marow.kl2 .btn{padding:3px 8px;font-size:12px;margin-left:auto}
+.sesbox .note{font-size:11px;color:var(--muted);margin-top:4px}
 .marow.kl2{flex-wrap:wrap}.klchk{display:inline-flex!important;padding:2px 4px!important;gap:5px!important;font-size:12px}
 .indf{display:grid;gap:8px}.indf label{display:grid;gap:3px;font-size:12px;color:var(--muted)}
 .indf select,.indf input{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 8px;color:var(--fg);font:inherit;min-width:0}
@@ -515,9 +518,7 @@ body[data-view="landing"]{padding-block:0}
         <div class="setgrid" id="setCandles"></div>
         <div class="mh">Chart</div>
         <div class="setgrid" id="setChart"></div>
-        <label class="opt chk"><input type="checkbox" id="setSess"> Show trading sessions and day breaks</label>
-        <div class="setrow"><span>Sessions</span><select data-ak="sm"><option value="auto">By market</option><option value="in">India (NSE 9:15–15:30)</option><option value="us">US (pre, regular, after)</option><option value="gl">Asia / London / New York</option></select></div>
-        <div class="setrow"><span>Day break at</span><select data-ak="bz"><option value="auto">Market default</option><option value="UTC">00:00 UTC (05:30 IST)</option><option value="Asia/Kolkata">00:00 India (IST)</option><option value="America/New_York">00:00 New York</option></select></div>
+        <button class="opt" id="setSesGo" title="Sessions and day breaks are now an indicator with their own colours">Trading sessions and day breaks: open in Indicators</button>
         <div class="mh">Cursor line</div>
         <div class="setgrid" id="setCursor"></div>
         <label class="opt chk"><input type="checkbox" id="setGH"> Horizontal grid lines</label>
@@ -802,7 +803,7 @@ const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','De
 const DAY=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 
 /* ---------- state ---------- */
-const S={hideInd:(()=>{try{return localStorage.getItem('tickline-hideind')==='1'}catch(e){return false}})(),sym:'AAPL',tf:'1h',sec:3600,type:'candles',ind:{vol:true,sma:true,ema:false,bb:false,rsi:false,macd:false},
+const S={hideInd:(()=>{try{return localStorage.getItem('tickline-hideind')==='1'}catch(e){return false}})(),sym:'AAPL',tf:'1h',sec:3600,type:'candles',ind:{vol:true,sma:false,ema:false,bb:false,rsi:false,macd:false},
   tool:'cursor',magnet:true,data:[],ha:[],I:{},off:0,barW:9,mx:-1,my:-1,sel:-1,pend:null,measure:null};
 S.indHide=(()=>{try{return JSON.parse(localStorage.getItem('tickline-indhide')||'{}')||{}}catch(e){return{}}})();
 const ON=new Proxy({},{get:(_,k)=>!S.hideInd&&!!S.ind[k]&&!S.indHide[k]}); // indicator flags as the chart sees them (all off while indicators are hidden)
@@ -1003,8 +1004,7 @@ if(typeof APP!=='object'||Array.isArray(APP))APP={};
 const VS={lo:0,hi:0,key:'',t:0};
 let swapping=false;
 let LSYNC={tf:true,sym:false};try{Object.assign(LSYNC,JSON.parse(localStorage.getItem('tickline-lsync')||'{}'))}catch(e){}
-let SESS=false;try{SESS=localStorage.getItem('tickline-sess')==='1'}catch(e){}
-/* trading sessions: shaded by market hours, with day separators */
+/* ---------- trading sessions and day breaks: an indicator of its own (Indicators > Sessions and day breaks) ---------- */
 const TZF={};
 function tzOff(tz,t){ // minutes east of UTC at time t, cached per hour
   const k=tz+Math.floor(t/3600),c=TZF[k];if(c!==undefined)return c;
@@ -1012,33 +1012,64 @@ function tzOff(tz,t){ // minutes east of UTC at time t, cached per hour
   const p={};f.formatToParts(new Date(t*1000)).forEach(x=>p[x.type]=+x.value);
   const loc=Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute)/60000;return TZF[k]=Math.round(loc-t/60);
 }
-function sessionDefs(){
-  const x=(BY[S.sym]||{}).x||'',m=APP.sm||'auto';
-  if(m==='in'||m==='auto'&&/^(NSE|BSE|NFO|BFO)$/.test(x))return{tz:'Asia/Kolkata',z:[['Closed',0,555,'#8a8f99',.10],['NSE',555,930,'#2f9e6e',.05],['Closed',930,1440,'#8a8f99',.10]]};
-  if(m==='us'||m==='auto'&&(x==='NASDAQ'||x==='NYSE'||x==='AMEX'))return{tz:'America/New_York',z:[['Closed',0,240,'#8a8f99',.10],['Pre-market',240,570,'#e09f3e',.07],['US regular',570,960,'#2f9e6e',.05],['After-hours',960,1200,'#8b5cf6',.07],['Closed',1200,1440,'#8a8f99',.10]]};
-  return{tz:'UTC',z:[['Asia',0,540,'#4aa3df',.07],['London',420,960,'#e09f3e',.07],['New York',780,1320,'#2f9e6e',.07]]};
+// presets: [id, name, start minute, end minute (may wrap past midnight), colour, shade opacity], times in the preset's time zone
+const SESP={
+  in:{n:'India (NSE)',tzn:'India time (IST)',tz:'Asia/Kolkata',z:[['pre','Pre-open',540,555,'#e09f3e',.08],['nse','NSE session',555,930,'#2f9e6e',.05],['closed','Closed',930,540,'#8a8f99',.10]]},
+  us:{n:'US stocks',tzn:'New York time',tz:'America/New_York',z:[['pre','Pre-market',240,570,'#e09f3e',.07],['reg','Regular',570,960,'#2f9e6e',.05],['post','After-hours',960,1200,'#8b5cf6',.07],['closed','Closed',1200,240,'#8a8f99',.10]]},
+  gl:{n:'Asia / London / New York',tzn:'UTC',tz:'UTC',z:[['asia','Asia',0,540,'#4aa3df',.07],['ldn','London',420,960,'#e09f3e',.07],['ny','New York',780,1320,'#2f9e6e',.07]]}};
+const SESTZ=[['auto','Market default'],['UTC','00:00 UTC (05:30 IST)'],['Asia/Kolkata','00:00 India (IST)'],['America/New_York','00:00 New York'],['Europe/London','00:00 London']];
+const SESDEF=()=>({on:false,hide:false,preset:'auto',shade:true,strip:true,labels:true,z:{},brk:{on:true,tz:'auto',color:'',style:'dashed',w:1,labels:true}});
+function sesSan(v){
+  const d=SESDEF();if(!v||typeof v!=='object')return d;
+  d.on=!!v.on;d.hide=!!v.hide;if(['auto','in','us','gl'].includes(v.preset))d.preset=v.preset;
+  ['shade','strip','labels'].forEach(k=>{if(v[k]===false)d[k]=false});
+  const hex=c=>/^#[0-9a-f]{6}$/i.test(c),mins=x=>Number.isInteger(x)&&x>=0&&x<1440;
+  if(v.z&&typeof v.z==='object')for(const key in v.z){const[pk,id]=key.split(':'),P=SESP[pk];if(!P||!P.z.some(z=>z[0]===id))continue;
+    const o=v.z[key]||{},r={};if(o.on===false)r.on=false;if(hex(o.c))r.c=o.c;if(+o.a>0&&+o.a<=.6)r.a=+o.a;if(mins(o.s))r.s=o.s;if(mins(o.e))r.e=o.e;d.z[key]=r}
+  const b=v.brk||{};d.brk.on=b.on!==false;if(SESTZ.some(t=>t[0]===b.tz))d.brk.tz=b.tz;if(hex(b.color))d.brk.color=b.color;
+  if(['solid','dashed','dotted'].includes(b.style))d.brk.style=b.style;if([1,1.5,2,3].includes(+b.w))d.brk.w=+b.w;d.brk.labels=b.labels!==false;
+  return d;
 }
+let SES=SESDEF();
+try{const j=localStorage.getItem('tickline-ses');
+  if(j)SES=sesSan(JSON.parse(j));
+  else{SES.on=localStorage.getItem('tickline-sess')==='1';if(['in','us','gl'].includes(APP.sm))SES.preset=APP.sm;if(SESTZ.some(t=>t[0]===APP.bz))SES.brk.tz=APP.bz} // carry over the old Settings choices
+}catch(e){SES=SESDEF()}
+function sesPreset(){if(SES.preset!=='auto')return SES.preset;const x=(BY[S.sym]||{}).x||'';return /^(NSE|BSE|NFO|BFO)$/.test(x)?'in':(x==='NASDAQ'||x==='NYSE'||x==='AMEX')?'us':'gl'}
+function sesZones(){const k=sesPreset(),P=SESP[k];
+  return{k,tz:P.tz,z:P.z.map(([id,n,s0,e0,c,a])=>{const o=SES.z[k+':'+id]||{};return{id,n,key:k+':'+id,on:o.on!==false,s:o.s!=null?o.s:s0,e:o.e!=null?o.e:e0,c:o.c||c,a:o.a||a}})}}
+const istHM=t=>{const m=((Math.floor(t/60+tzOff('Asia/Kolkata',t))%1440)+1440)%1440;return p2(Math.floor(m/60))+':'+p2(m%60)+' IST'};
 function drawSessions(i0,i1,plotW,mainH){
-  if(!SESS||S.sec>=86400||!S.data.length)return;
-  const D=S.data,df=sessionDefs(),bz=APP.bz&&APP.bz!=='auto'?APP.bz:df.tz;
+  if(!SES.on||SES.hide||S.hideInd||S.sec>=86400||!S.data.length)return;
+  const D=S.data,df=sesZones(),bz=SES.brk.tz!=='auto'?SES.brk.tz:df.tz,zs=df.z.filter(z=>z.on),lab='600 10px Inter,system-ui,sans-serif';
   ctx.save();ctx.beginPath();ctx.rect(0,0,plotW,L.avail);ctx.clip();
-  df.z.forEach((z,zi)=>{
-    let start=-1;const flush=e=>{if(start<0)return;const x0=xOfIdx(start)-S.barW/2,x1=xOfIdx(e)+S.barW/2;
-      ctx.globalAlpha=z[4];ctx.fillStyle=z[3];ctx.fillRect(x0,0,x1-x0,mainH);ctx.globalAlpha=.9;ctx.fillRect(x0,mainH-4-zi*3,x1-x0,2);ctx.globalAlpha=1;
-      if(x1-x0>56&&df.tz==='UTC'||x1-x0>70&&z[0]!=='Closed'){ctx.fillStyle=z[3];ctx.font='600 10px Inter,system-ui,sans-serif';ctx.textAlign='left';ctx.textBaseline='bottom';ctx.fillText(z[0],Math.max(2,x0)+4,mainH-12-zi*11)}start=-1};
-    for(let i=i0;i<=i1;i++){const t=D[i].t,m=((Math.floor((t/60+tzOff(df.tz,t)))%1440)+1440)%1440,inn=m>=z[1]&&m<z[2];
+  if(SES.shade||SES.strip||SES.labels)zs.forEach((z,zi)=>{
+    let start=-1;
+    const flush=e=>{if(start<0)return;const x0=xOfIdx(start)-S.barW/2,x1=xOfIdx(e)+S.barW/2;ctx.fillStyle=z.c;
+      if(SES.shade){ctx.globalAlpha=z.a;ctx.fillRect(x0,0,x1-x0,mainH)}
+      if(SES.strip){ctx.globalAlpha=.9;ctx.fillRect(x0,mainH-4-zi*3,x1-x0,2)}
+      ctx.globalAlpha=1;
+      if(SES.labels&&x1-x0>z.n.length*6+14){ctx.font=lab;ctx.textAlign='left';ctx.textBaseline='bottom';ctx.fillText(z.n,Math.max(2,x0)+4,mainH-(SES.strip?12:4)-zi*11)}
+      start=-1};
+    const all=z.s===z.e,wrap=z.s>z.e;
+    for(let i=i0;i<=i1;i++){const t=D[i].t,m=((Math.floor(t/60+tzOff(df.tz,t))%1440)+1440)%1440,inn=all||(wrap?(m>=z.s||m<z.e):(m>=z.s&&m<z.e));
       if(inn){if(start<0)start=i}else flush(i-1)}
     flush(i1)});
-  ctx.strokeStyle=COL.muted;ctx.globalAlpha=.45;ctx.setLineDash([2,4]);ctx.beginPath();
-  const brk=[];
-  for(let i=Math.max(1,i0);i<=i1;i++){const a=Math.floor((D[i].t/60+tzOff(bz,D[i].t))/1440),b=Math.floor((D[i-1].t/60+tzOff(bz,D[i-1].t))/1440);
-    if(a!==b){const xx=Math.round(xOfIdx(i)-S.barW/2)+.5;ctx.moveTo(xx,0);ctx.lineTo(xx,L.avail);brk.push([xx,D[i].t])}}
-  ctx.stroke();ctx.setLineDash([]);
-  if(brk.length&&(brk.length<14||S.barW>0)){ctx.globalAlpha=.8;ctx.fillStyle=COL.muted;ctx.font='600 10px Inter,system-ui,sans-serif';ctx.textAlign='left';ctx.textBaseline='top';
-    brk.forEach(([xx,t])=>{const m=(((Math.floor(t/60+tzOff('Asia/Kolkata',t)))%1440)+1440)%1440,lbl=String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')+' IST';if(xx>48)ctx.fillText(lbl,xx+3,L.avail-14)})}
-  ctx.globalAlpha=1;ctx.restore();
+  const B=SES.brk;
+  if(B.on){
+    const bc=B.color||COL.muted,brk=[];
+    ctx.strokeStyle=bc;ctx.lineWidth=B.w||1;ctx.globalAlpha=B.color?.9:.45;ctx.setLineDash(B.style==='solid'?[]:B.style==='dotted'?[1.5,3]:[2,4]);ctx.beginPath();
+    for(let i=Math.max(1,i0);i<=i1;i++){const a=Math.floor((D[i].t/60+tzOff(bz,D[i].t))/1440),b=Math.floor((D[i-1].t/60+tzOff(bz,D[i-1].t))/1440);
+      if(a!==b){const xx=Math.round(xOfIdx(i)-S.barW/2)+.5;ctx.moveTo(xx,0);ctx.lineTo(xx,L.avail);brk.push([xx,D[i].t,a])}}
+    ctx.stroke();ctx.setLineDash([]);ctx.lineWidth=1;
+    if(B.labels&&brk.length){ctx.globalAlpha=.9;ctx.fillStyle=bc;ctx.font=lab;ctx.textAlign='left';ctx.textBaseline='top';let last=-1e9;
+      const lg=$('#legend'),lgR=lg?lg.offsetLeft+lg.offsetWidth+6:0,lgB=lg?lg.offsetTop+lg.offsetHeight+4:4; // keep dates clear of the legend
+      brk.forEach(([xx,t,day])=>{const d=new Date(day*864e5),txt=`${DAY[d.getUTCDay()]} ${d.getUTCDate()} ${MON[d.getUTCMonth()]}`+(bz!=='Asia/Kolkata'?' · '+istHM(t):'');
+        const w=ctx.measureText(txt).width;if(xx>48&&xx-last>w+12){ctx.fillText(txt,xx+4,xx+4<lgR?lgB:4);last=xx}})}
+    ctx.globalAlpha=1;
+  }
+  ctx.restore();
 }
-function setSess(v){SESS=!!v;try{localStorage.setItem('tickline-sess',SESS?'1':'0')}catch(e){}const c=$('#setSess');if(c)c.checked=SESS;req()}
 function saveApp(){try{localStorage.setItem('tickline-app',JSON.stringify(APP))}catch(e){}if(typeof touch==='function')try{touch('app')}catch(e){}}
 function readColors(){const cs=getComputedStyle(document.documentElement),g=n=>cs.getPropertyValue(n).trim();
   COL={bg:g('--panel'),grid:g('--grid'),line:g('--line'),fg:g('--fg'),muted:g('--muted'),up:g('--up'),down:g('--down'),accent:g('--accent'),accentFg:g('--accent-fg')};
@@ -1064,8 +1095,13 @@ function draw(){
   const C=COL;ctx.fillStyle=C.bg;ctx.fillRect(0,0,W,H);
   const axisW=66,timeH=26,plotW=W-axisW,avail=H-timeH;
   const aS=activeScripts(),subs=[];if(ON.rsi)subs.push('rsi');if(ON.macd)subs.push('macd');
-  aS.forEach(sc=>{if(!sc.res.overlay&&(sc.res.plots.length||sc.res.hlines.length))subs.push('s:'+sc.id)});
-  const subH=subs.length?Math.max(56,Math.min(avail*.2,140,avail*.6/subs.length)):0,mainH=avail-subH*subs.length;
+  aS.forEach(sc=>{const r=sc.res;if(!r.overlay&&(r.plots.length||r.hlines.length||(r.rows&&r.rows.length)))subs.push('s:'+sc.id)});
+  // table panes (stat_row) get the height their rows need; the other panes share what is left
+  const tblOf=k=>{if(!k.startsWith('s:'))return null;const sc=aS.find(q=>'s:'+q.id===k);return sc&&sc.res.rows&&sc.res.rows.length?sc.res:null};
+  const want=subs.map(k=>{const t=tblOf(k);return t?TBLHDR+t.rows.length*((t.table&&t.table.rowH)||16)+2:0});
+  let tSum=want.reduce((a,b)=>a+b,0);const tf=tSum>avail*.5?avail*.5/tSum:1;tSum*=tf;
+  const nStd=want.filter(h=>!h).length,stdH=nStd?Math.max(56,Math.min(avail*.2,140,Math.max(avail*.6-tSum,avail*.25)/nStd)):0;
+  const hs=want.map(h=>h?Math.floor(h*tf):stdH),mainH=avail-hs.reduce((a,b)=>a+b,0),ys=[];{let acc=mainH;hs.forEach(h=>{ys.push(acc);acc+=h})}
   const ovS=aS.filter(sc=>sc.res.overlay);
   const bco=aS.map(sc=>sc.res.barcol).filter(Boolean),ovc=i=>{for(let k=bco.length-1;k>=0;k--){const c=bco[k][i];if(c)return c}return null};
   const D=S.type==='ha'?S.ha:S.data,I=S.I;
@@ -1084,7 +1120,7 @@ function draw(){
     VS.key=key;VS.lo=lo2;VS.hi=hi2}
   $('#zAuto').classList.toggle('on',!S.pr);
   const y=p=>(hi2-p)/(hi2-lo2)*mainH;
-  L={W,H,plotW,axisW,mainH,lo:lo2,hi:hi2,y,py:yy=>hi2-yy/mainH*(hi2-lo2),subs,subH,avail};
+  L={W,H,plotW,axisW,mainH,lo:lo2,hi:hi2,y,py:yy=>hi2-yy/mainH*(hi2-lo2),subs,hs,ys,avail};
   ctx.font=MONO;ctx.textBaseline='middle';
 
   // grid + price axis
@@ -1151,7 +1187,7 @@ function draw(){
 
   // sub panes
   subs.forEach((k,j)=>{
-    const y0=mainH+j*subH;ctx.strokeStyle=C.line;ctx.beginPath();ctx.moveTo(0,y0+.5);ctx.lineTo(W,y0+.5);ctx.stroke();
+    const y0=ys[j],subH=hs[j];ctx.strokeStyle=C.line;ctx.beginPath();ctx.moveTo(0,y0+.5);ctx.lineTo(W,y0+.5);ctx.stroke();
     ctx.save();ctx.beginPath();ctx.rect(0,y0,plotW,subH);ctx.clip();
     if(k.startsWith('s:')){drawScriptPane(k,y0,subH,plotW,ticks,i0,i1);return}
     let a=0,b=100;
@@ -1184,7 +1220,7 @@ function draw(){
       if(xm!=='h'){ctx.moveTo(cx,0);ctx.lineTo(cx,avail)}if(xm!=='v'){ctx.moveTo(0,S.my+.5);ctx.lineTo(plotW,S.my+.5)}ctx.stroke();ctx.setLineDash([]);ctx.lineWidth=1}
     let txt=null;
     if(S.my<mainH)txt=fmt(L.py(S.my));
-    else{const j=Math.floor((S.my-mainH)/subH),k=subs[j];if(k){const q=L[k];txt=fmt(q.b-(S.my-q.y0-6)/(subH-12)*(q.b-q.a),k==='rsi'?2:(dec()>2?4:2))}}
+    else{const j=ys.findIndex((y0,q)=>S.my>=y0&&S.my<y0+hs[q]),k=subs[j];if(k){const q=L[k];if(q&&!q.table)txt=fmt(q.b-(S.my-q.y0-6)/(hs[j]-12)*(q.b-q.a),k==='rsi'?2:(dec()>2?4:2))}}
     if(txt)tag(plotW,axisW,S.my,txt,C.xh,C.bg);
     const tt=fullTime(tOfIdx(bi)),tw=ctx.measureText(tt).width+14,tx=Math.max(tw/2,Math.min(plotW-tw/2,cx));
     ctx.fillStyle=C.xh;ctx.fillRect(tx-tw/2,avail+3,tw,20);ctx.fillStyle=C.bg;ctx.textAlign='center';ctx.fillText(tt,tx,avail+13);
@@ -2083,7 +2119,7 @@ function markTF(){tfs.querySelectorAll('button').forEach(b=>b.classList.toggle('
 $('#ctype').onchange=e=>{S.type=e.target.value;req()};
 const INDS=[['vol','Volume','#8a93a8'],['sma','SMA 20','#f5a524'],['ema','EMA 50','#8b5cf6'],['bb','Bollinger Bands 20, 2','#4aa3df'],['rsi','RSI 14','#8b5cf6'],['macd','MACD 12, 26, 9','#4aa3df']];
 const ip=$('#indPop');
-const hideRow=document.createElement('label');hideRow.className='hideall';hideRow.innerHTML='<input type="checkbox"><span><b>Hide all indicators</b><small>Volume, moving averages, key levels, scripts and strategies. Settings are kept.</small></span>';ip.appendChild(hideRow);
+const hideRow=document.createElement('label');hideRow.className='hideall';hideRow.innerHTML='<input type="checkbox"><span><b>Hide all indicators</b><small>Volume, moving averages, key levels, sessions, scripts and strategies. Settings are kept.</small></span>';ip.appendChild(hideRow);
 function setHideInd(v){S.hideInd=!!v;try{localStorage.setItem('tickline-hideind',S.hideInd?'1':'0')}catch(e){}
   hideRow.querySelector('input').checked=S.hideInd;const b=$('#hideIndBtn');b.setAttribute('aria-pressed',S.hideInd);b.textContent=S.hideInd?'Show all':'Hide all';b.classList.toggle('on',S.hideInd);ip.classList.toggle('dim',S.hideInd);
   calc();if(typeof renderSel==='function')try{renderSel()}catch(e){}req()}
@@ -2144,8 +2180,52 @@ function renderKL(){
   klBox.appendChild(mk('div',{className:'note',textContent:'Days start at midnight in the chosen time zone. Daily levels need a timeframe of 1D or lower.'}));
 }
 renderKL();
+const sesBox=document.createElement('div');sesBox.className='mabox klbox sesbox';ip.appendChild(sesBox);
+sesBox.addEventListener('click',e=>e.stopPropagation());
+function sesSave(){lsSet('tickline-ses',SES);touch('ses');req()}
+function renderSES(){
+  sesBox.innerHTML='';
+  const mk=(tag,props)=>Object.assign(document.createElement(tag),props),hm=m=>p2(Math.floor(m/60))+':'+p2(m%60),pm=v=>{const q=/^(\d{1,2}):(\d{2})/.exec(v||'');return q?Math.min(1439,+q[1]*60+ +q[2]):null};
+  const chk=(txt,val,fn,tip)=>{const l=mk('label',{className:'klchk'});if(tip)l.title=tip;const c=mk('input',{type:'checkbox',checked:val});c.onchange=()=>fn(c.checked);l.append(c,' '+txt);return l};
+  const sel=(opts,val,fn,tip)=>{const e=mk('select',{title:tip||''});opts.forEach(([v,n])=>e.appendChild(mk('option',{value:v,textContent:n})));e.value=String(val);e.onchange=()=>fn(e.value);return e};
+  sesBox.appendChild(mk('div',{className:'mah',textContent:'Sessions and day breaks'}));
+  const top=mk('label',{className:'klmain'}),on=mk('input',{type:'checkbox',checked:SES.on});
+  on.onchange=()=>{SES.on=on.checked;SES.hide=false;sesSave();renderSES()};top.append(on,' Trading sessions and day breaks');sesBox.appendChild(top);
+  if(!SES.on)return;
+  const df=sesZones(),P=SESP[df.k],setZ=(key,patch)=>{const o=SES.z[key]||(SES.z[key]={});for(const q in patch){if(patch[q]===undefined)delete o[q];else o[q]=patch[q]}sesSave()};
+  const pr=mk('div',{className:'marow kl2'});
+  pr.append(mk('span',{className:'kln',textContent:'Market hours'}),sel([['auto','By market'],['in','India (NSE 9:15–15:30)'],['us','US (pre, regular, after)'],['gl','Asia / London / New York']],SES.preset,v=>{SES.preset=v;sesSave();renderSES()},'Which market hours to shade'));
+  sesBox.appendChild(pr);
+  df.z.forEach(z=>{
+    const row=mk('div',{className:'marow kl ses'});row.title=z.n+' ('+P.tzn+')';
+    const c=mk('input',{type:'checkbox',checked:z.on,title:'Show '+z.n});c.onchange=()=>setZ(z.key,{on:c.checked?undefined:false});
+    const col=mk('input',{type:'color',value:z.c,title:'Colour'});col.onchange=()=>setZ(z.key,{c:col.value});
+    const op=sel([[.03,'3%'],[.05,'5%'],[.07,'7%'],[.08,'8%'],[.1,'10%'],[.15,'15%'],[.2,'20%'],[.3,'30%']],z.a,v=>setZ(z.key,{a:+v}),'Shading opacity');
+    if(![...op.options].some(o=>+o.value===z.a))op.appendChild(mk('option',{value:z.a,textContent:Math.round(z.a*100)+'%'}));op.value=String(z.a);
+    const t1=mk('input',{type:'time',value:hm(z.s),title:'Starts ('+P.tzn+')',step:60}),t2=mk('input',{type:'time',value:hm(z.e),title:'Ends ('+P.tzn+')',step:60});
+    t1.onchange=()=>{const v=pm(t1.value);if(v!=null)setZ(z.key,{s:v})};t2.onchange=()=>{const v=pm(t2.value);if(v!=null)setZ(z.key,{e:v})};
+    row.append(c,mk('span',{className:'kln',textContent:z.n}),col,op,t1,t2);sesBox.appendChild(row);
+  });
+  const o=mk('div',{className:'marow kl2'});
+  o.append(chk('Shading',SES.shade,v=>{SES.shade=v;sesSave()},'Tint the chart background during each session'),chk('Colour bar',SES.strip,v=>{SES.strip=v;sesSave()},'Thin coloured bar along the bottom of the chart'),chk('Names',SES.labels,v=>{SES.labels=v;sesSave()},'Session names at the bottom of the chart'));
+  sesBox.appendChild(o);
+  const B=SES.brk,b1=mk('div',{className:'marow kl2'});
+  const bc=mk('input',{type:'color',value:B.color||'#787b86',title:'Day break colour'});bc.onchange=()=>{B.color=bc.value;sesSave()};
+  b1.append(chk('Day breaks',B.on,v=>{B.on=v;sesSave()},'Vertical line where a new day starts'),bc,
+    sel([['dashed','dashed'],['dotted','dotted'],['solid','solid']],B.style,v=>{B.style=v;sesSave()},'Line style'),
+    sel([[1,'1px'],[1.5,'1.5px'],[2,'2px'],[3,'3px']],B.w,v=>{B.w=+v;sesSave()},'Line width'),
+    chk('Dates',B.labels,v=>{B.labels=v;sesSave()},'Date at the top of each day break'));
+  sesBox.appendChild(b1);
+  const b2=mk('div',{className:'marow kl2'});
+  b2.append(mk('span',{className:'kln',textContent:'Day starts at'}),sel(SESTZ,B.tz,v=>{B.tz=v;sesSave()},'Where a new day starts'));
+  const rs=mk('button',{className:'btn',textContent:'Reset',title:'Default colours, times and day break style for these sessions'});
+  rs.onclick=()=>{Object.keys(SES.z).forEach(k=>{if(k.startsWith(df.k+':'))delete SES.z[k]});B.color='';B.style='dashed';B.w=1;sesSave();renderSES()};
+  b2.append(rs);sesBox.appendChild(b2);
+  sesBox.appendChild(mk('div',{className:'note',textContent:`Times are ${P.tzn}${SES.preset==='auto'?', picked for '+S.sym:''}. Shown on timeframes below 1D.`}));
+}
+renderSES();
 function closePops(){$('#symPop').hidden=true;ip.hidden=true;$('#pnNewPop').hidden=true;document.querySelectorAll('.pop[data-auto]').forEach(p=>p.hidden=true)}
-$('#indBtn').onclick=e=>{e.stopPropagation();const o=ip.hidden;closePops();ip.hidden=!o};
+$('#indBtn').onclick=e=>{e.stopPropagation();const o=ip.hidden;closePops();ip.hidden=!o;if(o)renderSES()};
 $('#symBtn').onclick=e=>{e.stopPropagation();const o=$('#symPop').hidden;closePops();$('#symPop').hidden=!o;if(o){$('#symQ').value='';renderSyms('');$('#symQ').focus()}};
 document.addEventListener('click',e=>{if(!e.target.closest('.pop'))closePops()});
 $('#symQ').oninput=e=>renderSyms(e.target.value);
@@ -2253,6 +2333,7 @@ function trayItems(){
   INDS.forEach(([k,n,c])=>{if(S.ind[k])L.push({id:'b:'+k,name:n,color:c,hidden:!!S.indHide[k]})});
   MAS.forEach(m=>{if(m.on)L.push({id:'m:'+m.id,name:(MATYPES.find(t=>t[0]===m.type)||['','MA'])[1]+' '+m.len,color:m.color,hidden:!!m.hide})});
   if(KL.on)L.push({id:'kl',name:'Key levels',color:'#f5a524',hidden:!!KL.hide});
+  if(SES.on){const z=sesZones().z.find(q=>q.on);L.push({id:'ses',name:'Sessions',color:z?z.c:'#787b86',hidden:!!SES.hide})}
   PS.list.forEach(sc=>{if(sc.on)L.push({id:'s:'+sc.id,name:sc.name,color:'#2962ff',hidden:!!sc.hide,err:!!sc.err,cfg:true})});
   return L;
 }
@@ -2281,6 +2362,9 @@ $('#legend').addEventListener('pointerdown',e=>{
   }else if(id==='kl'){
     if(a==='eye')KL.hide=!KL.hide;else if(a==='x'){KL.on=false;KL.hide=false}
     klSave();renderKL();
+  }else if(id==='ses'){
+    if(a==='eye')SES.hide=!SES.hide;else if(a==='x'){SES.on=false;SES.hide=false}
+    sesSave();renderSES();
   }else if(id.startsWith('s:')){
     const sc=PS.list.find(q=>q.id===k);if(!sc)return;
     if(a==='eye'){sc.hide=!sc.hide;savePS()}
@@ -2297,7 +2381,7 @@ const tplSan=v=>{const o={chart:[],draw:{}};if(!v||typeof v!=='object')return o;
   return o};
 let TPL=tplSan(null);try{TPL=tplSan(JSON.parse(localStorage.getItem('tickline-tpl')||'null'))}catch(e){}
 function tplSave(){lsSet('tickline-tpl',TPL);touch('tpl')}
-function tplSnap(){return{ind:Object.assign({},S.ind),ih:Object.assign({},S.indHide),mas:cloneObj(MAS),kl:cloneObj(KL),
+function tplSnap(){return{ind:Object.assign({},S.ind),ih:Object.assign({},S.indHide),mas:cloneObj(MAS),kl:cloneObj(KL),ses:cloneObj(SES),
   scripts:PS.list.filter(x=>x.on).map(x=>({name:x.name,code:x.code,over:cloneObj(x.over||{}),hide:!!x.hide}))}}
 function tplApply(t){
   const sn=t.snap;
@@ -2305,6 +2389,7 @@ function tplApply(t){
   S.indHide=Object.assign({},sn.ih||{});saveIH();
   MAS=maSan(sn.mas);lsSet('tickline-mas',MAS);touch('ma');
   KL=klSan(sn.kl);lsSet('tickline-kl',KL);touch('kl');
+  if(sn.ses){SES=sesSan(sn.ses);sesSave();renderSES()}
   PS.list.forEach(x=>{x.on=false;x.hide=false});
   (sn.scripts||[]).forEach(x=>{let q=PS.list.find(y=>y.name===x.name&&y.code===x.code);
     if(!q){q={id:Math.random().toString(36).slice(2,8),name:x.name,code:x.code,on:true,over:{},prog:null,res:null,err:null};PS.list.push(q)}
@@ -2316,7 +2401,7 @@ const tplBox=document.createElement('div');tplBox.className='tplbox';tplBox.addE
 hideRow.after(tplBox);
 function renderTpl(){
   tplBox.innerHTML='<div class="mah">Templates</div><div class="tr"><input type="text" maxlength="40" placeholder="Name this setup" aria-label="Template name"><button data-a="save">Save</button></div>'+
-    (TPL.chart.length?TPL.chart.map(t=>`<div class="tr" data-id="${esc(t.id)}"><span class="tn" title="${esc(t.name)}">${esc(t.name)}</span><button data-a="apply">Apply</button><button data-a="del" aria-label="Delete ${esc(t.name)}">✕</button></div>`).join(''):'<div class="empty">Saves the indicators, scripts, moving averages, key levels and their settings on this chart.</div>');
+    (TPL.chart.length?TPL.chart.map(t=>`<div class="tr" data-id="${esc(t.id)}"><span class="tn" title="${esc(t.name)}">${esc(t.name)}</span><button data-a="apply">Apply</button><button data-a="del" aria-label="Delete ${esc(t.name)}">✕</button></div>`).join(''):'<div class="empty">Saves the indicators, scripts, moving averages, key levels, sessions and their settings on this chart.</div>');
 }
 tplBox.addEventListener('click',e=>{
   const b=e.target.closest('button[data-a]');if(!b)return;
@@ -3535,7 +3620,7 @@ function run(prog,bars,opts){
   for(let i=0;i<n;i++){const b=bars[i];O[i]=b.o;H[i]=b.h;Lo[i]=b.l;C[i]=b.c;V[i]=b.v;TM[i]=b.t}
   const hl2=T.map2(H,Lo,(a,b)=>(a+b)/2),hlc3=new Float64Array(n),ohlc4=new Float64Array(n),idx=new Float64Array(n);
   for(let i=0;i<n;i++){hlc3[i]=(H[i]+Lo[i]+C[i])/3;ohlc4[i]=(O[i]+H[i]+Lo[i]+C[i])/4;idx[i]=i}
-  const R={decl:null,plots:[],hlines:[],fills:[],shapes:[],lines:[],boxes:[],labels:[],caps:{lines:500,boxes:500,labels:500},bg:new Array(n).fill(null),barcol:new Array(n).fill(null),inputs:new Map(),warn:[],eng:null,logs:[],hint:null,tradeDone:false};
+  const R={decl:null,plots:[],rows:[],table:null,hlines:[],fills:[],shapes:[],lines:[],boxes:[],labels:[],caps:{lines:500,boxes:500,labels:500},bg:new Array(n).fill(null),barcol:new Array(n).fill(null),inputs:new Map(),warn:[],eng:null,logs:[],hint:null,tradeDone:false};
   let steps=0;const t0=Date.now();const LIMIT=3e7;
   const tick=line=>{if(++steps>LIMIT||(steps%200000===0&&Date.now()-t0>6000))throw PyErr('The script ran for too long (more than ~6 seconds). Avoid per-bar Python loops: use Series operations and the ta library instead.',line)};
 
@@ -3548,6 +3633,12 @@ function run(prog,bars,opts){
   const bs=x=>mkS(x,'b');
   const bool=x=>{const o=new Float64Array(x.length);for(let i=0;i<x.length;i++)o[i]=x[i]!==0&&x[i]===x[i]?1:0;return o};
 
+  const zoneOf=tz=>{ // null means UTC
+    if(tz==null||tz===false)return null;let z=String(tz);
+    if(z.toLowerCase()==='auto'){const x=(BY[opts.sym]||{}).x||'';z=/^(NSE|BSE|NFO|BFO)/.test(x)?'Asia/Kolkata':/^(NASDAQ|NYSE|AMEX|INDEX)$/.test(x)?'America/New_York':'UTC'}
+    if(z.toUpperCase()==='UTC')return null;
+    try{new Intl.DateTimeFormat('en',{timeZone:z})}catch(e){throw PyErr(`Unknown time zone '${z}'. Use "auto", "UTC", "Asia/Kolkata", "America/New_York" or "Europe/London"`)}
+    return z};
   const pivotPy=(a,k,hi)=>{ // value of the swing high/low, reported on the bar where it is confirmed (like Pine ta.pivothigh)
     let src,l,r;if(a.length>=3||k.source!==undefined){src=numS(arg(a,k,0,'source'));l=int1(arg(a,k,1,'leftbars'));r=int1(arg(a,k,2,'rightbars'))}else{src=hi?H:Lo;l=int1(arg(a,k,0,'leftbars'));r=int1(arg(a,k,1,'rightbars'))}
     const o=new Float64Array(n).fill(NAN);
@@ -3598,7 +3689,7 @@ function run(prog,bars,opts){
       if(!vw.some(x=>x===x))R.warn.push('ta.vwap_stdev("'+rs+'") has no complete period in the loaded bars, so nothing is drawn. Use a shorter reset such as "D", or pass True to include the first partial period.');
       return tup([S(vw),S(dv)])},
     pivothigh:(a,k)=>pivotPy(a,k,true),pivotlow:(a,k)=>pivotPy(a,k,false),
-    new_period:(a,k)=>{const r=T.periodStarts(Array.from(TM),arg(a,k,0,'reset','D'));r[0]=0;return bs(r)}, // True on the first bar of each reset period (never on bar 0)
+    new_period:(a,k)=>{const z=zoneOf(arg(a,k,1,'tz',null)),tm=z?Array.from(TM,t=>t+tzOff(z,t)*60):Array.from(TM);const r=T.periodStarts(tm,arg(a,k,0,'reset','D'));r[0]=0;return bs(r)}, // True on the first bar of each reset period (never on bar 0); tz="auto" uses the market's own time zone
     crossover:(a,k)=>bs(T.cross(numS(a[0]),numS(a[1]),true)),
     crossunder:(a,k)=>bs(T.cross(numS(a[0]),numS(a[1]),false)),
     cross:(a,k)=>{const u=T.cross(numS(a[0]),numS(a[1]),true),d=T.cross(numS(a[0]),numS(a[1]),false);return bs(u.map((x,i)=>x||d[i]?1:0))},
@@ -3743,6 +3834,17 @@ function run(prog,bars,opts){
     nz:(a)=>{const rep=a[1]===undefined?0:a[1];if(isS(a[0])){const x=a[0];return mkS(x.a.map(v=>v!==v?num1(rep):v))}return a[0]!==a[0]?rep:a[0]},
     na:(a)=>{const x=a[0];if(isS(x))return bs(x.a.map(v=>v!==v?1:0));return x===null||x!==x},
     log:(a,k)=>{R.logs.push(a.map(x=>str(x)).join(' '));return null},
+    // ---- statistics table: one row of numbers per stat_row(), one column per bar, drawn in its own pane ----
+    stat_table:(a,k)=>{const hm=arg(a,k,2,'highlight','heat'),mode=hm===true?'heat':hm===false||hm===null?'off':String(hm).toLowerCase();
+      if(!['heat','sign','off'].includes(mode))throw PyErr('stat_table(highlight=...) must be "heat", "sign" or "off"');
+      R.table={rowH:Math.max(10,Math.min(40,int1(arg(a,k,0,'row_height',16)))),text:truthy(arg(a,k,1,'text',true)),mode,
+        strength:Math.max(.05,Math.min(1,num1(arg(a,k,3,'strength',.7)))),extremes:truthy(arg(a,k,4,'extremes',true)),
+        text_color:k.text_color!=null?colOf(k.text_color):null};return null},
+    stat_row:(a,k)=>{const s=arg(a,k,0,'series');if(s===undefined)throw PyErr('stat_row() needs a Series, e.g. stat_row(volume, "Volume")');
+      if(R.rows.length>=30)throw PyErr('stat_row(): at most 30 rows');
+      const neg=arg(a,k,3,'neg_color',null),pos=colOf(arg(a,k,2,'color','#4aa3df'));
+      R.rows.push({title:String(arg(a,k,1,'title','Row '+(R.rows.length+1))),vals:Array.from(numS(s,'stat_row')),pos,neg:neg==null?pos:colOf(neg),signed:neg!=null,
+        pct:truthy(k.percent!==undefined?k.percent:false),dec:k.decimals!=null?int1(k.decimals):null,hl:k.highlight===undefined?true:truthy(k.highlight)});return null},
   };
 
   /* --- builtins --- */
@@ -3990,7 +4092,7 @@ function run(prog,bars,opts){
   const d=R.decl||{kind:'indicator',title:'Python script',overlay:false};
   if(!R.decl)R.warn.push('Add indicator("Name", overlay=True) or strategy("Name") at the top of the script.');
   if(d.kind==='strategy'&&!R.eng)R.warn.push('This strategy never called trade(...), so it makes no trades.');
-  return{kind:d.kind,title:d.title,overlay:d.overlay,plots:R.plots,hlines:R.hlines,fills:R.fills,shapes:R.shapes,lines:R.lines.filter(o=>!o.del),boxes:R.boxes.filter(o=>!o.del),labels:R.labels.filter(o=>!o.del),bg:R.bg,barcol:R.barcol,
+  return{kind:d.kind,title:d.title,overlay:d.overlay,plots:R.plots,rows:R.rows,table:R.table||{rowH:16,text:true,mode:'heat',strength:.7,extremes:true,text_color:null},hlines:R.hlines,fills:R.fills,shapes:R.shapes,lines:R.lines.filter(o=>!o.del),boxes:R.boxes.filter(o=>!o.del),labels:R.labels.filter(o=>!o.del),bg:R.bg,barcol:R.barcol,
     inputs:[...R.inputs.values()],warn:R.warn,logs:R.logs,strat:R.eng?R.eng.result():null};
 }
 return{compile,run};
@@ -4003,6 +4105,108 @@ const P=(name,code)=>({name,group:'Python indicators',code:hd(code)});
 const Q=(name,code)=>({name,group:'Python strategies',code:hd(code)});
 const X=(name,code)=>({name,group:'Pine Script (more)',code});
 return[
+P('Order Flow Statistics (Ask, Bid, Delta)',`# Python
+# Order Flow Statistics: Ask, Bid, Delta and session values for every bar, shown as a table under the chart.
+#
+# How the numbers are made: this chart has candles only (no tick-by-tick trades), so Ask and Bid volume
+# are estimated from each candle. A green bar is assumed to trade open -> low -> high -> close and a red bar
+# open -> high -> low -> close. The volume is spread evenly along that path: rising legs count as Ask
+# (buyers lifting the offer), falling legs as Bid (sellers hitting the bid).
+#   Delta          = Ask - Bid
+#   Delta %        = Delta / Volume (the "delta volume" ratio)
+#   Max / Min delta = the highest and lowest running delta inside the bar along that path
+#   Session delta  = Delta added up since the session started; Session delta % = that / session volume
+#   Delta change   = this bar's delta minus the previous bar's delta
+indicator("Order Flow Statistics", overlay=False)
+
+# ---- rows to show ----
+show_ask = input(True, "Ask")
+show_bid = input(True, "Bid")
+show_delta = input(True, "Delta")
+show_dpct = input(True, "Delta volume %")
+show_sdelta = input(True, "Session delta")
+show_sdpct = input(True, "Session delta volume %")
+show_min = input(True, "Min delta")
+show_max = input(True, "Max delta")
+show_chg = input(True, "Delta change")
+show_vol = input(True, "Volume")
+
+# ---- session ----
+session = input("Auto", "Session resets", options=["Auto", "India day", "New York day", "UTC day", "Week", "Month"])
+
+# ---- highlights ----
+highlight = input("Heat map", "Highlight", options=["Heat map", "Sign only", "Off"])
+strength = input_int(70, "Highlight strength %", min=10, max=100)
+extremes = input(True, "Box highest / lowest in view")
+numbers = input(True, "Show numbers")
+row_height = input_int(16, "Row height", min=12, max=28)
+
+# ---- colours ----
+pos_col = input_color("#089981", "Positive / Ask colour")
+neg_col = input_color("#f23645", "Negative / Bid colour")
+vol_col = input_color("#4aa3df", "Volume colour")
+
+# ---- estimate Ask / Bid from the candle path ----
+rng = high - low
+body = close - open
+path = 2 * rng - body.abs()          # length of the open -> extreme -> extreme -> close path
+unit = np.where(path > 0, volume / path, 0.0)
+
+delta = unit * body
+ask = (volume + delta) / 2
+bid = (volume - delta) / 2
+max_delta = unit * (high - open)
+min_delta = -unit * (open - low)
+delta_pct = np.where(volume > 0, delta / volume * 100, 0.0)
+delta_chg = delta.diff()
+
+# ---- session totals ----
+if session == "India day":
+    start = ta.new_period("D", tz="Asia/Kolkata")
+elif session == "New York day":
+    start = ta.new_period("D", tz="America/New_York")
+elif session == "UTC day":
+    start = ta.new_period("D")
+elif session == "Week":
+    start = ta.new_period("W", tz="auto")
+elif session == "Month":
+    start = ta.new_period("M", tz="auto")
+else:
+    start = ta.new_period("D", tz="auto")
+start = start.copy()
+start[0] = 1
+
+cum_d = delta.cumsum()
+cum_v = volume.cumsum()
+sess_delta = cum_d - (cum_d - delta).where(start).ffill()
+sess_vol = cum_v - (cum_v - volume).where(start).ffill()
+sess_pct = np.where(sess_vol > 0, sess_delta / sess_vol * 100, 0.0)
+
+# ---- table ----
+mode = "heat" if highlight == "Heat map" else ("sign" if highlight == "Sign only" else "off")
+stat_table(row_height=row_height, text=numbers, highlight=mode, strength=strength / 100, extremes=extremes)
+
+if show_ask:
+    stat_row(ask, "Ask", color=pos_col)
+if show_bid:
+    stat_row(bid, "Bid", color=neg_col)
+if show_delta:
+    stat_row(delta, "Delta", color=pos_col, neg_color=neg_col)
+if show_dpct:
+    stat_row(delta_pct, "Delta %", color=pos_col, neg_color=neg_col, percent=True)
+if show_sdelta:
+    stat_row(sess_delta, "Sess. delta", color=pos_col, neg_color=neg_col)
+if show_sdpct:
+    stat_row(sess_pct, "Sess. Δ %", color=pos_col, neg_color=neg_col, percent=True)
+if show_min:
+    stat_row(min_delta, "Min delta", color=pos_col, neg_color=neg_col)
+if show_max:
+    stat_row(max_delta, "Max delta", color=pos_col, neg_color=neg_col)
+if show_chg:
+    stat_row(delta_chg, "Δ change", color=pos_col, neg_color=neg_col)
+if show_vol:
+    stat_row(volume, "Volume", color=vol_col)
+`),
 P('Triple EMA (TEMA)',`# Triple EMA: 3*EMA - 3*EMA(EMA) + EMA(EMA(EMA)). Less lag than a plain EMA.
 indicator("Triple EMA (TEMA)", overlay=True)
 length = input(20)
@@ -4549,6 +4753,10 @@ function loadPS(){
   try{const j=JSON.parse(localStorage.getItem('tickline-pine')||'null');
     if(j&&Array.isArray(j.list)&&j.list.length){PS.list=j.list.map(s=>({id:String(s.id),name:s.name,code:s.code,on:!!s.on,hide:!!s.hide,over:s.over||{},prog:null,res:null,err:null}));PS.sel=j.sel}}catch(e){}
   if(!PS.list.length){const t=TEMPL[0];PS.list.push({id:String(Date.now()),name:nameFromCode(t.code)||t.name,code:t.code,on:false,over:{},prog:null,res:null,err:null})}
+  try{if(!localStorage.getItem('tickline-seed-of')){
+    const t=TEMPL.find(x=>x.name==='Order Flow Statistics (Ask, Bid, Delta)');
+    if(t&&!PS.list.some(q=>q.name==='Order Flow Statistics'))PS.list.push({id:'of'+Date.now(),name:'Order Flow Statistics',code:t.code,on:true,over:{},prog:null,res:null,err:null});
+    localStorage.setItem('tickline-seed-of','1');savePSraw()}}catch(e){}
   if(!PS.list.some(s=>s.id===PS.sel))PS.sel=PS.list[0].id;
 }
 function savePS(){savePSraw();touch('pine')}
@@ -4666,8 +4874,72 @@ function drawMarkers(sc,yf,i0,i1){
     }
   });
 }
+const TBLHDR=16;
+function withA(c,a){c=String(c||'#787b86');let m=c.match(/^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})/i);if(m)return`rgba(${parseInt(m[1],16)},${parseInt(m[2],16)},${parseInt(m[3],16)},${a})`;
+  m=c.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);return m?`rgba(${m[1]},${m[2]},${m[3]},${a})`:c}
+function fmtCell(v,pct,dec){
+  if(!Number.isFinite(v))return '';
+  if(pct)return v.toFixed(dec!=null?dec:Math.abs(v)>=10?0:1)+'%';
+  if(dec!=null)return v.toFixed(dec);
+  const a=Math.abs(v),sg=v<0?'-':'';
+  if(a>=1e9)return sg+(a/1e9).toFixed(a>=1e10?1:2)+'B';
+  if(a>=1e6)return sg+(a/1e6).toFixed(a>=1e7?1:2)+'M';
+  if(a>=1e4)return sg+(a/1e3).toFixed(a>=1e5?0:1)+'K';
+  if(a>=100)return sg+Math.round(a);
+  return sg+(a>=10?a.toFixed(1):a.toFixed(2)).replace(/\.?0+$/,'')||'0';
+}
+function drawStatTable(sc,k,y0,subH,plotW,i0,i1){
+  const r=sc.res,T=r.table,rows=r.rows,C=COL,n=S.data.length,bw=S.barW,rh=(subH-TBLHDR-2)/rows.length;
+  const fs=Math.max(8,Math.min(11,Math.floor(rh-5)));
+  const hov=S.mx>=0&&S.mx<plotW?Math.max(0,Math.min(n-1,Math.round(idxOfX(S.mx)))):-1;
+  ctx.font=`${fs}px "IBM Plex Mono",ui-monospace,monospace`;const cw=ctx.measureText('0').width;
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  let anyText=false;
+  rows.forEach((row,ri)=>{
+    const ry=y0+TBLHDR+ri*rh,v=row.vals;
+    let mx=0,hiI=-1,loI=-1,hv=-Infinity,lv=Infinity;
+    for(let i=i0;i<=i1;i++){const x=v[i];if(!Number.isFinite(x))continue;const a=Math.abs(x);if(a>mx)mx=a;if(x>hv){hv=x;hiI=i}if(x<lv){lv=x;loI=i}}
+    const mode=row.hl?(T.mode==='sign'&&!row.signed?'heat':T.mode):'off'; // sign colouring only means something on rows that go negative
+    for(let i=i0;i<=i1;i++){
+      const x=v[i];if(!Number.isFinite(x))continue;
+      const cx=xOfIdx(i),x0=cx-bw/2;
+      if(mode!=='off'&&(x!==0||mode==='heat')){
+        const col=x<0?row.neg:row.pos,al=mode==='heat'?(mx?.05+T.strength*.85*Math.abs(x)/mx:0):T.strength*.45;
+        if(al>0){ctx.fillStyle=withA(col,Math.min(.92,al));ctx.fillRect(x0+(bw>=4?.5:0),ry+.5,bw>=4?bw-1:bw+.6,rh-1)}
+      }
+      if(T.text){const t=fmtCell(x,row.pct,row.dec);if(t.length*cw+4<=bw){anyText=true;ctx.fillStyle=T.text_color||C.fg;ctx.fillText(t,cx,ry+rh/2+.5)}}
+    }
+    if(T.extremes){
+      const box=(i,col)=>{if(i<0)return;const x0=xOfIdx(i)-bw/2;ctx.strokeStyle=col;ctx.lineWidth=1.5;ctx.strokeRect(x0+1,ry+1,Math.max(2,bw-2),rh-2);ctx.lineWidth=1};
+      if(hv>0||!row.signed)box(hiI,row.pos);if(row.signed&&lv<0)box(loI,row.neg);
+    }
+  });
+  // row separators
+  ctx.strokeStyle=C.grid;ctx.beginPath();
+  for(let ri=0;ri<=rows.length;ri++){const yy=Math.round(y0+TBLHDR+ri*rh)+.5;ctx.moveTo(0,yy);ctx.lineTo(plotW,yy)}ctx.stroke();
+  // hovered bar: outline the column, and show its numbers beside it when the cells are too narrow for text
+  if(hov>=0){
+    const cx=xOfIdx(hov),top=y0+TBLHDR,hh=rows.length*rh;
+    ctx.strokeStyle=withA(C.fg,.55);ctx.lineWidth=1;ctx.strokeRect(Math.round(cx-bw/2)+.5,top+.5,Math.max(2,Math.round(bw)-1),hh-1);
+    if(!anyText){
+      const txt=rows.map(row=>fmtCell(row.vals[hov],row.pct,row.dec)||'–'),w=Math.max(...txt.map(t=>t.length))*cw+12;
+      let bx=cx+bw/2+6;if(bx+w>plotW-2)bx=cx-bw/2-6-w;
+      ctx.fillStyle=C.bg;ctx.globalAlpha=.94;ctx.fillRect(bx,top,w,hh);ctx.globalAlpha=1;ctx.strokeStyle=C.line;ctx.strokeRect(bx+.5,top+.5,w-1,hh-1);
+      ctx.textAlign='right';txt.forEach((t,ri)=>{const x=rows[ri].vals[hov];ctx.fillStyle=Number.isFinite(x)&&rows[ri].signed?(x<0?rows[ri].neg:rows[ri].pos):C.fg;ctx.fillText(t,bx+w-6,top+ri*rh+rh/2+.5)});
+    }
+  }
+  ctx.restore();
+  // pane title and row names (in the price-axis column)
+  ctx.font='600 10px Inter,system-ui,sans-serif';ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillStyle=C.muted;
+  ctx.fillText(r.title+(hov>=0?'  ·  '+fullTime(S.data[hov].t):''),8,y0+TBLHDR/2+1);
+  const aw=L.axisW-10;
+  rows.forEach((row,ri)=>{let t=row.title;while(t.length>1&&ctx.measureText(t).width>aw)t=t.slice(0,-1);ctx.fillStyle=row.signed?C.fg:C.muted;ctx.fillText(t,plotW+6,y0+TBLHDR+ri*rh+rh/2+.5)});
+  ctx.font=MONO;
+  L[k]={y0,table:true};
+}
 function drawScriptPane(k,y0,subH,plotW,ticks,i0,i1){
   const sc=PS.list.find(s=>'s:'+s.id===k),r=sc.res,C=COL;
+  if(r.rows&&r.rows.length){drawStatTable(sc,k,y0,subH,plotW,i0,i1);return}
   let a=Infinity,b=-Infinity;
   for(let i=i0;i<=i1;i++)r.plots.forEach(p=>{const v=p.vals[i];if(Number.isFinite(v)){a=Math.min(a,v);b=Math.max(b,v);if(/histogram|columns/.test(p.style)){a=Math.min(a,0);b=Math.max(b,0)}}});
   r.hlines.forEach(h=>{if(Number.isFinite(h.price)){a=Math.min(a,h.price);b=Math.max(b,h.price)}});
@@ -4701,7 +4973,7 @@ function hlPy(src){
     else{let c=null;
       if(PYK.has(t))c='tk';
       else if(/^(indicator|strategy)$/.test(t))c='td';
-      else if(/^(ta|np|math)\./.test(t)||/^(plot|plotshape|hline|fill|bgcolor|barcolor|trade|input|input_int|input_float|input_bool|input_str|crossover|crossunder|rgba|nz|print)$/.test(t))c='tf';
+      else if(/^(ta|np|math)\./.test(t)||/^(plot|plotshape|hline|fill|bgcolor|barcolor|trade|input|input_int|input_float|input_bool|input_str|crossover|crossunder|rgba|nz|print|stat_row|stat_table)$/.test(t))c='tf';
       out+=c?`<span class="${c}">${esc(t)}</span>`:esc(t);}
   }
   return out+esc(src.slice(last));
@@ -4752,7 +5024,7 @@ function runSel(){
   if(!sc.on)return;
   const r=sc.res;renderInputs();renderReport();
   const kind=r.strat?'strategy':'indicator';
-  setLog(`Compiled and added "${r.title}" (${kind}, ${r.overlay?'on the price chart':'in its own pane'}). ${r.plots.length} plot(s)`+(r.strat?`, ${r.strat.trades.length} closed trade(s).`:'.')+(r.warn.length?'\nNote: '+r.warn.join(' '):'')+(r.logs&&r.logs.length?'\nOutput:\n'+r.logs.slice(0,40).join('\n'):''),'ok');
+  setLog(`Compiled and added "${r.title}" (${kind}, ${r.overlay?'on the price chart':'in its own pane'}). ${r.rows&&r.rows.length&&!r.overlay?r.rows.length+' table row(s)':r.plots.length+' plot(s)'}`+(r.strat?`, ${r.strat.trades.length} closed trade(s).`:'.')+(r.warn.length?'\nNote: '+r.warn.join(' '):'')+(r.logs&&r.logs.length?'\nOutput:\n'+r.logs.slice(0,40).join('\n'):''),'ok');
   req();
 }
 pnSel.onchange=e=>selectScript(e.target.value);
@@ -5102,18 +5374,19 @@ indlg.addEventListener('keydown',e=>{if(e.key==='Escape')inClose()});
 
 
 /* ----- sync across devices (per-user private documents) ----- */
-const SYNCK=['wl','dr','al','pine','acct','lay','ma','kl','tpl','app','fav'];
+const SYNCK=['wl','dr','al','pine','acct','lay','ma','kl','ses','tpl','app','fav'];
 const payload={
   wl:()=>({L:WLS,cur:WCUR,c:CUSTOM}),
   lay:()=>({k:LAYK,m:minis.map(p=>({sym:p.sym,tf:p.tf}))}),
   dr:()=>DR,
   ma:()=>MAS,
   kl:()=>KL,
+  ses:()=>SES,
   al:()=>ALERTS,
   acct:()=>acct,
   pine:()=>PS.list.map(s=>({id:s.id,name:s.name,code:s.code,on:s.on,over:s.over,hide:!!s.hide})),
   tpl:()=>TPL,
-  app:()=>Object.assign({},APP,{sess:SESS}),
+  app:()=>APP,
   fav:()=>FAV
 };
 const TS=(()=>{try{return JSON.parse(localStorage.getItem('tickline-ts')||'{}')||{}}catch(e){return{}}})();
@@ -5129,7 +5402,8 @@ const apply={
   },
   lay(v){if(v&&LAYS.some(x=>x[0]===v.k)){setLayout(v.k,Array.isArray(v.m)?v.m:[],true);lsSet('tickline-lay',{k:LAYK,m:minis.map(p=>({sym:p.sym,tf:p.tf}))})}},
   fav(v){if(!v||!Array.isArray(v.l))return;FAV=Object.assign({l:[],x:null,y:null,c:0,off:0},v);FAV.l=FAV.l.filter(k=>DTM[k]);try{localStorage.setItem('tickline-fav',JSON.stringify(FAV))}catch(e){}renderFav()},
-  app(v){if(!v||typeof v!=='object')return;const{sess,...r}=v;APP=r;try{localStorage.setItem('tickline-app',JSON.stringify(APP))}catch(e){}setSess(!!sess);readColors();redrawAll();req()},
+  app(v){if(!v||typeof v!=='object')return;const{sess,...r}=v;APP=r;try{localStorage.setItem('tickline-app',JSON.stringify(APP))}catch(e){}readColors();redrawAll();req()},
+  ses(v){SES=sesSan(v);lsSet('tickline-ses',SES);renderSES();req()},
   tpl(v){TPL=tplSan(v);lsSet('tickline-tpl',TPL);renderTpl()},
   kl(v){KL=klSan(v);lsSet('tickline-kl',KL);renderKL();klCalc();req()},
   ma(v){MAS=maSan(v);lsSet('tickline-mas',MAS);renderMAs();calc();req()},
@@ -5329,8 +5603,8 @@ function paintSet(){
   $('#setCandles').innerHTML=APPF.slice(0,6).map(f=>mk(f[0],f[1],f[2])).join('')+`<label style="grid-column:1/-1">Candle width<input type="range" min="30" max="95" value="${APP.cw||70}" data-ak="cw"></label>`;
   $('#setChart').innerHTML=APPF.slice(6).map(f=>mk(f[0],f[1],f[2])).join('');
   $('#setCursor').innerHTML=`<label>Colour<input type="color" data-ak="xh" value="${toHex(COL.xh)}"></label><label>Width<select data-ak="xw"><option value="1">1px</option><option value="1.5">1.5px</option><option value="2">2px</option></select></label><label>Style<select data-ak="xs"><option value="dashed">Dashed</option><option value="solid">Solid</option><option value="dotted">Dotted</option></select></label><label>Lines<select data-ak="xm"><option value="cross">Cross</option><option value="v">Vertical</option><option value="h">Horizontal</option><option value="off">Off</option></select></label>`;
-  [['xw',APP.xw||1],['xs',APP.xs||'dashed'],['xm',APP.xm||'cross'],['sm',APP.sm||'auto'],['bz',APP.bz||'auto']].forEach(([k,v])=>{const e=document.querySelector('[data-ak="'+k+'"]');if(e)e.value=String(v)});
-  $('#setSess').checked=SESS;$('#setGH').checked=APP.gh!==false;$('#setGV').checked=APP.gv!==false;
+  [['xw',APP.xw||1],['xs',APP.xs||'dashed'],['xm',APP.xm||'cross']].forEach(([k,v])=>{const e=document.querySelector('[data-ak="'+k+'"]');if(e)e.value=String(v)});
+  $('#setGH').checked=APP.gh!==false;$('#setGV').checked=APP.gv!==false;
 }
 skinPops.push(()=>{if(!$('#setPop').hidden)paintSet()});
 function placeSet(){const p=$('#setPop'),r=$('#setBtn').getBoundingClientRect(),w=Math.min(320,innerWidth-16);p.style.position='fixed';p.style.width=w+'px';p.style.top=(r.bottom+6)+'px';p.style.right='auto';p.style.left=Math.max(8,Math.min(r.left,innerWidth-w-8))+'px';p.style.maxHeight=(innerHeight-r.bottom-20)+'px'}
@@ -5338,7 +5612,7 @@ $('#setBtn').onclick=e=>{e.stopPropagation();const o=$('#setPop').hidden;closePo
 addEventListener('resize',()=>{if(!$('#setPop').hidden)placeSet()});
 $('#setPop').addEventListener('click',e=>e.stopPropagation());
 $('#setPop').addEventListener('input',e=>{const k=e.target.dataset.ak;if(!k)return;APP[k]=(k==='cw'||k==='xw')?+e.target.value:e.target.value;readColors();saveApp();req();redrawAll()});
-$('#setSess').onchange=e=>setSess(e.target.checked);
+$('#setSesGo').onclick=e=>{e.stopPropagation();closePops();if(!SES.on){SES.on=true;SES.hide=false;sesSave()}renderSES();ip.hidden=false;sesBox.scrollIntoView({block:'nearest'})};
 $('#setGH').onchange=e=>{APP.gh=e.target.checked;saveApp();req()};
 $('#setGV').onchange=e=>{APP.gv=e.target.checked;saveApp();req()};
 $('#setReset').onclick=()=>{APP={};saveApp();readColors();paintSet();req();redrawAll()};
