@@ -486,7 +486,7 @@ body[data-view="landing"]{padding-block:0}
 #ofChip{position:absolute;z-index:6;top:40px;right:74px;display:flex;align-items:center;gap:4px;padding:3px 8px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--muted);font:600 11px Inter,system-ui,sans-serif;cursor:pointer;opacity:.92}
 #ofChip[hidden]{display:none}
 #ofChip .ofd{display:inline-block;width:7px;height:7px;border-radius:50%;background:#787b86;opacity:.5}
-#ofChip .ofd.ok{background:#f5a524;opacity:1}#ofChip .ofd.live{background:var(--up);opacity:1}#ofChip .ofd.fail{background:var(--down);opacity:1}
+#ofChip .ofd.na{background:transparent;border:1px solid #787b86;box-sizing:border-box;opacity:.7}#ofChip .ofd.ok{background:#f5a524;opacity:1}#ofChip .ofd.live{background:var(--up);opacity:1}#ofChip .ofd.fail{background:var(--down);opacity:1}
 #ofChip .ofl{margin-left:6px;font-weight:500}#ofChip b{font-weight:700}
 #ofChip.flash{animation:ofFlash 1.2s}@keyframes ofFlash{0%,60%{box-shadow:0 0 0 3px rgba(242,54,69,.55)}100%{box-shadow:none}}
 #ofPop{position:absolute;z-index:7;top:66px;right:74px;width:300px;max-height:60%;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:12px Inter,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.18)}
@@ -494,9 +494,20 @@ body[data-view="landing"]{padding-block:0}
 #ofPop .ofr{display:flex;justify-content:space-between;gap:8px;padding:2px 0}#ofPop .m{color:var(--muted)}#ofPop p{margin:8px 0 0;font-size:11px}
 body.fs #ofChip{top:8px}
 #legend .chip .ci{color:var(--muted);font:11px var(--mono);margin:0 2px 0 4px;white-space:nowrap;display:inline-flex;align-items:center;gap:3px}#legend .chip .ci b{font-weight:600;color:var(--fg)}#legend .chip .ci b.up{color:var(--up)}#legend .chip .ci b.dn{color:var(--down)}
-#legend .chip .wds{display:inline-flex;gap:2px;margin-right:3px}#legend .chip .wd{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--muted);opacity:.45}#legend .chip .wd.on{background:var(--up);opacity:1}#legend .chip .wd.bad{background:var(--down);opacity:1}
+#legend .chip .wds{display:inline-flex;gap:2px;margin-right:3px}#legend .chip .wd{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--muted);opacity:.45}#legend .chip .wd.on{background:var(--up);opacity:1}#legend .chip .wd.bad{background:var(--down);opacity:1}#legend .chip .wd.na,#whHead .wd.na{background:transparent;border:1px solid var(--muted);box-sizing:border-box;opacity:.7}
 #legend .chip button.on{color:var(--accent)}
 #indPop label.indx .indset{margin-left:auto;border:0;background:transparent;color:var(--accent);font:600 11px Inter,system-ui,sans-serif;padding:2px 4px;cursor:pointer}
+#paneNw{display:flex;flex-direction:column;min-height:0}#paneNw[hidden]{display:none}
+#paneNw .nwh{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid var(--line)}#paneNw .nwh button{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:6px;padding:3px 10px;font:600 12px Inter,system-ui,sans-serif;cursor:pointer}
+#paneNw .nwh button.on{color:var(--fg);border-color:var(--accent)}#paneNw .nwh span{flex:1;color:var(--muted);font-size:11px;text-align:right}#paneNw .nwh button[data-nv=r]{padding:3px 8px}
+#paneNw .nwl{overflow:auto;flex:1}#paneNw .nwi{display:block;padding:9px 12px;border-bottom:1px solid var(--line);color:var(--fg);text-decoration:none}#paneNw .nwi:hover{background:var(--hover,rgba(127,127,127,.08))}
+#paneNw .nwi.hl{background:rgba(41,98,255,.1);box-shadow:inset 3px 0 0 var(--accent)}#paneNw .nwm{display:flex;gap:8px;color:var(--muted);font-size:11px;margin-bottom:3px}
+#paneNw .nwt{font-weight:600;font-size:13px;line-height:1.35}#paneNw .nws{color:var(--muted);font-size:12px;line-height:1.4;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#paneNw .ffd{position:sticky;top:0;background:var(--panel);padding:8px 12px 4px;font:700 11px Inter,system-ui,sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid var(--line)}
+#paneNw .ffe{display:grid;grid-template-columns:auto 8px 34px 1fr;grid-template-rows:auto auto;column-gap:6px;padding:6px 12px;border-bottom:1px solid var(--line);font-size:12.5px;align-items:center}
+#paneNw .ffe i{width:8px;height:8px;border-radius:2px}#paneNw .ffe .fft{color:var(--muted);white-space:nowrap;min-width:40px;font-variant-numeric:tabular-nums}#paneNw .ffe .ffn{font-weight:600}#paneNw .ffe em{color:var(--accent);font-style:normal;font-weight:600}
+#paneNw .ffe .ffv{grid-column:4;color:var(--muted);font-size:11.5px;font-variant-numeric:tabular-nums}#paneNw .ffe.past{opacity:.5}#paneNw .ffe.next{background:rgba(41,98,255,.08);box-shadow:inset 3px 0 0 var(--accent)}
+#paneNw .nwe,#paneNw .nwf{color:var(--muted);font-size:12px;padding:12px}#paneNw .nwf{padding:6px 12px;border-top:1px solid var(--line);font-size:11px}
 .fpb{border:1px solid var(--line);background:transparent;color:var(--fg);border-radius:5px;padding:1px 8px;font:600 11px Inter,system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
 .fpb:hover{background:var(--hover,rgba(127,127,127,.12))}
 #whHead{position:absolute;z-index:6;left:8px;top:96px;max-width:62%;padding:3px 8px;border-radius:6px;border:1px solid var(--line);background:var(--panel);font:12px Inter,system-ui,sans-serif;color:var(--muted);opacity:.95}
@@ -584,6 +595,18 @@ body.fs #fsBar{display:flex;position:absolute;z-index:45;bottom:calc(env(safe-ar
         <div class="setrow"><span>Theme</span><select id="skinSel" aria-label="Theme"></select></div>
         <label class="opt chk"><input type="checkbox" id="udChk"> Red up, green down</label>
         <div class="setrow"><span>Data</span><select id="src" aria-label="Data source"><option value="sim">Simulated data</option><option value="spot">Binance Spot</option><option value="fut">Binance Futures</option></select></div>
+        <div class="mh">News</div>
+        <label class="opt chk"><input type="checkbox" id="nwOn"> Show news (News tab beside the watchlist)</label>
+        <label class="opt chk"><input type="checkbox" id="nwFlags"> News flags on the chart</label>
+        <label class="opt chk"><input type="checkbox" id="nwPop"> Pop-up when a new story about this symbol comes out</label>
+        <div class="setrow"><span>Finnhub key</span><input id="nwKey" type="password" placeholder="optional, free at finnhub.io" autocomplete="off" spellcheck="false" style="flex:1;min-width:0"></div>
+        <div class="ghm" id="nwMsg"></div>
+        <div class="mh">Economic calendar (Forex Factory)</div>
+        <label class="opt chk"><input type="checkbox" id="ffOn"> Show this week's events (Calendar in the News tab)</label>
+        <label class="opt chk"><input type="checkbox" id="ffChart"> Event markers on the chart</label>
+        <div class="setrow"><span>Impact</span><select id="ffImp" aria-label="Impact"><option value="h">High only</option><option value="hm">High and medium</option><option value="all">All</option></select></div>
+        <div class="setrow"><span>Currencies</span><select id="ffCur" aria-label="Currencies"><option value="all">All</option><option value="major">USD EUR GBP JPY CNY</option><option value="usd">USD only</option></select></div>
+        <div class="setrow"><span>Alert before high impact</span><select id="ffLead" aria-label="Alert before high-impact events"><option value="0">Off</option><option value="5">5 min</option><option value="15">15 min</option><option value="30">30 min</option><option value="60">1 hour</option></select></div>
         <div id="ghBox" hidden>
           <div class="mh">Cloud sync (GitHub)</div>
           <div class="ghm" id="ghMsg"></div>
@@ -648,7 +671,7 @@ body.fs #fsBar{display:flex;position:absolute;z-index:45;bottom:calc(env(safe-ar
 
   <aside class="side box">
     <div class="quote" id="quote"></div>
-    <div class="tabs"><button class="on" data-tab="wl">Watchlist</button><button data-tab="tr">Paper trade</button><button data-tab="al">Alerts</button><button data-tab="ob">Objects</button></div>
+    <div class="tabs"><button class="on" data-tab="wl">Watchlist</button><button data-tab="tr">Paper trade</button><button data-tab="al">Alerts</button><button data-tab="ob">Objects</button><button data-tab="nw">News</button></div>
     <div class="pane" id="paneWl">
       <div class="wlsel"><select id="wlSel" aria-label="Watchlist"></select><button class="btn" id="wlNew" title="Create a new list">+ List</button><button class="btn" id="wlRen" title="Rename this list">Rename</button><button class="btn" id="wlSec" title="Add a section header">+ Section</button><button class="btn" id="wlDelL">Delete list</button></div>
       <div id="wlName" hidden><input id="wlNameI" maxlength="40" aria-label="Name"><button class="btn on" id="wlNameOk">OK</button><button class="btn" id="wlNameX" aria-label="Cancel">✕</button></div>
@@ -673,6 +696,7 @@ body.fs #fsBar{display:flex;position:absolute;z-index:45;bottom:calc(env(safe-ar
         <div class="note">Market orders fill at the simulated last price. Starting balance 100,000. Nothing here is real money.</div>
       </div>
     </div>
+    <div class="pane" id="paneNw" hidden></div>
     <div class="pane" id="paneOb" hidden><div class="obh">Drawings on <b id="obSym"></b></div><div id="obList"></div></div>
     <div class="pane" id="paneAl" hidden>
       <div class="trade">
@@ -1098,14 +1122,16 @@ const SESP={
   us:{n:'US stocks',tzn:'New York time',tz:'America/New_York',z:[['pre','Pre-market',240,570,'#e09f3e',.07],['reg','Regular',570,960,'#2f9e6e',.05],['post','After-hours',960,1200,'#8b5cf6',.07],['closed','Closed',1200,240,'#8a8f99',.10]]},
   gl:{n:'Asia / London / New York',tzn:'UTC',tz:'UTC',z:[['asia','Asia',0,540,'#4aa3df',.07],['ldn','London',420,960,'#e09f3e',.07],['ny','New York',780,1320,'#2f9e6e',.07]]}};
 const SESTZ=[['auto','Market default'],['UTC','00:00 UTC (05:30 IST)'],['Asia/Kolkata','00:00 India (IST)'],['America/New_York','00:00 New York'],['Europe/London','00:00 London']];
-const SESDEF=()=>({on:false,hide:false,preset:'auto',shade:true,strip:true,labels:true,z:{},brk:{on:true,tz:'auto',color:'',style:'dashed',w:1,labels:true}});
+const SESDEF=()=>({on:false,hide:false,preset:'auto',shade:true,strip:true,labels:true,hl:true,hlN:3,hlExt:'broken',hlStyle:'solid',hlW:1,hlLab:true,hlPrice:true,hlMid:false,z:{},brk:{on:true,tz:'auto',color:'',style:'dashed',w:1,labels:true}});
 function sesSan(v){
   const d=SESDEF();if(!v||typeof v!=='object')return d;
   d.on=!!v.on;d.hide=!!v.hide;if(['auto','in','us','gl'].includes(v.preset))d.preset=v.preset;
-  ['shade','strip','labels'].forEach(k=>{if(v[k]===false)d[k]=false});
+  ['shade','strip','labels','hl','hlLab','hlPrice'].forEach(k=>{if(v[k]===false)d[k]=false});d.hlMid=!!v.hlMid;
+  if(Number.isInteger(+v.hlN)&&+v.hlN>=1&&+v.hlN<=30)d.hlN=+v.hlN;if(['sess','broken','right'].includes(v.hlExt))d.hlExt=v.hlExt;
+  if(['solid','dashed','dotted'].includes(v.hlStyle))d.hlStyle=v.hlStyle;if([1,1.5,2,3].includes(+v.hlW))d.hlW=+v.hlW;
   const hex=c=>/^#[0-9a-f]{6}$/i.test(c),mins=x=>Number.isInteger(x)&&x>=0&&x<1440;
   if(v.z&&typeof v.z==='object')for(const key in v.z){const[pk,id]=key.split(':'),P=SESP[pk];if(!P||!P.z.some(z=>z[0]===id))continue;
-    const o=v.z[key]||{},r={};if(o.on===false)r.on=false;if(hex(o.c))r.c=o.c;if(+o.a>0&&+o.a<=.6)r.a=+o.a;if(mins(o.s))r.s=o.s;if(mins(o.e))r.e=o.e;d.z[key]=r}
+    const o=v.z[key]||{},r={};if(o.on===false)r.on=false;if(o.hl===false)r.hl=false;if(hex(o.lc))r.lc=o.lc;if(hex(o.c))r.c=o.c;if(+o.a>0&&+o.a<=.6)r.a=+o.a;if(mins(o.s))r.s=o.s;if(mins(o.e))r.e=o.e;d.z[key]=r}
   const b=v.brk||{};d.brk.on=b.on!==false;if(SESTZ.some(t=>t[0]===b.tz))d.brk.tz=b.tz;if(hex(b.color))d.brk.color=b.color;
   if(['solid','dashed','dotted'].includes(b.style))d.brk.style=b.style;if([1,1.5,2,3].includes(+b.w))d.brk.w=+b.w;d.brk.labels=b.labels!==false;
   return d;
@@ -1117,7 +1143,34 @@ try{const j=localStorage.getItem('tickline-ses');
 }catch(e){SES=SESDEF()}
 function sesPreset(){if(SES.preset!=='auto')return SES.preset;const x=(BY[S.sym]||{}).x||'';return /^(NSE|BSE|NFO|BFO)$/.test(x)?'in':(x==='NASDAQ'||x==='NYSE'||x==='AMEX')?'us':'gl'}
 function sesZones(){const k=sesPreset(),P=SESP[k];
-  return{k,tz:P.tz,z:P.z.map(([id,n,s0,e0,c,a])=>{const o=SES.z[k+':'+id]||{};return{id,n,key:k+':'+id,on:o.on!==false,s:o.s!=null?o.s:s0,e:o.e!=null?o.e:e0,c:o.c||c,a:o.a||a}})}}
+  return{k,tz:P.tz,z:P.z.map(([id,n,s0,e0,c,a])=>{const o=SES.z[k+':'+id]||{};return{id,n,key:k+':'+id,on:o.on!==false,hl:o.hl!==false&&id!=='closed',s:o.s!=null?o.s:s0,e:o.e!=null?o.e:e0,c:o.c||c,a:o.a||a,lc:o.lc||o.c||c}})}}
+const SESHC={k:'',v:[]};
+function sesHL(){ // each session's high and low for the last few sessions, and the candle that later traded through each
+  const D=S.data,n=D.length,df=sesZones();if(!n)return[];
+  const key=[S.sym,S.sec,n,D[n-1].t,D[n-1].h,D[n-1].l,D[0].t,SES.preset,SES.hlN,JSON.stringify(SES.z)].join('|');if(SESHC.k===key)return SESHC.v;
+  const out=[],from=Math.max(0,n-6000);
+  df.z.forEach(z=>{if(!z.on||!z.hl||z.s===z.e)return;const wrap=z.s>z.e,occ=[];let cur=null;
+    for(let i=from;i<n;i++){const b=D[i],t=b.t,m=((Math.floor(t/60+tzOff(df.tz,t))%1440)+1440)%1440,inn=wrap?(m>=z.s||m<z.e):(m>=z.s&&m<z.e);
+      if(!inn){cur=null;continue}
+      if(!cur||t-D[cur.e].t>12*3600){cur={z,s:i,e:i,hi:b.h,lo:b.l};occ.push(cur)}else{cur.e=i;if(b.h>cur.hi)cur.hi=b.h;if(b.l<cur.lo)cur.lo=b.l}}
+    for(const o of occ.slice(-SES.hlN)){o.live=o.e===n-1&&!!cur&&cur===o;o.hiB=-1;o.loB=-1;
+      for(let k=o.e+1;k<n;k++){if(o.hiB<0&&D[k].h>o.hi)o.hiB=k;if(o.loB<0&&D[k].l<o.lo)o.loB=k;if(o.hiB>=0&&o.loB>=0)break}out.push(o)}});
+  SESHC.k=key;SESHC.v=out;return out}
+function drawSesHL(i0,i1,y,plotW,mainH){
+  if(!SES.on||SES.hide||S.hideInd||!SES.hl||S.sec>=86400||!S.data.length)return;
+  const O=sesHL();if(!O.length)return;const dash=SES.hlStyle==='dashed'?[6,4]:SES.hlStyle==='dotted'?[1.5,3]:[];
+  ctx.save();ctx.beginPath();ctx.rect(0,0,plotW,mainH);ctx.clip();ctx.lineWidth=SES.hlW;ctx.font='600 10px Inter,system-ui,sans-serif';ctx.textBaseline='bottom';ctx.textAlign='left';
+  const LB=[];
+  for(const o of O){const xs=xOfIdx(o.s)-S.barW/2,xe0=xOfIdx(o.e)+S.barW/2;if(xs>plotW)continue;
+    const lv=[['high',o.hi,o.hiB],['low',o.lo,o.loB]];if(SES.hlMid)lv.push(['mid',(o.hi+o.lo)/2,-2]);
+    for(const [k,p,br] of lv){let xe=xe0,broken=false;
+      if(o.live||SES.hlExt==='right')xe=plotW;else if(SES.hlExt==='broken'&&k!=='mid'){if(br>=0){xe=xOfIdx(br);broken=true}else xe=plotW}
+      if(xe<0)continue;const yy=Math.round(y(p))+.5;if(yy<-2||yy>mainH+2)continue;
+      ctx.strokeStyle=o.z.lc;ctx.globalAlpha=broken?.5:.95;ctx.setLineDash(k==='mid'?[2,3]:dash);ctx.beginPath();ctx.moveTo(Math.max(0,xs),yy);ctx.lineTo(Math.min(plotW,xe),yy);ctx.stroke();
+      if(SES.hlLab){const t=`${o.z.n} ${k}${SES.hlPrice?' '+fmt(p):''}`,w=ctx.measureText(t).width,x1=Math.min(plotW,xe),lx=Math.max(Math.max(0,xs)+3,x1-w-4);
+        if(x1-Math.max(0,xs)>w*.6){let ly=k==='low'?yy+12:yy-2;for(let g=0;g<4&&LB.some(r=>lx<r[0]+r[2]&&lx+w>r[0]&&Math.abs(ly-r[1])<11);g++)ly+=k==='low'?11:-11;
+          LB.push([lx,ly,w]);ctx.globalAlpha=broken?.6:1;ctx.fillStyle=o.z.lc;ctx.fillText(t,lx,ly)}}}}
+  ctx.restore();ctx.setLineDash([]);ctx.lineWidth=1;ctx.globalAlpha=1;ctx.font=MONO;ctx.textBaseline='middle'}
 const istHM=t=>{const m=((Math.floor(t/60+tzOff('Asia/Kolkata',t))%1440)+1440)%1440;return p2(Math.floor(m/60))+':'+p2(m%60)+' IST'};
 function drawSessions(i0,i1,plotW,mainH){
   if(!SES.on||SES.hide||S.hideInd||S.sec>=86400||!S.data.length)return;
@@ -1184,14 +1237,14 @@ const VBX={key:'',tok:0,rowSz:0,bars:new Map(),big:[],ws:null,histEnd:0,pend:[],
    - exact: Binance's individual aggregated trades, the most recent pages over REST plus every live trade;
    - estimated: 1-second (1m chart) or 1-minute candles, each spread over its own high-low range, for the time
      the exact trades don't cover. Gaps (a phone asleep, a dropped connection) are refilled when the page wakes. */
-const FPDEF=()=>({on:false,hide:false,mode:'bidask',usd:false,row:0,ratio:300,minImb:0,stack:3,poc:true,va:true,mig:false,zones:true,ua:true,npoc:true,
+const FPDEF=()=>({on:false,hide:false,zoomHide:true,minBar:20,mode:'bidask',usd:false,row:0,ratio:300,minImb:0,stack:3,poc:true,va:true,mig:false,zones:true,ua:true,npoc:true,
   bigCell:true,big:true,bigUsd:1000000,sig:true,sAbs:true,sTrap:true,sDiv:true,sDiv1:false,sExh:true,head:true,stats:true,vp:false,exact:30,hist:true,tap:true,
   cBuy:'#089981',cSell:'#f23645',cMix:'#787b86',cPoc:'#f5a524'});
 function fpSan(v){const d=FPDEF();if(!v||typeof v!=='object')return d;
   for(const k in d){if(!(k in v))continue;const t=typeof d[k];
     if(t==='boolean')d[k]=!!v[k];else if(t==='number'){const x=+v[k];if(Number.isFinite(x))d[k]=x}else if(k.startsWith('c')){if(/^#[0-9a-f]{6}$/i.test(v[k]||''))d[k]=v[k]}else d[k]=String(v[k])}
   if(!['bidask','delta','volume','trades','avg'].includes(d.mode))d.mode='bidask';d.ratio=Math.max(110,Math.min(2000,d.ratio));d.stack=Math.max(2,Math.min(10,Math.round(d.stack)));
-  d.exact=Math.max(0,Math.min(120,Math.round(d.exact)));d.row=Math.max(0,d.row);d.bigUsd=Math.max(1000,d.bigUsd);return d}
+  d.minBar=Math.max(2,Math.min(120,Math.round(d.minBar)));d.exact=Math.max(0,Math.min(120,Math.round(d.exact)));d.row=Math.max(0,d.row);d.bigUsd=Math.max(1000,d.bigUsd);return d}
 let FP=FPDEF();try{const j=localStorage.getItem('tickline-fp');if(j)FP=fpSan(JSON.parse(j))}catch(e){FP=FPDEF()}
 // FPX: the candles of the chart on screen; FPS: the trades and small candles of one symbol (shared by every timeframe)
 const FPX={key:'',rs:0,bars:new Map(),ver:0,struct:0,txt:null,cache:null,sig:[],panel:null,panelTab:'bar'};
@@ -1399,8 +1452,10 @@ function fpOv(a0){
 const fpNum=(v,usd,p)=>{const x=usd?v*p:v,a=Math.abs(x),s=x<0?'-':'',pre=usd?'$':'';return s+pre+(a>=1e9?(a/1e9).toFixed(1)+'B':a>=1e6?(a/1e6).toFixed(1)+'M':a>=1e4?(a/1e3).toFixed(1)+'K':a>=100?a.toFixed(0):a>=10?a.toFixed(1):a>=1?a.toFixed(2):a>0?a.toPrecision(2):'0')};
 const FPTC=new Map();const fpTint=(hex,al)=>{const k=hex+(Math.round(al*20));let v=FPTC.get(k);if(!v){v=colorWithAlpha(hex,Math.round(al*20)/20);FPTC.set(k,v)}return v};
 function drawFP(i0,i1,y,plotW,mainH){
-  FPX.txt=null;
+  FPX.txt=null;FPX.shown=false;
   if(!FP.on||FP.hide||!fpMine()||FPX.key.split('|')[1]!==binSym(S.sym))return;
+  if(FP.zoomHide&&S.barW<FP.minBar)return; // zoomed out: plain candles, like Coinglass Legend
+  FPX.shown=true;
   const D=S.data,n=D.length,rs=FPX.rs,bw=S.barW,rowPx=Math.abs(y(0)-y(rs)),C=COL,a0=Math.max(0,i0),a1=Math.min(n-1,i1);if(a1<a0)return;
   fpLazy(a0);
   const merge=Math.max(1,Math.ceil(9/Math.max(rowPx,.01))),cellH=rowPx*merge,text=bw>=46&&cellH>=10&&cellH<200,colW=Math.max(1,bw*.92);
@@ -1507,20 +1562,22 @@ function fpPanel(){
    several prices arrives as several fills, so fills from one exchange, on one side, within 80 ms are joined into one order.
    History: the last few minutes each exchange gives out when the chart opens, plus everything seen while Tickline is
    open (kept on this device for 7 days). */
-const WHDEF=()=>({on:false,hide:false,auto:true,min:500000,bnF:true,bnS:true,by:true,okx:true,cb:true,bub:true,lab:true,strip:true,feed:false,alert:true,alertX:3,cBuy:'#089981',cSell:'#f23645'});
+const WHDEF=()=>({on:false,hide:false,auto:true,min:500000,sizes:{},bnF:true,bnS:true,by:true,okx:true,cb:true,bub:true,lab:true,strip:true,feed:false,alert:true,alertX:3,cBuy:'#089981',cSell:'#f23645'});
 function whSan(v){const d=WHDEF();if(!v||typeof v!=='object')return d;
   for(const k in d){if(!(k in v))continue;const t=typeof d[k];if(t==='boolean')d[k]=!!v[k];else if(t==='number'){const x=+v[k];if(Number.isFinite(x))d[k]=x}else if(/^#[0-9a-f]{6}$/i.test(v[k]||''))d[k]=v[k]}
+  if(v.sizes&&typeof v.sizes==='object')for(const k in v.sizes){const c=String(k).toUpperCase(),x=+v.sizes[k];if(/^[A-Z0-9]{1,15}$/.test(c)&&x>=1000&&x<=1e10)d.sizes[c]=x}
   d.min=Math.max(1000,d.min);d.alertX=Math.max(1,Math.min(50,d.alertX));return d}
 let WH=WHDEF();try{const j=localStorage.getItem('tickline-wh');if(j)WH=whSan(JSON.parse(j))}catch(e){WH=WHDEF()}
 function whK(v){return v>=1e9?'$'+(v/1e9).toFixed(2)+'B':v>=1e6?'$'+(v/1e6).toFixed(1)+'M':v>=1e3?'$'+(v/1e3).toFixed(0)+'K':'$'+Math.round(v)}
 const WHEX={bnF:['Binance perp','BN-P'],bnS:['Binance spot','BN-S'],by:['Bybit perp','BYB'],okx:['OKX perp','OKX'],cb:['Coinbase spot','CB']},WHK=Object.keys(WHEX);
-const WHX={key:'',tok:0,base:'',ws:{},st:{},last:{},ct:0,ev:[],grp:{},cut:{},live0:{},al:0,ver:0,hit:[],wd:0,svT:0};
+const WHX={key:'',tok:0,base:'',v:null,ws:{},st:{},last:{},ct:0,ev:[],grp:{},cut:{},live0:{},al:0,ver:0,hit:[],wd:0,svT:0};
 const whNeed=()=>WH.on&&S.real&&!RP.on&&(isCrypto(S.sym)||!!BY[S.sym].fut);
 const whKey=()=>ofBase(S.sym)+'|'+WHK.filter(k=>WH[k]).join(',');
-function whMin(){if(!WH.auto)return WH.min;const b=WHX.base||String(S.sym||'').replace(/USDT?$/,'');return b==='BTC'?500000:b==='ETH'?250000:/^(SOL|XRP|BNB|DOGE)$/.test(b)?100000:50000}
+function whCoin(){const b=WHX.base||String(S.sym||'').replace(/USDT?$/,'');return{raw:b,coin:b.replace(/^(1000000|100000|10000|1000|1M)(?=[A-Z0-9]{2})/,'')}}
+function whMin(){const {raw,coin}=whCoin(),own=WH.sizes&&(WH.sizes[raw]||WH.sizes[coin]);if(own>0)return own;if(!WH.auto)return WH.min;const b=raw;return b==='BTC'?500000:b==='ETH'?250000:/^(SOL|XRP|BNB|DOGE)$/.test(b)?100000:50000}
 function whSync(){
   const key=whNeed()?whKey():'';if(key===WHX.key){whHead();return}whStop();if(!key){whHead();return}
-  const tok=++WHX.tok;Object.assign(WHX,{key,base:key.split('|')[0],ws:{},st:{},last:{},ct:0,grp:{},cut:{},live0:{},al:Date.now()/1000,hit:[]});
+  const tok=++WHX.tok;Object.assign(WHX,{key,base:key.split('|')[0],v:ofVen(S.sym),ws:{},st:{},last:{},ct:0,grp:{},cut:{},live0:{},al:Date.now()/1000,hit:[]});
   WHX.ev=whLoad(WHX.base);WHK.forEach(k=>{if(WH[k])WHX.st[k]='…'});whOpen(tok);whRest(tok);WHX.wd=setInterval(()=>whWatch(tok),10000);WHX.ver++;whHead();req()}
 function whStop(){WHX.tok++;if(WHX.key)whSave();WHX.key='';clearInterval(WHX.wd);
   for(const k in WHX.ws){const w=WHX.ws[k];if(w){w.onclose=null;try{w.close()}catch(e){}}}WHX.ws={};for(const k in WHX.grp)clearTimeout(WHX.grp[k].tm);WHX.grp={}}
@@ -1542,28 +1599,30 @@ function whFlush(G,k){const g=G[k];if(!g)return;clearTimeout(g.tm);delete G[k];i
   if(!A.length||A[A.length-1][0]<=e[0])A.push(e);else{let lo=0,hi=A.length;while(lo<hi){const m=(lo+hi)>>1;if(A[m][0]<=e[0])lo=m+1;else hi=m}A.splice(lo,0,e)}
   if(A.length>6000)A.splice(0,1000);WHX.ver++;clearTimeout(WHX.svT);WHX.svT=setTimeout(whSave,8000);if(e[2]>=whMin())req()}
 /* the last few minutes over REST */
+function whNA(ex){WHX.st[ex]='na';const w=WHX.ws[ex];if(w){w.onclose=null;try{w.close()}catch(e){}WHX.ws[ex]=null}whHead();req()}
 async function whRest(tok){
-  const b=WHX.base,ok=()=>tok===WHX.tok;
-  const run=async(ex,fn)=>{if(!WH[ex])return;let fills;try{fills=await fn()}catch(e){if(ok()&&WHX.st[ex]!=='live'){WHX.st[ex]='fail';whHead()}return}
+  const V=WHX.v,u=V.mult,ok=()=>tok===WHX.tok;
+  const run=async(ex,fn)=>{if(!WH[ex])return;let fills;try{fills=await fn()}catch(e){if(!ok())return;if(NA_RE.test(e.message||''))whNA(ex);else if(WHX.st[ex]!=='live'){WHX.st[ex]='fail';whHead()}return}
     if(!ok())return;fills.sort((x,y)=>x[0]-y[0]);const G={};for(const f of fills)whFill(ex,f[0],f[1],f[2],f[3],G);for(const k in G)whFlush(G,k);
     if(fills.length)WHX.cut[ex]=Math.max(WHX.cut[ex]||0,fills[fills.length-1][0]);if(WHX.st[ex]==='…')WHX.st[ex]='ok';whHead();req()};
-  const bn=async u=>{const last=await ofGet(`${u}/aggTrades?symbol=${b}USDT&limit=1000`,12000);let all=last;
-    if(last.length){const top=last[0].a;const more=await Promise.all([1,2].map(m=>ofGet(`${u}/aggTrades?symbol=${b}USDT&fromId=${Math.max(0,top-1000*m)}&limit=1000`,12000).catch(()=>[])));more.forEach(a=>{all=all.concat(a)})}
-    const seen=new Set();return all.filter(t=>!seen.has(t.a)&&seen.add(t.a)).map(t=>[t.T,+t.p,+t.q,!t.m])};
+  const bn=async(url,sym,k)=>{const last=await ofGet(`${url}/aggTrades?symbol=${sym}&limit=1000`,12000);let all=last;
+    if(last.length){const top=last[0].a;const more=await Promise.all([1,2].map(m=>ofGet(`${url}/aggTrades?symbol=${sym}&fromId=${Math.max(0,top-1000*m)}&limit=1000`,12000).catch(()=>[])));more.forEach(a=>{all=all.concat(a)})}
+    const seen=new Set();return all.filter(t=>!seen.has(t.a)&&seen.add(t.a)).map(t=>[t.T,+t.p*k,+t.q/k,!t.m])};
   await Promise.all([
-    run('bnF',()=>bn('https://fapi.binance.com/fapi/v1')),run('bnS',()=>bn('https://api.binance.com/api/v3')),
-    run('by',async()=>{const j=await ofGet(`https://api.bybit.com/v5/market/recent-trade?category=linear&symbol=${b}USDT&limit=1000`,12000);return(j.result&&j.result.list||[]).map(x=>[+x.time,+x.price,+x.size,x.side==='Buy'])}),
-    run('okx',async()=>{await whCt();let out=[],after='';for(let p=0;p<6;p++){const j=await ofGet(`https://www.okx.com/api/v5/market/history-trades?instId=${b}-USDT-SWAP&limit=100${after?'&type=1&after='+after:''}`,12000);const d=j.data||[];
-        out=out.concat(d.map(x=>[+x.ts,+x.px,+x.sz*WHX.ct,x.side==='buy']));if(d.length<100)break;after=d[d.length-1].tradeId}return out}),
-    run('cb',async()=>{const a=await ofGet(`https://api.exchange.coinbase.com/products/${b}-USD/trades?limit=1000`,12000);return(Array.isArray(a)?a:[]).map(x=>[Date.parse(x.time),+x.price,+x.size,x.side==='sell'])}) // Coinbase reports the maker's side
+    run('bnF',()=>bn('https://fapi.binance.com/fapi/v1',V.bnF,1)),run('bnS',()=>bn('https://api.binance.com/api/v3',V.bnS,u)),
+    run('by',async()=>{const j=await ofGet(`https://api.bybit.com/v5/market/recent-trade?category=linear&symbol=${V.by}&limit=1000`,12000);if(j.retCode&&j.retCode!==0)throw new Error('not listed');return(j.result&&j.result.list||[]).map(x=>[+x.time,+x.price,+x.size,x.side==='Buy'])}),
+    run('okx',async()=>{await whCt();let out=[],after='';for(let p=0;p<6;p++){const j=await ofGet(`https://www.okx.com/api/v5/market/history-trades?instId=${V.okx}&limit=100${after?'&type=1&after='+after:''}`,12000);const d=j.data||[];
+        out=out.concat(d.map(x=>[+x.ts,+x.px*u,+x.sz*WHX.ct/u,x.side==='buy']));if(d.length<100)break;after=d[d.length-1].tradeId}return out}),
+    run('cb',async()=>{const a=await ofGet(`https://api.exchange.coinbase.com/products/${V.cb}/trades?limit=1000`,12000);return(Array.isArray(a)?a:[]).map(x=>[Date.parse(x.time),+x.price*u,+x.size/u,x.side==='sell'])}) // Coinbase reports the maker's side
   ])}
-async function whCt(){if(!WHX.ct){const ins=await ofGet(`https://www.okx.com/api/v5/public/instruments?instType=SWAP&instId=${WHX.base}-USDT-SWAP`,12000);WHX.ct=+((ins.data||[])[0]||{}).ctVal||0}if(!WHX.ct)throw new Error('no contract size')}
+async function whCt(){if(!WHX.ct){const ins=await ofGet(`https://www.okx.com/api/v5/public/instruments?instType=SWAP&instId=${WHX.v.okx}`,12000);WHX.ct=+((ins.data||[])[0]||{}).ctVal||0}if(!WHX.ct)throw new Error('not listed')}
 /* live */
 function whWS(ex,url,tok,onOpen,onMsg,ping){
-  const go=()=>{if(tok!==WHX.tok)return;let w;try{w=new WebSocket(url)}catch(e){WHX.st[ex]='fail';return}
+  const go=()=>{if(tok!==WHX.tok||WHX.st[ex]==='na')return;let w;try{w=new WebSocket(url)}catch(e){WHX.st[ex]='fail';return}
     WHX.ws[ex]=w;let pt=0;
-    w.onopen=()=>{WHX.last[ex]=Date.now();try{onOpen&&onOpen(w)}catch(e){}if(ping)pt=setInterval(()=>{try{w.send(ping)}catch(e){}},20000)};
-    w.onmessage=e=>{if(tok!==WHX.tok)return;let m;try{m=JSON.parse(e.data)}catch(x){return}try{onMsg(m)}catch(x){}};
+    w.onopen=()=>{WHX.last[ex]=Date.now();try{onOpen&&onOpen(w)}catch(e){}if(ping)pt=setInterval(()=>{try{w.send(ping)}catch(e){}},20000);if(WHX.st[ex]!=='na'){WHX.st[ex]='live';whHead()}};
+    w.onmessage=e=>{if(tok!==WHX.tok)return;let m;try{m=JSON.parse(e.data)}catch(x){return}WHX.last[ex]=Date.now();
+      if((m.type==='error'&&/valid product|not.*(found|exist)/i.test((m.reason||'')+(m.message||'')))||(m.event==='error'&&/doesn't exist|not exist/i.test(m.msg||''))){whNA(ex);return}try{onMsg(m)}catch(x){}};
     w.onclose=()=>{clearInterval(pt);if(tok!==WHX.tok)return;WHX.ws[ex]=null;if(WHX.st[ex]==='live')WHX.st[ex]='ok';setTimeout(go,3000)};w.onerror=()=>{}};
   go()}
 function whWatch(tok){ // a silent socket (phone asleep, network change): reconnect
@@ -1571,15 +1630,15 @@ function whWatch(tok){ // a silent socket (phone asleep, network change): reconn
   for(const ex in WHX.ws){const w=WHX.ws[ex];if(w&&WHX.last[ex]&&now-WHX.last[ex]>60000){WHX.last[ex]=now;try{w.close()}catch(e){}}}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&WHX.key)whWatch(WHX.tok)});
 function whOpen(tok){
-  const b=WHX.base,lb=b.toLowerCase();
-  if(WH.bnF)whWS('bnF',`wss://fstream.binance.com/market/ws/${lb}usdt@aggTrade`,tok,null,d=>{if(d.e==='aggTrade')whFill('bnF',d.T,+d.p,+d.q,!d.m)});
-  if(WH.bnS)whWS('bnS',`wss://stream.binance.com:9443/ws/${lb}usdt@aggTrade`,tok,null,d=>{if(d.e==='aggTrade')whFill('bnS',d.T,+d.p,+d.q,!d.m)});
-  if(WH.by)whWS('by','wss://stream.bybit.com/v5/public/linear',tok,w=>w.send(JSON.stringify({op:'subscribe',args:[`publicTrade.${b}USDT`]})),m=>{
+  const V=WHX.v,u=V.mult;
+  if(WH.bnF)whWS('bnF',`wss://fstream.binance.com/market/ws/${V.bnF.toLowerCase()}@aggTrade`,tok,null,d=>{if(d.e==='aggTrade')whFill('bnF',d.T,+d.p,+d.q,!d.m)});
+  if(WH.bnS)whWS('bnS',`wss://stream.binance.com:9443/ws/${V.bnS.toLowerCase()}@aggTrade`,tok,null,d=>{if(d.e==='aggTrade')whFill('bnS',d.T,+d.p*u,+d.q/u,!d.m)});
+  if(WH.by)whWS('by','wss://stream.bybit.com/v5/public/linear',tok,w=>w.send(JSON.stringify({op:'subscribe',args:[`publicTrade.${V.by}`]})),m=>{
     if((m.topic||'').startsWith('publicTrade'))(m.data||[]).forEach(x=>whFill('by',+x.T,+x.p,+x.v,x.S==='Buy'))},JSON.stringify({op:'ping'}));
-  if(WH.okx)whCt().then(()=>whWS('okx','wss://ws.okx.com:8443/ws/v5/public',tok,w=>w.send(JSON.stringify({op:'subscribe',args:[{channel:'trades',instId:`${b}-USDT-SWAP`}]})),m=>{
-    if(m.arg&&m.arg.channel==='trades'&&m.data)m.data.forEach(x=>whFill('okx',+x.ts,+x.px,+x.sz*WHX.ct,x.side==='buy'))},'ping')).catch(()=>{if(tok===WHX.tok){WHX.st.okx='fail';whHead()}});
-  if(WH.cb)whWS('cb','wss://ws-feed.exchange.coinbase.com',tok,w=>w.send(JSON.stringify({type:'subscribe',product_ids:[`${b}-USD`],channels:['matches']})),m=>{
-    if(m.type==='match'||m.type==='last_match')whFill('cb',Date.parse(m.time),+m.price,+m.size,m.side==='sell')});
+  if(WH.okx)whCt().then(()=>whWS('okx','wss://ws.okx.com:8443/ws/v5/public',tok,w=>w.send(JSON.stringify({op:'subscribe',args:[{channel:'trades',instId:V.okx}]})),m=>{
+    if(m.arg&&m.arg.channel==='trades'&&m.data)m.data.forEach(x=>whFill('okx',+x.ts,+x.px*u,+x.sz*WHX.ct/u,x.side==='buy'))},'ping')).catch(e=>{if(tok===WHX.tok){if(NA_RE.test(e.message||''))whNA('okx');else{WHX.st.okx='fail';whHead()}}});
+  if(WH.cb)whWS('cb','wss://ws-feed.exchange.coinbase.com',tok,w=>w.send(JSON.stringify({type:'subscribe',product_ids:[V.cb],channels:['matches']})),m=>{
+    if(m.type==='match'||m.type==='last_match')whFill('cb',Date.parse(m.time),+m.price*u,+m.size/u,m.side==='sell')});
 }
 /* drawing: bubbles at the price and moment of each order, and a whale buy / sell strip under the candles */
 function whVisible(t0,t1){const A=WHX.ev,mn=whMin();let lo=0,hi=A.length;while(lo<hi){const m=(lo+hi)>>1;if(A[m][0]<t0)lo=m+1;else hi=m}
@@ -1597,7 +1656,7 @@ function drawWH(i0,i1,y,plotW,mainH){
       if(WH.lab&&e[2]>=mn*3){const t=`${whK(e[2])} ${WHEX[e[4]][1]}`;ctx.font='600 10px Inter,system-ui,sans-serif';const w=ctx.measureText(t).width+6,lx=x+r+3,ly=yy-7;
         if(lx+w<plotW&&!L.some(q=>lx<q[0]+q[2]&&lx+w>q[0]&&ly<q[1]+14&&ly+14>q[1])){L.push([lx,ly,w]);ctx.fillStyle=fpTint(C.bg,.85);ctx.fillRect(lx,ly,w,14);ctx.fillStyle=col;ctx.textAlign='left';ctx.fillText(t,lx+3,yy)}}}
     ctx.lineWidth=1}
-  if(WH.strip){const H=38,off=(FP.on&&!FP.hide&&FP.stats&&fpMine())?30:0,yb=mainH-4-off,mid=yb-H/2,sums=new Map();let mx=0;
+  if(WH.strip){const H=38,off=(FPX.shown&&FP.stats)?30:0,yb=mainH-4-off,mid=yb-H/2,sums=new Map();let mx=0;
     for(const e of ev){const [i]=pos(e);let s=sums.get(i);if(!s){s=[0,0];sums.set(i,s)}s[e[3]>0?0:1]+=e[2]}sums.forEach(s=>{mx=Math.max(mx,s[0],s[1])});
     ctx.fillStyle=fpTint(C.bg,.8);ctx.fillRect(0,yb-H,plotW,H);ctx.strokeStyle=fpTint(C.muted||'#787b86',.35);ctx.beginPath();ctx.moveTo(0,mid+.5);ctx.lineTo(plotW,mid+.5);ctx.stroke();
     const w=Math.max(1,bw*.7);if(mx>0)sums.forEach((s,i)=>{const x=xOfIdx(i)-w/2;if(s[0]){const h=s[0]/mx*(H/2-2);ctx.fillStyle=WH.cBuy;ctx.fillRect(x,mid-h,w,h)}if(s[1]){const h=s[1]/mx*(H/2-2);ctx.fillStyle=WH.cSell;ctx.fillRect(x,mid+1,w,h)}});
@@ -1617,7 +1676,7 @@ function whHead(){
     html=`<div class="whr"><b>Whale feed</b><span>≥ ${whK(whMin())} · last 24h</span><button data-wh="feed" class="fpb" title="Close the feed">×</button></div><div class="whf">${L.length?L.map(e=>`<div class="whi" data-t="${e[0]}"><span>${new Date(e[0]*1000).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'})}</span><b class="${e[3]>0?'up':'dn'}">${e[3]>0?'BUY':'SELL'} ${whK(e[2])}</b><span>${WHEX[e[4]][0]}</span><span>${fmt(e[1])}</span></div>`).join(''):'<div class="whi"><span>No orders this size in the last 24 hours yet. Tickline records them while it is open.</span></div>'}</div>`}
   else if(WH.hide)html=`<div class="whr"><b>Whale trades</b><span>hidden</span><button data-wh="eye" class="fpb">Show</button></div>`;
   else{const now=Date.now()/1000,mn=whMin(),A=whVisible(now-3600,Infinity);let bu=0,su=0,bn=0,sn=0;for(const e of A){if(e[3]>0){bu+=e[2];bn++}else{su+=e[2];sn++}}const net=bu-su;
-    const dots=WHK.filter(k=>WH[k]).map(k=>{const s=WHX.st[k];return`<i class="wd ${s==='live'?'on':s==='fail'?'bad':''}" title="${WHEX[k][0]}: ${s==='live'?'live':s==='fail'?'not reachable':s==='ok'?'history only, connecting…':'connecting…'}"></i>`}).join('');
+    const dots=WHK.filter(k=>WH[k]).map(k=>{const s=WHX.st[k];return`<i class="wd ${s==='live'?'on':s==='fail'?'bad':s==='na'?'na':''}" title="${WHEX[k][0]}: ${s==='live'?'live':s==='fail'?'not reachable':s==='na'?'this coin is not listed there':'connecting…'}"></i>`}).join('');
     html=`<div class="whr"><b>Whale trades</b><span class="x">≥ ${whK(mn)}</span><span>${dots}</span><span class="x">1h buy <b class="up">${whK(bu)}</b> (${bn})</span><span class="x">sell <b class="dn">${whK(su)}</b> (${sn})</span><span>1h net <b class="${net>=0?'up':'dn'}">${net>=0?'+':'-'}${whK(Math.abs(net))}</b></span>`+
       `<button data-wh="feed" class="fpb">${WH.feed?'Feed ▴':'Feed ▾'}</button><button data-wh="eye" class="fpb">Hide</button></div>`;
     if(WH.feed){const L=whVisible(now-86400,Infinity).slice(-30).reverse();
@@ -1625,7 +1684,7 @@ function whHead(){
   if(h._h!==html){h.innerHTML=html;h._h=html;ovStack()}}
 function whInfo(){
   if(!WHX.key)return'<span class="ci">connecting…</span>';const now=Date.now()/1000;let net=0;for(const e of whVisible(now-3600,Infinity))net+=e[3]*e[2];
-  const dots=WHK.filter(k=>WH[k]).map(k=>{const s=WHX.st[k];return`<i class="wd ${s==='live'?'on':s==='fail'?'bad':''}" title="${WHEX[k][0]}: ${s==='live'?'live':s==='fail'?'not reachable':'connecting…'}"></i>`}).join('');
+  const dots=WHK.filter(k=>WH[k]).map(k=>{const s=WHX.st[k];return`<i class="wd ${s==='live'?'on':s==='fail'?'bad':s==='na'?'na':''}" title="${WHEX[k][0]}: ${s==='live'?'live':s==='fail'?'not reachable':s==='na'?'this coin is not listed there':'connecting…'}"></i>`}).join('');
   return`<span class="ci"><span class="wds">${dots}</span>1h <b class="${net>=0?'up':'dn'}">${net>=0?'+':'-'}${whK(Math.abs(net))}</b></span>`}
 function fpInfo(){
   if(!FP.head)return'';if(!fpMine())return'<span class="ci">loading…</span>';const D=S.data,n=D.length,c=n?fpStats(n-1):null,P=FPS.K.get(fpSrc().k),busy=!FPS.ready||(P&&P.busy);
@@ -1703,6 +1762,142 @@ function sdInfo(){if(!SDX.key)return'';if(SDX.busy)return'<span class="ci">loadi
   const s=sdShown().filter(z=>!z.broke),d=s.filter(z=>z.side>0).length,u=s.length-d;return`<span class="ci"><b class="up">${d}</b> demand · <b class="dn">${u}</b> supply</span>`}
 function sdSave(){lsSet('tickline-sd',SDZ);touch('sd');try{sdSync()}catch(e){}req()}
 
+/* ================= News =================
+   Headlines for the coin on the chart and for the whole market, TradingView-style: a News tab beside the
+   watchlist, flags on the chart at the candle where each story came out (hover to read, click to open the list),
+   and an optional pop-up for fresh stories. Sources: Free Crypto News (no key, crypto only) or Finnhub with a
+   free key (crypto plus US company news). Turned on and off in Settings. */
+const NWDEF=()=>({on:true,flags:true,pop:false,key:''});
+let NW=NWDEF();try{const j=JSON.parse(localStorage.getItem('tickline-news')||'null');if(j)NW=Object.assign(NWDEF(),{on:j.on!==false,flags:j.flags!==false,pop:!!j.pop,key:String(j.key||'').trim().slice(0,80)})}catch(e){}
+const NWX={coin:[],all:[],key:'',at:0,busy:false,err:'',seen:new Set(),primed:false,view:'coin',flags:[],hl:0,tok:0};
+const NWNAMES={BTC:'bitcoin',ETH:'ethereum|ether',SOL:'solana',XRP:'ripple|xrp',BNB:'bnb|binance coin',DOGE:'dogecoin',ADA:'cardano',AVAX:'avalanche',DOT:'polkadot',LINK:'chainlink',
+  TRX:'tron',TON:'toncoin',LTC:'litecoin',BCH:'bitcoin cash',SHIB:'shiba',PEPE:'pepe',SUI:'sui',APT:'aptos',ARB:'arbitrum',OP:'optimism',NEAR:'near protocol',ATOM:'cosmos',HYPE:'hyperliquid',UNI:'uniswap',XLM:'stellar',FIL:'filecoin'};
+const nwCrypto=()=>isCrypto(S.sym)||!!BY[S.sym].fut;
+function nwSubject(){ // what "this symbol" means for the news search
+  if(nwCrypto()){const c=ofVen(S.sym).coin;return{crypto:true,code:c,re:new RegExp(`\\b(${c}${NWNAMES[c]?'|'+NWNAMES[c]:''})\\b`,'i')}}
+  return{crypto:false,code:S.sym,re:new RegExp(`\\b(${S.sym}|${String(BY[S.sym].n||'').split(/[ ,./]/)[0]||S.sym})\\b`,'i')}}
+function nwTime(v){if(v==null||v==='')return 0;if(typeof v==='number')return v>1e12?v/1000:v;const n=+v;if(Number.isFinite(n))return n>1e12?n/1000:n;const t=Date.parse(v);return Number.isFinite(t)?t/1000:0}
+function nwNorm(list,tag){ // any provider's articles -> {t,title,url,src,sum,tick}
+  const A=Array.isArray(list)?list:list&&(list.articles||list.data||list.results||list.items||list.news)||[];const out=[];
+  for(const x of A){if(!x||typeof x!=='object')continue;const title=String(x.title||x.headline||'').trim(),url=String(x.link||x.url||x.canonical_link||'');
+    const t=nwTime(x.pub_date||x.pubDate||x.published_at||x.publishedAt||x.datetime||x.date||x.time||x.first_seen);if(!title||!t||!/^https?:\/\//.test(url))continue;
+    const src=typeof x.source==='string'?x.source:x.source&&x.source.name||x.source_name||'';let tick=x.tickers||x.related||x.symbols||[];if(typeof tick==='string')tick=tick.split(/[,\s]+/);
+    out.push({t,title,url,src:String(src).slice(0,40),sum:String(x.description||x.summary||'').replace(/<[^>]+>/g,'').slice(0,300),tick:tick.map(s=>String(s).toUpperCase()),tag})}
+  return out}
+function nwMerge(a){const seen=new Set(),out=[];for(const x of a.sort((p,q)=>q.t-p.t)){const k=x.url.replace(/[?#].*$/,'')||x.title;if(seen.has(k)||seen.has(x.title))continue;seen.add(k);seen.add(x.title);out.push(x)}return out.slice(0,300)}
+async function nwFetch(force){
+  if(!NW.on||NWX.busy)return;const sub=nwSubject(),key=(NW.key?'F':'C')+'|'+sub.code;
+  if(!force&&key===NWX.key&&Date.now()-NWX.at<180000)return;
+  if(key!==NWX.key){NWX.coin=[];NWX.primed=false;NWX.flags=[]}NWX.key=key;NWX.busy=true;NWX.at=Date.now();const tok=++NWX.tok;nwRender();
+  try{let coin=[],all=[];
+    if(NW.key){const k=encodeURIComponent(NW.key),F='https://finnhub.io/api/v1';
+      const cat=await ofGet(`${F}/news?category=${sub.crypto?'crypto':'general'}&token=${k}`,15000);all=nwNorm(cat,'all');
+      if(sub.crypto)coin=all.filter(x=>sub.re.test(x.title+' '+x.sum));
+      else{const d=s=>new Date(s*1000).toISOString().slice(0,10),now=Date.now()/1000;coin=nwNorm(await ofGet(`${F}/company-news?symbol=${encodeURIComponent(sub.code)}&from=${d(now-30*86400)}&to=${d(now)}&token=${k}`,15000),'coin')}}
+    else{const C='https://cryptocurrency.cv/api';
+      const [a,b]=await Promise.all([ofGet(`${C}/archive?limit=60`,15000).catch(()=>null),sub.crypto?ofGet(`${C}/archive?ticker=${encodeURIComponent(sub.code)}&limit=200`,15000).catch(()=>null):null]);
+      if(!a&&!b)throw new Error('news source not reachable');all=nwNorm(a,'all');coin=nwNorm(b,'coin');if(sub.crypto&&!coin.length)coin=all.filter(x=>x.tick.includes(sub.code)||sub.re.test(x.title))}
+    if(tok!==NWX.tok)return;
+    NWX.all=nwMerge(all);NWX.coin=nwMerge(coin.concat(NWX.coin.filter(x=>Date.now()/1000-x.t<45*86400)));NWX.err='';
+    // pop-up for stories that are new since the last check (not on the first load)
+    const fresh=NWX.coin.filter(x=>!NWX.seen.has(x.url));fresh.forEach(x=>NWX.seen.add(x.url));
+    if(NW.pop&&NWX.primed){const f=fresh.filter(x=>Date.now()/1000-x.t<3600);if(f.length)toast(`News · ${sub.code}: ${f[0].title}${f.length>1?` (+${f.length-1} more)`:''}`)}NWX.primed=true}
+  catch(e){if(tok===NWX.tok)NWX.err=NW.key&&/http 40[13]/.test(e.message||'')?'Finnhub key not accepted':(e.message||'could not load news')}
+  finally{if(tok===NWX.tok){NWX.busy=false;nwRender();req()}}}
+const nwAgo=t=>{const s=Date.now()/1000-t;return s<60?'now':s<3600?Math.floor(s/60)+'m':s<86400?Math.floor(s/3600)+'h':Math.floor(s/86400)+'d'};
+function nwRender(){
+  const pane=$('#paneNw');if(!pane||pane.hidden)return;const sub=nwSubject();
+  if(!NW.on&&FF.on)NWX.view='cal';if(NWX.view==='cal'&&!FF.on)NWX.view='coin';const L=NWX.view==='coin'?NWX.coin:NWX.all;
+  const head=`<div class="nwh">${NW.on?`<button data-nv="coin" class="${NWX.view==='coin'?'on':''}">${esc(sub.code)}</button><button data-nv="all" class="${NWX.view==='all'?'on':''}">${sub.crypto?'All crypto':'Market'}</button>`:''}${FF.on?`<button data-nv="cal" class="${NWX.view==='cal'?'on':''}" title="Forex Factory economic calendar">Calendar</button>`:''}<span>${NWX.view==='cal'?(FFX.busy?'loading…':''):NWX.busy?'loading…':NWX.err?esc(NWX.err):''}</span><button data-nv="r" title="Refresh">↻</button></div>`;
+  if(NWX.view==='cal'){pane.innerHTML=head+`<div class="nwl">${ffList()}</div>`;const nx=pane.querySelector('.ffe.next');if(nx)nx.scrollIntoView({block:'center'});return}
+  const empty=NWX.busy?'':NWX.view==='coin'&&!sub.crypto&&!NW.key?'Company news for stocks needs a free Finnhub key (Settings › News).':NWX.err?'':'No headlines yet.';
+  pane.innerHTML=head+`<div class="nwl">${L.length?L.slice(0,120).map(x=>`<a class="nwi${NWX.hl&&Math.abs(x.t-NWX.hl)<S.sec?' hl':''}" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer"><div class="nwm"><span>${nwAgo(x.t)}</span><span>${esc(x.src)}</span></div><div class="nwt">${esc(x.title)}</div>${x.sum?`<div class="nws">${esc(x.sum)}</div>`:''}</a>`).join(''):`<div class="nwe">${empty}</div>`}</div>`+
+    `<div class="nwf">${NW.key?'Finnhub':'Free Crypto News'} · opens the publisher's site</div>`;
+  const hl=pane.querySelector('.nwi.hl');if(hl)hl.scrollIntoView({block:'nearest'})}
+/* chart flags at the candle each story came out, along the bottom of the price pane */
+function drawNews(i0,i1,y,plotW,mainH){
+  NWX.flags=[];if(!NW.on||!NW.flags||!NWX.coin.length||!S.data.length)return;const D=S.data,n=D.length,a0=Math.max(0,i0),a1=Math.min(n-1,i1);if(a1<a0)return;
+  const t0=D[a0].t,t1=a1<n-1?D[a1+1].t:Infinity,G=new Map();
+  for(const x of NWX.coin){if(x.t<t0||x.t>=t1)continue;const i=Math.round(idxOfT(ofBarOf(x.t)));let g=G.get(i);if(!g){g=[];G.set(i,g)}g.push(x)}
+  if(!G.size)return;const off=(FPX.shown&&FP.stats?30:0)+(WH.on&&!WH.hide&&WH.strip&&WHX.key?42:0),yy=mainH-12-off,C=COL;let hov=null;
+  ctx.save();ctx.font='700 9px Inter,system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+  const K=[];[...G.keys()].sort((p,q)=>p-q).forEach(i=>{const x=xOfIdx(i),c=K[K.length-1];if(c&&x-c.x<18){c.g=c.g.concat(G.get(i));c.x=(c.x+x)/2}else K.push({i,x,g:G.get(i)})}); // flags too close together share one
+  K.forEach(({i,x,g})=>{if(x<-8||x>plotW+8)return;const r=g.length>1?8:7;
+    ctx.fillStyle=C.bg;ctx.beginPath();ctx.arc(x,yy,r+1.5,0,7);ctx.fill();ctx.fillStyle=C.accent||'#2962ff';ctx.beginPath();ctx.arc(x,yy,r,0,7);ctx.fill();
+    ctx.fillStyle='#fff';ctx.fillText(g.length>1?String(Math.min(99,g.length)):'N',x,yy+.5);NWX.flags.push([x,yy,r,i,g]);
+    if(S.mx>=0&&Math.hypot(S.mx-x,S.my-yy)<=r+3)hov=[x,yy,g]});
+  if(hov){const [x,yy0,g]=hov,lines=g.slice(0,4).map(n=>`${nwAgo(n.t)} · ${n.title}`),W=Math.min(360,plotW-16);ctx.font='12px Inter,system-ui,sans-serif';ctx.textAlign='left';
+    const fit=s=>{if(ctx.measureText(s).width<=W-16)return s;while(s.length>4&&ctx.measureText(s+'…').width>W-16)s=s.slice(0,-1);return s+'…'};const T=lines.map(fit);if(g.length>4)T.push(`+${g.length-4} more · click to see all`);
+    const h=T.length*17+10,bx=Math.max(8,Math.min(plotW-W-8,x-W/2)),by=yy0-14-h;ctx.fillStyle=C.panel||C.bg;ctx.strokeStyle=C.grid||'#ccc';ctx.fillRect(bx,by,W,h);ctx.strokeRect(bx+.5,by+.5,W-1,h-1);
+    ctx.fillStyle=C.fg||'#131722';T.forEach((s,k)=>ctx.fillText(s,bx+8,by+13+k*17))}
+  ctx.restore();ctx.font=MONO;ctx.textAlign='left'}
+function nwClick(x,y){ // a flag: show those stories in the News tab
+  if(!NW.on||!NW.flags)return false;for(const [fx,fy,r,i,g] of NWX.flags){if(Math.hypot(x-fx,y-fy)<=r+4){
+    if(g.length===1&&PTYPE!=='touch'){window.open(g[0].url,'_blank','noopener,noreferrer');return true}
+    NWX.view='coin';NWX.hl=g[0].t;const b=$('.tabs button[data-tab="nw"]');if(b)b.click();return true}}return false}
+function ffIsOn(){try{return!!FF.on}catch(e){return false}} // the calendar settings load after this
+function nwApply(save){ // settings changed
+  if(save!==false)try{localStorage.setItem('tickline-news',JSON.stringify(NW))}catch(e){}const tb=$('.tabs button[data-tab="nw"]');if(tb)tb.hidden=!(NW.on||ffIsOn());
+  if(!NW.on){NWX.flags=[];if(tb&&tb.hidden&&tb.classList.contains('on'))$('.tabs button[data-tab="wl"]').click();else nwRender()}else NWX.at=0; // the next tick fetches
+  const st=$('#nwMsg');if(st)st.textContent=!NW.on?'Off.':NW.key?'Using Finnhub: crypto and general market news, plus company news for US stocks.':'Using Free Crypto News (no key needed): crypto headlines. Add a free Finnhub key for stock news too.';if(save!==false)req()}
+(()=>{const on=$('#nwOn'),fl=$('#nwFlags'),pp=$('#nwPop'),k=$('#nwKey');if(!on)return;
+  on.checked=NW.on;fl.checked=NW.flags;pp.checked=NW.pop;k.value=NW.key;
+  on.onchange=()=>{NW.on=on.checked;nwApply()};fl.onchange=()=>{NW.flags=fl.checked;nwApply()};pp.onchange=()=>{NW.pop=pp.checked;nwApply()};
+  k.onchange=()=>{NW.key=k.value.trim();NWX.key='';nwApply()};
+  $('#paneNw').addEventListener('click',e=>{const b=e.target.closest('[data-nv]');if(!b)return;e.preventDefault();const v=b.dataset.nv;if(v==='r'){if(NWX.view==='cal')ffFetch(true);else nwFetch(true)}else{NWX.view=v;NWX.hl=0;nwRender();if(v==='cal')ffFetch(false)}});
+  nwApply(false)})();
+
+/* ================= Economic calendar (Forex Factory) =================
+   This week's events from Forex Factory's free calendar feed: a Calendar view in the News tab, event markers on
+   the chart at their time (including upcoming ones to the right of the last candle) and an alert before
+   high-impact releases. The feed has forecast and previous values but no actual results, and asks for few
+   requests, so it is read at most once an hour and kept on this device. */
+const FFDEF=()=>({on:true,chart:true,imp:'hm',cur:'all',lead:15});
+let FF=FFDEF();try{const j=JSON.parse(localStorage.getItem('tickline-ff')||'null');if(j)FF=Object.assign(FFDEF(),{on:j.on!==false,chart:j.chart!==false,imp:['h','hm','all'].includes(j.imp)?j.imp:'hm',cur:['all','major','usd'].includes(j.cur)?j.cur:'all',lead:[0,5,15,30,60].includes(+j.lead)?+j.lead:15})}catch(e){}
+const FFX={ev:[],at:0,busy:false,err:'',marks:[],fired:new Set()};
+try{const c=JSON.parse(localStorage.getItem('tickline-ff-cache')||'null');if(c&&Array.isArray(c.ev)){FFX.ev=c.ev;FFX.at=c.at||0}}catch(e){}
+const FFIMP={High:3,Medium:2,Low:1,Holiday:0,'Non-Economic':0},FFCOL={3:'#f23645',2:'#f5a524',1:'#f2d03b',0:'#9598a1'};
+const ffShown=e=>(FF.imp==='all'?e.imp>=1:FF.imp==='hm'?e.imp>=2:e.imp>=3)&&(FF.cur==='all'||(FF.cur==='usd'?e.cur==='USD':['USD','EUR','GBP','JPY','CNY'].includes(e.cur)));
+async function ffFetch(force){
+  if(!FF.on||FFX.busy)return;if(!force&&Date.now()-FFX.at<3600000&&FFX.ev.length)return;if(Date.now()-FFX.at<300000&&FFX.err)return; // the feed asks for few requests
+  FFX.busy=true;FFX.at=Date.now();
+  try{const [a,b]=await Promise.all(['thisweek','nextweek'].map(w=>ofGet(`https://nfs.faireconomy.media/ff_calendar_${w}.json`,15000).catch(e=>w==='thisweek'?Promise.reject(e):[])));
+    const ev=[];for(const x of [].concat(a||[],b||[])){const t=Date.parse(x.date);if(!x||!x.title||!Number.isFinite(t))continue;
+      ev.push({t:t/1000,title:String(x.title).slice(0,90),cur:String(x.country||'').toUpperCase().slice(0,4),imp:FFIMP[x.impact]!=null?FFIMP[x.impact]:1,fc:String(x.forecast||''),pv:String(x.previous||''),act:String(x.actual||'')})}
+    if(!ev.length)throw new Error('empty calendar');ev.sort((p,q)=>p.t-q.t);FFX.ev=ev;FFX.err='';try{localStorage.setItem('tickline-ff-cache',JSON.stringify({at:FFX.at,ev}))}catch(e){}}
+  catch(e){FFX.err='Forex Factory calendar could not be loaded'+(/http 429|http 403/.test(e.message||'')?' (too many requests, retrying later)':'')}
+  finally{FFX.busy=false;if(NWX.view==='cal')nwRender();req()}}
+function ffList(){ // the Calendar view of the News tab
+  const now=Date.now()/1000,E=FFX.ev.filter(ffShown);if(!E.length)return`<div class="nwe">${FFX.busy?'Loading…':FFX.err||'No events this week for the chosen filters.'}</div>`;
+  const next=E.find(e=>e.t>=now-60);let day='',h='';
+  for(const e of E){const d=new Date(e.t*1000),dk=d.toDateString();if(dk!==day){day=dk;h+=`<div class="ffd">${d.toLocaleDateString([], {weekday:'long',day:'numeric',month:'short'})}</div>`}
+    const past=e.t<now-60,isNext=e===next,mins=Math.round((e.t-now)/60);
+    h+=`<div class="ffe${past?' past':''}${isNext?' next':''}" data-fft="${e.t}"><span class="fft">${d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}</span><i style="background:${FFCOL[e.imp]}" title="${['None','Low','Medium','High'][e.imp]} impact"></i><b>${esc(e.cur)}</b>`+
+      `<span class="ffn">${esc(e.title)}${isNext&&mins>=0?` <em>in ${mins<60?mins+' min':Math.floor(mins/60)+'h '+(mins%60)+'m'}</em>`:''}</span><span class="ffv">${e.act?`<b>${esc(e.act)}</b> `:''}${e.fc?'F '+esc(e.fc):''}${e.pv?' · P '+esc(e.pv):''}</span></div>`}
+  return h+`<div class="nwf">Forex Factory calendar · F forecast, P previous · ${FFX.err?esc(FFX.err):'refreshed '+nwAgo(FFX.at/1000)+' ago'}</div>`}
+/* markers on the chart, one row above the news flags; upcoming events sit to the right of the last candle */
+function drawFF(i0,i1,y,plotW,mainH){
+  FFX.marks=[];if(!FF.on||!FF.chart||!FFX.ev.length||!S.data.length)return;const D=S.data,n=D.length,a0=Math.max(0,i0),t0=D[a0].t,t1=tOfIdx(Math.max(i1,idxOfX(plotW))+1);
+  const E=FFX.ev.filter(e=>ffShown(e)&&e.t>=t0&&e.t<=t1);if(!E.length)return;
+  const off=(FPX.shown&&FP.stats?30:0)+(WH.on&&!WH.hide&&WH.strip&&WHX.key?42:0)+(NW.on&&NW.flags&&NWX.flags.length?22:0),yy=mainH-12-off,C=COL;
+  const K=[];for(const e of E){const x=xOfIdx(idxOfT(e.t))-S.barW/2,c=K[K.length-1];if(c&&x-c.x<24){c.e.push(e);continue}K.push({x,e:[e]})}
+  ctx.save();ctx.font='700 8px Inter,system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';let hov=null;
+  for(const k of K){if(k.x<-12||k.x>plotW+12)continue;const imp=Math.max(...k.e.map(e=>e.imp)),cur=[...new Set(k.e.map(e=>e.cur))],lab=cur.length>1?cur.length+'×':cur[0];
+    ctx.fillStyle=C.bg;ctx.fillRect(k.x-12,yy-7,24,14);ctx.fillStyle=FFCOL[imp];ctx.beginPath();ctx.roundRect?ctx.roundRect(k.x-11,yy-6,22,12,3):ctx.rect(k.x-11,yy-6,22,12);ctx.fill();
+    ctx.fillStyle=imp===1?'#131722':'#fff';ctx.fillText(lab,k.x,yy+.5);FFX.marks.push([k.x,yy,k.e]);if(S.mx>=0&&Math.abs(S.mx-k.x)<=12&&Math.abs(S.my-yy)<=8)hov=k}
+  if(hov){const L=hov.e.slice(0,6).map(e=>`${new Date(e.t*1000).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})} ${e.cur} · ${e.title}${e.fc?' · F '+e.fc:''}${e.pv?' · P '+e.pv:''}`),W=Math.min(420,plotW-16);
+    ctx.font='12px Inter,system-ui,sans-serif';ctx.textAlign='left';const fit=s=>{while(s.length>4&&ctx.measureText(s).width>W-16)s=s.slice(0,-2);return s};
+    const h=L.length*17+10,bx=Math.max(8,Math.min(plotW-W-8,hov.x-W/2)),by=yy-12-h;ctx.fillStyle=C.bg;ctx.strokeStyle=C.grid||'#ccc';ctx.fillRect(bx,by,W,h);ctx.strokeRect(bx+.5,by+.5,W-1,h-1);
+    ctx.fillStyle=C.fg||'#131722';L.forEach((s,k)=>ctx.fillText(fit(s),bx+8,by+13+k*17))}
+  ctx.restore();ctx.font=MONO;ctx.textAlign='left'}
+function ffClick(x,y){if(!FF.on||!FF.chart)return false;for(const [mx,my,E] of FFX.marks)if(Math.abs(x-mx)<=12&&Math.abs(y-my)<=8){NWX.view='cal';const b=$('.tabs button[data-tab="nw"]');if(b){b.hidden=false;b.click()}return true}return false}
+function ffApply(save){if(save!==false)try{localStorage.setItem('tickline-ff',JSON.stringify(FF))}catch(e){}
+  const tb=$('.tabs button[data-tab="nw"]');if(tb)tb.hidden=!(NW.on||FF.on);if(save!==false){if(FF.on)ffFetch(false);if(NWX.view==='cal')nwRender();req()}}
+(()=>{const on=$('#ffOn'),ch=$('#ffChart'),im=$('#ffImp'),cu=$('#ffCur'),ld=$('#ffLead');if(!on)return;
+  on.checked=FF.on;ch.checked=FF.chart;im.value=FF.imp;cu.value=FF.cur;ld.value=String(FF.lead);
+  on.onchange=()=>{FF.on=on.checked;ffApply()};ch.onchange=()=>{FF.chart=ch.checked;ffApply()};im.onchange=()=>{FF.imp=im.value;ffApply()};cu.onchange=()=>{FF.cur=cu.value;ffApply()};ld.onchange=()=>{FF.lead=+ld.value;ffApply()};
+  ffApply(false)})();
+
 /* ================= Signal alerts =================
    Alerts when a script marker (Breakout, Trap?, ABS, LIQ L ...) or a key-level sweep appears on the chart's
    symbol, on the last closed candle (or the live one). Toast + sound + optional desktop notification. */
@@ -1712,7 +1907,7 @@ function sigSan(v){const d=SIGDEF();if(!v||typeof v!=='object')return d;d.on=v.o
 let SIG=SIGDEF();try{const j=localStorage.getItem('tickline-sig');if(j)SIG=sigSan(JSON.parse(j))}catch(e){SIG=SIGDEF()}
 const SIGX={seen:new Set(),log:[],known:new Set(['Sweep'])};
 const SIGSTRAT=/^(BUY|SELL|TP1|STOP|TRAIL|TARGET|BE|TIME|INVALID|EXIT)$/;
-const sigDefaultOn=k=>/Breakout|Breakdown|Trap|ABS|LIQ|OI flush|Sweep|Absorption|Exhaustion|CVD divergence|Whale|Enters/.test(k)||SIGSTRAT.test(k);
+const sigDefaultOn=k=>/Breakout|Breakdown|Trap|ABS|LIQ|OI flush|Sweep|Absorption|Exhaustion|CVD divergence|Whale|Enters|Economic/.test(k)||SIGSTRAT.test(k);
 const sigOn=k=>k in SIG.kinds?SIG.kinds[k]:sigDefaultOn(k);
 function sigSave(){lsSet('tickline-sig',SIG);touch('sig')}
 function sigFire(kind,msg,t){
@@ -1737,6 +1932,10 @@ function sigCheck(){
       for(const z of sdShown()){if(z.broke||p<z.lo||p>z.hi)continue;now.add(z.id);if(SDX.inside.has(z.id)||!SDX.primed)continue;const kind=z.side>0?'Enters demand':'Enters supply';
         if(!SIGX.known.has(kind)){SIGX.known.add(kind);grew=true}sigFire(kind,`${kind} zone ${fmt(z.lo)}–${fmt(z.hi)} (${sdLabel(z).split(' · ').slice(1).join(', ')})`,D[n-1].t)}
       SDX.inside=now;SDX.primed=true}catch(e){}
+  if(FF.on&&FF.lead>0&&FFX.ev.length)try{const now=Date.now()/1000;
+      for(const e of FFX.ev){if(e.imp<3||!ffShown(e)||e.t<=now||e.t-now>FF.lead*60)continue;const k=e.t+'|'+e.cur+'|'+e.title;if(FFX.fired.has(k))continue;FFX.fired.add(k);
+        if(!SIGX.known.has('Economic event')){SIGX.known.add('Economic event');grew=true}
+        sigFire('Economic event',`In ${Math.max(1,Math.round((e.t-now)/60))} min: ${e.cur} ${e.title} (high impact)${e.fc?' · forecast '+e.fc:''}${e.pv?' · previous '+e.pv:''}`,e.t)}}catch(e){}
   if(WH.on&&WH.alert&&WHX.key)try{const mn=whMin()*WH.alertX,now=Date.now()/1000,A=WHX.ev;let top=WHX.al;
       for(let k=A.length-1;k>=0&&A[k][0]>WHX.al;k--){const e=A[k];top=Math.max(top,e[0]);if(e[0]<now-180||e[2]<mn||!WH[e[4]])continue;const kind=e[3]>0?'Whale buy':'Whale sell';
         if(!SIGX.known.has(kind)){SIGX.known.add(kind);grew=true}sigFire(kind,`${kind} ${whK(e[2])} on ${WHEX[e[4]][0]} @ ${fmt(e[1])}`,e[0])}WHX.al=top}catch(e){}
@@ -1972,7 +2171,7 @@ const tOfIdx=i=>S.data[0].t+i*S.sec;
 function draw(){
   raf=0;if(S.off<30&&S.data.length)loadOlder();
   const W=wrap.clientWidth,H=wrap.clientHeight,n=S.data.length;if(!W||!H||!n)return;
-  const dpr=window.devicePixelRatio||1;
+  const dpr=Math.min(2,window.devicePixelRatio||1);
   if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
   ctx.setTransform(dpr,0,0,dpr,0,0);
   const C=COL;ctx.fillStyle=C.bg;ctx.fillRect(0,0,W,H);
@@ -2057,7 +2256,7 @@ function draw(){
   if(ON.sma)line(I.sma,'#f5a524',1.5,i0,i1,y);
   if(ON.ema)line(I.ema,'#8b5cf6',1.5,i0,i1,y);
   (S.MA||[]).forEach(o=>line(o.a,o.m.color,o.m.width,i0,i1,y));
-  drawVB(i0,i1,y,plotW,mainH);try{drawWH(i0,i1,y,plotW,mainH)}catch(e){}drawKL(i0,i1,y,plotW,mainH);drawSMC(i0,i1,y,plotW,mainH);
+  try{drawSesHL(i0,i1,y,plotW,mainH)}catch(e){}drawVB(i0,i1,y,plotW,mainH);try{drawWH(i0,i1,y,plotW,mainH)}catch(e){}try{drawNews(i0,i1,y,plotW,mainH)}catch(e){}try{drawFF(i0,i1,y,plotW,mainH)}catch(e){}drawKL(i0,i1,y,plotW,mainH);drawSMC(i0,i1,y,plotW,mainH);
   ovS.forEach(sc=>drawPine(sc,y,i0,i1,plotW,0,mainH,true));foS.forEach(sc=>drawPine(sc,y,i0,i1,plotW,0,mainH,true,'fo'));aS.forEach(sc=>drawMarkers(sc,y,i0,i1));
   // open position
   const pos=acct.pos[S.sym];
@@ -2690,7 +2889,7 @@ cv.addEventListener('pointerup',e=>{
   if(drag&&drag.moved&&drag.edit)saveDR();
   if(drag&&drag.brush&&S.brush){const pts=S.brush.pts;S.brush=null;if(pts.length>2){addDrawing(Object.assign({type:'brush',p1:pts[0],pts},cloneObj(DDEF.brush||{})));endTool()}}
   else if(drag&&drag.create&&drag.moved&&S.pend){S.pend.pts.push(toPoint(e.offsetX,e.offsetY,S.pend.pts[0]));completeDrawing()}
-  if(drag&&!drag.moved&&!drag.sel&&drag.mode==='pan'){clickAt(e.offsetX,e.offsetY);if(S.tool==='cursor'&&S.sel<0&&L&&e.offsetX<L.plotW&&e.offsetY<L.mainH)try{if(!whClick(e.offsetX,e.offsetY)&&FP.tap&&(e.pointerType!=='touch'||FPX.txt))fpClick(e.offsetX)}catch(x){}}
+  if(drag&&!drag.moved&&!drag.sel&&drag.mode==='pan'){clickAt(e.offsetX,e.offsetY);if(S.tool==='cursor'&&S.sel<0&&L&&e.offsetX<L.plotW&&e.offsetY<L.mainH)try{if(!ffClick(e.offsetX,e.offsetY)&&!nwClick(e.offsetX,e.offsetY)&&!whClick(e.offsetX,e.offsetY)&&FP.tap&&(e.pointerType!=='touch'||FPX.txt))fpClick(e.offsetX)}catch(x){}}
   if(drag&&drag.moved&&!drag.edit&&drag.mode==='pan'&&drag.smp.length>1){
     const f=drag.smp[0],l=drag.smp[drag.smp.length-1],dt=l.t-f.t;
     if(dt>0&&performance.now()-l.t<80){const vx=(l.x-f.x)/dt;if(Math.abs(vx)>.25)startInertia(-vx/S.barW)}
@@ -3306,11 +3505,27 @@ function renderSES(){
     if(![...op.options].some(o=>+o.value===z.a))op.appendChild(mk('option',{value:z.a,textContent:Math.round(z.a*100)+'%'}));op.value=String(z.a);
     const t1=mk('input',{type:'time',value:hm(z.s),title:'Starts ('+P.tzn+')',step:60}),t2=mk('input',{type:'time',value:hm(z.e),title:'Ends ('+P.tzn+')',step:60});
     t1.onchange=()=>{const v=pm(t1.value);if(v!=null)setZ(z.key,{s:v})};t2.onchange=()=>{const v=pm(t2.value);if(v!=null)setZ(z.key,{e:v})};
-    row.append(c,mk('span',{className:'kln',textContent:z.n}),col,op,t1,t2);sesBox.appendChild(row);
+    row.append(c,mk('span',{className:'kln',textContent:z.n}),col,op,t1,t2);
+    if(SES.hl&&z.id!=='closed'){const h=mk('input',{type:'checkbox',checked:z.hl,title:'High and low lines for '+z.n});h.onchange=()=>setZ(z.key,{hl:h.checked?undefined:false});
+      const lc=mk('input',{type:'color',value:z.lc,title:'High / low line colour'});lc.onchange=()=>setZ(z.key,{lc:lc.value});
+      const hw=mk('label',{className:'klchk',title:'High and low lines for '+z.n});hw.append(h,' H/L');row.append(hw,lc)}
+    sesBox.appendChild(row);
   });
   const o=mk('div',{className:'marow kl2'});
   o.append(chk('Shading',SES.shade,v=>{SES.shade=v;sesSave()},'Tint the chart background during each session'),chk('Colour bar',SES.strip,v=>{SES.strip=v;sesSave()},'Thin coloured bar along the bottom of the chart'),chk('Names',SES.labels,v=>{SES.labels=v;sesSave()},'Session names at the bottom of the chart'));
   sesBox.appendChild(o);
+  const h1=mk('div',{className:'marow kl2'});
+  h1.append(chk('Session highs and lows',SES.hl,v=>{SES.hl=v;sesSave();renderSES()},'A line at each session\'s high and low'));
+  if(SES.hl){const nN=mk('input',{type:'number',min:1,max:30,step:1,value:SES.hlN,className:'smcn',title:'How many past sessions of each kind'});nN.style.width='48px';nN.onchange=()=>{const v=Math.round(+nN.value);if(v>=1&&v<=30){SES.hlN=v;sesSave()}};
+    h1.append(mk('span',{className:'kln',textContent:'last'}),nN,mk('span',{className:'kln',textContent:'sessions'}),
+      sel([['broken','until price takes it'],['right','to the right edge'],['sess','session only']],SES.hlExt,v=>{SES.hlExt=v;sesSave()},'How far each line runs'))}
+  sesBox.appendChild(h1);
+  if(SES.hl){const h2=mk('div',{className:'marow kl2'});
+    h2.append(sel([['solid','solid'],['dashed','dashed'],['dotted','dotted']],SES.hlStyle,v=>{SES.hlStyle=v;sesSave()},'Line style'),
+      sel([[1,'1px'],[1.5,'1.5px'],[2,'2px'],[3,'3px']],SES.hlW,v=>{SES.hlW=+v;sesSave()},'Line width'),
+      chk('Labels',SES.hlLab,v=>{SES.hlLab=v;sesSave()},'Session name at each line'),chk('Price',SES.hlPrice,v=>{SES.hlPrice=v;sesSave()},'Price in the label'),
+      chk('Midpoint',SES.hlMid,v=>{SES.hlMid=v;sesSave()},'Dotted line halfway between the high and low'));
+    sesBox.appendChild(h2)}
   const B=SES.brk,b1=mk('div',{className:'marow kl2'});
   const bc=mk('input',{type:'color',value:B.color||'#787b86',title:'Day break colour'});bc.onchange=()=>{B.color=bc.value;sesSave()};
   b1.append(chk('Day breaks',B.on,v=>{B.on=v;sesSave()},'Vertical line where a new day starts'),bc,
@@ -3411,6 +3626,7 @@ function renderFP(){
   fpBox.appendChild(mk('div',{className:'mah',textContent:'Footprint'}));
   const top=mk('label',{className:'klmain'}),on=mk('input',{type:'checkbox',checked:FP.on});on.onchange=()=>{FP.on=on.checked;FP.hide=false;fpSave();renderFP()};
   top.append(on,' Buy and sell volume at every price inside each candle');fpBox.appendChild(top);if(!FP.on)return;
+  row(chk('Hide when zoomed out','zoomHide','Plain candles when the candles are narrower than this; zoom in to see the footprint'),lab('below'),num('minBar',2,120,1,'52px','Candle width in pixels'),lab(`px wide (now ${Math.round(S.barW)} px)`));
   row(lab('Show'),sel('mode',[['bidask','Bid × Ask'],['delta','Delta'],['volume','Volume'],['trades','Trades'],['avg','Avg trade size']],'What each cell shows'),lab('Units'),sel('usd',[['false','Coin'],['true','USD']]));
   row(lab('Row size'),num('row',0,1e9,'any','80px','Price height of one row; 0 = automatic (about 18 rows per candle)'),lab(FP.row?'':'auto: '+(FPX.rs?fmt(FPX.rs):'–')));
   row(lab('Imbalance'),num('ratio',110,2000,10,'64px','Diagonal: buys at a row against sells one row below (and the reverse)'),lab('%'),lab('stacked from'),num('stack',2,10,1,'48px','Consecutive imbalance rows that make a zone'),lab('rows'));
@@ -3441,7 +3657,17 @@ function renderWH(){
   const top=mk('label',{className:'klmain'}),on=mk('input',{type:'checkbox',checked:WH.on});on.onchange=()=>{WH.on=on.checked;WH.hide=false;whSave2();renderWH()};
   top.append(on,' Huge buy and sell orders from all exchanges');whBox.appendChild(top);if(!WH.on)return;
   row(...WHK.map(k=>chk(WHEX[k][0],k)));
+  {const {coin}=whCoin(),own=WH.sizes[coin]||WH.sizes[whCoin().raw];if(own)row(lab(`${coin}: your size ${whK(own)} (below)`))}
   row(chk('Automatic size','auto','BTC $500K, ETH $250K, SOL / XRP / BNB / DOGE $100K, others $50K',true),...(WH.auto?[lab('now '+whK(whMin()))]:[lab('From $'),num('min',1000,1e9,10000,'110px','Smallest order shown')]));
+  whBox.appendChild(mk('div',{className:'mah',textContent:'Size per instrument',style:'margin-top:6px;font-size:12px'}));
+  Object.keys(WH.sizes).sort().forEach(c=>{const v=mk('input',{type:'number',value:WH.sizes[c],min:1000,step:10000,className:'smcn',title:'Smallest order shown for '+c});v.style.width='110px';
+    v.onchange=()=>{const x=+v.value;if(x>=1000){WH.sizes[c]=x;whSave2()}};const x=mk('button',{className:'btn',textContent:'×',title:'Remove '+c});x.onclick=()=>{delete WH.sizes[c];whSave2();renderWH()};
+    row(mk('b',{textContent:c,style:'min-width:64px'}),lab('from $'),v,x)});
+  {const ci=mk('input',{type:'text',value:whCoin().coin,placeholder:'BTC',className:'smcn',title:'Coin, e.g. BTC, SOL, PEPE'});ci.style.width='72px';ci.maxLength=15;
+    const si=mk('input',{type:'number',value:whMin(),min:1000,step:10000,className:'smcn',title:'Smallest order shown for this coin, in US dollars'});si.style.width='110px';
+    const ad=mk('button',{className:'btn',textContent:'Add instrument'});ad.onclick=()=>{const c=ci.value.trim().toUpperCase().replace(/USDT?$/,''),x=+si.value;
+      if(!/^[A-Z0-9]{1,15}$/.test(c)){toast('Type a coin like BTC or SOL');return}if(!(x>=1000)){toast('Size must be at least $1,000');return}WH.sizes[c]=x;whSave2();renderWH()};
+    row(ci,lab('from $'),si,ad)}
   row(chk('Bubbles','bub','At the price and moment of each order, sized by dollar amount'),chk('Labels on the big ones','lab','3× the size or more'),chk('Buy / sell strip under candles','strip'));
   row(chk('Alerts from','alert'),num('alertX',1,50,1,'56px','Alert when an order is this many times the size'),lab('× the size ('+whK(whMin()*WH.alertX)+')'));
   row(chk('Hide on chart','hide','The eye on the indicator chip does the same'),chk('Feed of recent orders','feed','Also opens from the list button on the indicator chip'));
@@ -3498,7 +3724,16 @@ function setStatus(){$('#srcStatus').textContent=S.real?(BY[S.sym].fut||S.src===
    only the newest page is fetched and merged in. */
 const DC=new Map();
 const dcKey=(sym,sec,fut)=>(fut?'F|':'S|')+sym+'|'+sec;
-function dcPut(k,data,full){const o=DC.get(k);DC.delete(k);DC.set(k,{data,full:!!(full||(o&&o.full&&o.data===data))});while(DC.size>14)DC.delete(DC.keys().next().value)}
+function dcPut(k,data,full){const o=DC.get(k);DC.delete(k);DC.set(k,{data,full:!!(full||(o&&o.full&&o.data===data))});while(DC.size>14)DC.delete(DC.keys().next().value);idbSaveSoon(k)}
+const IDB={p:null,t:{}};
+function idbOpen(){if(!IDB.p)IDB.p=new Promise(res=>{try{const r=indexedDB.open('tickline-bars',1);r.onupgradeneeded=()=>r.result.createObjectStore('bars');r.onsuccess=()=>res(r.result);r.onerror=()=>res(null);r.onblocked=()=>res(null)}catch(e){res(null)}});return IDB.p}
+async function idbGet(k){const db=await idbOpen();if(!db)return null;return new Promise(res=>{try{const q=db.transaction('bars').objectStore('bars').get(k);q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null)}catch(e){res(null)}})}
+function idbSaveSoon(k){clearTimeout(IDB.t[k]);IDB.t[k]=setTimeout(()=>idbSave(k),1500)}
+function idbSave(k){const e=DC.get(k);if(!e||!e.data.length)return;const d=e.data.slice(-6000),o={at:Date.now(),t:[],o:[],h:[],l:[],c:[],v:[]};
+  for(const b of d){o.t.push(b.t);o.o.push(b.o);o.h.push(b.h);o.l.push(b.l);o.c.push(b.c);o.v.push(b.v)}
+  idbOpen().then(db=>{if(!db)return;try{const st=db.transaction('bars','readwrite').objectStore('bars');st.put(o,k);
+    let ks=[];try{ks=JSON.parse(localStorage.getItem('tickline-idb-keys')||'[]')}catch(x){}ks=ks.filter(x=>x!==k);ks.push(k);while(ks.length>30)st.delete(ks.shift());localStorage.setItem('tickline-idb-keys',JSON.stringify(ks))}catch(x){}})}
+function idbBars(o){if(!o||!Array.isArray(o.t)||o.t.length<50)return null;const out=new Array(o.t.length);for(let i=0;i<o.t.length;i++)out[i]={t:o.t[i],o:o.o[i],h:o.h[i],l:o.l[i],c:o.c[i],v:o.v[i]};return out}
 const wantsReal=sym=>!!BY[sym]&&(!!BY[sym].fut||(S.src!=='sim'&&isCrypto(sym)));
 function load(keep){
   const A=keep||null;++loadTok;S.va=A;if(OFX.key)ofStop();if(VBX.key)vbStop();fpReset();if(FPS.key&&FPS.key.split('|')[1]!==binSym(S.sym))fpSrcStop();if(WHX.key&&WHX.base!==ofBase(S.sym))whStop();if(SDX.key&&SDX.key.split('|')[1]!==binSym(S.sym))sdStop();MTFX.key='';MTFX.rows={};MTFX.plan=null;MTFX.tok++;setTimeout(()=>{try{mtfSync()}catch(e){}},1500);
@@ -3507,7 +3742,11 @@ function load(keep){
   if(hit&&hit.data.length){S.data=hit.data;S.real=true;S.loading=null}else{S.data=gen(S.sym,S.sec);S.loading=real?S.sym:null}
   if(real){PS.list.forEach(sc=>{if(sc.on)sc.res=null});calc(true);if(hit)queueScripts(0)}else{S.loading=null;calc()}
   viewRestore(A);quote();req();setStatus();
-  if(real)loadReal(hit);
+  if(real){
+    if(hit&&hit.data.length)loadReal(hit);
+    else{const tok=loadTok,k=dcKey(S.sym,S.sec,fut);idbGet(k).then(o=>{if(tok!==loadTok)return;const data=idbBars(o);let h=null;
+      if(data){DC.set(k,{data,full:false});S.data=data;S.real=true;S.loading=null;PS.list.forEach(sc=>{if(sc.on)sc.res=null});calc(true);viewRestore(A);quote();req();setStatus();queueScripts(0);h=DC.get(k)}
+      loadReal(h)})}}
 }
 /* Repairs bad candles from a feed: drops broken rows, fixes high/low, and clips absurd wicks and volume spikes. */
 function fixBars(a){
@@ -3539,24 +3778,22 @@ async function loadReal(hit){
     }else D=first;
     const keepFull=!!(hit&&hit.full&&D===hit.data);
     S.data=D;S.loading=null;dcPut(ck,D,keepFull);
-    live[sym]=S.data[S.data.length-1].c;S.real=true;calc(true);viewRestore(S.va);quote();setStatus();req();openWS(fut,sym);queueScripts(0);try{vbSync()}catch(e){}try{fpSync()}catch(e){}try{whSync()}catch(e){}try{sdSync()}catch(e){}try{MTFX.key='';mtfSync()}catch(e){}
-    loadKLH(base,sym,tok);
+    live[sym]=S.data[S.data.length-1].c;S.real=true;calc(true);viewRestore(S.va);quote();setStatus();req();openWS(fut,sym);queueScripts(0);
+    setTimeout(()=>{if(tok!==loadTok)return;try{vbSync()}catch(e){}try{fpSync()}catch(e){}try{whSync()}catch(e){}try{sdSync()}catch(e){}try{MTFX.key='';mtfSync()}catch(e){}loadKLH(base,sym,tok)},300);
     if(keepFull||S.data.length>=want){dcPut(ck,S.data,true);S.va=null;return}
     // older history in the background, so weekly VWAP and previous-day levels are complete on 1m to 5m
-    S.hb=tok;
-    while(S.data.length<want){
-      const have=S.data.length,t0=S.data[0].t,pages=[];
+    S.hb=tok;let older=[];
+    while(S.data.length+older.length<want){
+      const have=S.data.length+older.length,t0=(older.length?older[0]:S.data[0]).t,pages=[];
       for(let k=0;k<4&&have+k*1000<want;k++)pages.push({lim:Math.min(1000,want-have-k*1000),end:(t0-k*1000*sec)*1000-1});
       if(!pages.length)break;
       let res;try{res=await Promise.all(pages.map(g=>page(g.lim,g.end)))}catch(e){break}
       if(tok!==loadTok)return;
       let add=[],stop=false;for(const r of res){if(!r.length){stop=true;break}add=r.concat(add);if(r.length<1000)stop=true}
-      if(!add.length)break;
-      S.data=add.concat(S.data);dcPut(ck,S.data,false);if(S.va&&!S.va.atEnd)viewRestore(S.va);else S.off+=add.length;
-      PS.list.forEach(sc=>shiftRes(sc.res,add.length));
-      calc(true);req();await new Promise(r=>setTimeout(r,0));if(stop)break;
+      if(!add.length)break;older=add.concat(older);if(stop)break;
     }
-    S.va=null;S.hb=0;dcPut(ck,S.data,true);
+    if(older.length){const add=older.filter(b=>b.t<S.data[0].t);S.data=add.concat(S.data);if(S.va&&!S.va.atEnd)viewRestore(S.va);else S.off+=add.length;PS.list.forEach(sc=>shiftRes(sc.res,add.length))}
+    S.va=null;S.hb=0;dcPut(ck,S.data,true);tfPrefetch(fut,sym,tok);
     calc(true);queueScripts(50);req();
   }catch(e){
     S.hb=0;if(tok!==loadTok)return;S.loading=null;req();
@@ -3565,6 +3802,13 @@ async function loadReal(hit){
     setStatus();
   }
 }
+function tfPrefetch(fut,sym,tok){ // when idle, the newest page of the other timeframes, so switching timeframe is instant
+  const base=fut?'https://fapi.binance.com/fapi/v1':'https://api.binance.com/api/v3',todo=[60,300,900,3600,14400,86400].filter(sec=>sec!==S.sec&&!DC.has(dcKey(sym,sec,fut)));
+  const next=()=>{if(tok!==loadTok||!todo.length)return;const sec=todo.shift(),k=dcKey(sym,sec,fut);
+    idbGet(k).then(o=>{if(tok!==loadTok||DC.has(k))return next();const d=idbBars(o);if(d){DC.set(k,{data:d,full:false});return setTimeout(next,50)}
+      fetch(`${base}/klines?symbol=${binSym(sym)}&interval=${BIV[sec]}&limit=1000`).then(r=>r.ok?r.json():null).then(j=>{if(tok!==loadTok||!j||DC.has(k))return;
+        const d=fixBars(j.map(k=>({t:k[0]/1000,o:+k[1],h:+k[2],l:+k[3],c:+k[4],v:+k[5]})));if(d.length)dcPut(k,d,false)}).catch(()=>{}).finally(()=>setTimeout(next,400))})};
+  setTimeout(next,1500)}
 function openWS(fut,sym){
   closeWS();
   try{
@@ -3583,9 +3827,13 @@ function openWS(fut,sym){
    Scripts read the result with orderflow("buy"), orderflow("oi"), orderflow("liq_long") and so on.
    Only switched on while an active script calls orderflow(). */
 const OFEX={bnS:'Binance spot',bnF:'Binance perp',by:'Bybit perp',okx:'OKX perp',cb:'Coinbase spot'},OFK=Object.keys(OFEX);
-const OFX={key:'',tok:0,base:'',sec:0,h:{},oi:{bn:[],by:[]},fund:[],ls:[],liq:[],live:new Map(),ws:{},since:{},st:{},ct:0,timers:[],feed:[],saveT:0,dirty:0};
+const OFX={key:'',tok:0,base:'',v:null,sec:0,h:{},oi:{bn:[],by:[]},fund:[],ls:[],liq:[],live:new Map(),ws:{},since:{},st:{},ct:0,timers:[],feed:[],saveT:0,dirty:0};
 const ofNeed=()=>S.real&&!RP.on&&(isCrypto(S.sym)||!!BY[S.sym].fut)&&!!BIV[S.sec]&&PS.list.some(q=>q.on&&/orderflow\(/.test(q.code||''));
 const ofBase=sym=>binSym(sym).replace(/USDT$/,'');
+function ofVen(sym){ // names per exchange, and how many coins one chart unit is (1000PEPE = 1,000 PEPE)
+  const raw=ofBase(sym),m=raw.match(/^(1000000|100000|10000|1000|1M)([A-Z0-9]{2,})$/),mult=m?(m[1]==='1M'?1e6:+m[1]):1,coin=m?m[2]:raw;
+  return{raw,coin,mult,bnF:raw+'USDT',bnS:coin+'USDT',by:raw+'USDT',okx:coin+'-USDT-SWAP',okxU:coin+'-USDT',cb:coin+'-USD'}}
+const NA_RE=/http 40[04]|not listed/;
 function ofBarOf(t){ // the chart candle a timestamp falls in (matched to the chart's own candle times)
   const D=S.data,n=D.length,s=S.sec;if(!n)return s===604800?Math.floor((t-345600)/s)*s+345600:Math.floor(t/s)*s;
   const last=D[n-1].t;if(t>=last)return last+Math.floor((t-last)/s)*s;if(t<D[0].t)return D[0].t-Math.ceil((D[0].t-t)/s)*s;
@@ -3594,7 +3842,7 @@ async function ofGet(url,ms){const c=new AbortController(),tm=setTimeout(()=>c.a
 function ofSync(){
   const need=ofNeed(),key=need?ofBase(S.sym)+'|'+S.sec:'';
   if(key===OFX.key)return;ofStop();if(!need)return;
-  OFX.key=key;OFX.base=ofBase(S.sym);OFX.sec=S.sec;const tok=++OFX.tok;
+  OFX.key=key;OFX.base=ofBase(S.sym);OFX.v=ofVen(S.sym);OFX.sec=S.sec;const tok=++OFX.tok;OFX.ct=0;
   OFX.h={};OFK.forEach(k=>{OFX.h[k]=new Map();OFX.st[k]='…'});OFX.oi={bn:[],by:[]};OFX.fund=[];OFX.ls=[];OFX.live=new Map();OFX.since={};OFX.feed=[];
   OFX.liq=ofLoadLiq(OFX.base);ofRest(tok);ofOpenAll(tok);
   OFX.timers.push(setInterval(()=>ofPollOI(tok),20000),setInterval(()=>ofRefresh(tok),60000),setInterval(()=>{if(OFX.dirty&&tok===OFX.tok){OFX.dirty=0;queueScripts(0)}},4000));
@@ -3610,28 +3858,31 @@ function ofPut(m,tSec,v,tb){ // add a candle (or part of one, when the exchange'
   const bt=ofBarOf(tSec);let r=m.get(bt);if(!r){r={v:0,tb:tb==null?NaN:0};m.set(bt,r)}r.v+=v;if(tb!=null)r.tb=(r.tb||0)+tb}
 /* Candles from each exchange; lim = how many chart candles. Each fills the map it is given. */
 function ofFetchers(){
-  const b=OFX.base,sec=OFX.sec,iv=BIV[sec];
+  const b=OFX.base,V=OFX.v,u=V.mult,sec=OFX.sec,iv=BIV[sec];
   const BYI={60:'1',300:'5',900:'15',3600:'60',14400:'240',86400:'D',604800:'W'}[sec],OKI={60:'1m',300:'5m',900:'15m',3600:'1H',14400:'4H',86400:'1Dutc',604800:'1Wutc'}[sec];
   const CBG=[86400,21600,3600,900,300,60].find(g=>g<=sec&&sec%g===0);
   return{
-    bnF:async(m,lim)=>(await ofGet(`https://fapi.binance.com/fapi/v1/klines?symbol=${b}USDT&interval=${iv}&limit=${Math.min(1500,lim)}`)).forEach(k=>ofPut(m,k[0]/1000,+k[5],+k[9])),
-    bnS:async(m,lim)=>(await ofGet(`https://api.binance.com/api/v3/klines?symbol=${b}USDT&interval=${iv}&limit=${Math.min(1000,lim)}`)).forEach(k=>ofPut(m,k[0]/1000,+k[5],+k[9])),
-    by:async(m,lim)=>{const j=await ofGet(`https://api.bybit.com/v5/market/kline?category=linear&symbol=${b}USDT&interval=${BYI}&limit=${Math.min(1000,lim)}`);(j.result&&j.result.list||[]).forEach(k=>ofPut(m,+k[0]/1000,+k[5]))},
+    bnF:async(m,lim)=>(await ofGet(`https://fapi.binance.com/fapi/v1/klines?symbol=${V.bnF}&interval=${iv}&limit=${Math.min(1500,lim)}`)).forEach(k=>ofPut(m,k[0]/1000,+k[5],+k[9])),
+    bnS:async(m,lim)=>(await ofGet(`https://api.binance.com/api/v3/klines?symbol=${V.bnS}&interval=${iv}&limit=${Math.min(1000,lim)}`)).forEach(k=>ofPut(m,k[0]/1000,+k[5]/u,+k[9]/u)),
+    by:async(m,lim)=>{const j=await ofGet(`https://api.bybit.com/v5/market/kline?category=linear&symbol=${V.by}&interval=${BYI}&limit=${Math.min(1000,lim)}`);
+      if(j.retCode&&j.retCode!==0)throw new Error('not listed');(j.result&&j.result.list||[]).forEach(k=>ofPut(m,+k[0]/1000,+k[5]))},
     okx:async(m,lim)=>{
-      if(!OFX.ct){const ins=await ofGet(`https://www.okx.com/api/v5/public/instruments?instType=SWAP&instId=${b}-USDT-SWAP`);OFX.ct=+((ins.data||[])[0]||{}).ctVal||0}
-      let after='',left=lim;while(left>0){const L=Math.min(300,left),j=await ofGet(`https://www.okx.com/api/v5/market/candles?instId=${b}-USDT-SWAP&bar=${OKI}&limit=${L}${after?'&after='+after:''}`);
-        const d=j.data||[];d.forEach(k=>ofPut(m,+k[0]/1000,+k[6]));left-=d.length;if(d.length<L)break;after=d[d.length-1][0]}},
+      if(!OFX.ct){const ins=await ofGet(`https://www.okx.com/api/v5/public/instruments?instType=SWAP&instId=${V.okx}`);OFX.ct=+((ins.data||[])[0]||{}).ctVal||0;if(!OFX.ct)throw new Error('not listed')}
+      let after='',left=lim;while(left>0){const L=Math.min(300,left),j=await ofGet(`https://www.okx.com/api/v5/market/candles?instId=${V.okx}&bar=${OKI}&limit=${L}${after?'&after='+after:''}`);
+        const d=j.data||[];d.forEach(k=>ofPut(m,+k[0]/1000,+k[6]/u));left-=d.length;if(d.length<L)break;after=d[d.length-1][0]}},
     cb:async(m,lim)=>{if(!CBG)throw new Error('no granularity');let end=Math.floor(Date.now()/1000),need=Math.ceil(lim*sec/CBG);
-      while(need>0){const k=Math.min(300,need),st=end-CBG*k,j=await ofGet(`https://api.exchange.coinbase.com/products/${b}-USD/candles?granularity=${CBG}&start=${new Date(st*1000).toISOString()}&end=${new Date(end*1000).toISOString()}`);
-        if(!Array.isArray(j)||!j.length)break;j.forEach(x=>ofPut(m,+x[0],+x[5]));end=st;need-=k}}}}
+      while(need>0){const k=Math.min(300,need),st=end-CBG*k,j=await ofGet(`https://api.exchange.coinbase.com/products/${V.cb}/candles?granularity=${CBG}&start=${new Date(st*1000).toISOString()}&end=${new Date(end*1000).toISOString()}`);
+        if(!Array.isArray(j)||!j.length)break;j.forEach(x=>ofPut(m,+x[0],+x[5]/u));end=st;need-=k}}}}
+function ofNA(ex){ // this coin isn't traded there: say so and stop trying
+  OFX.st[ex]='na';const w=OFX.ws[ex];if(w){w.onclose=null;try{w.close()}catch(e){}OFX.ws[ex]=null}ofChip()}
 async function ofRest(tok){
   const b=OFX.base,sec=OFX.sec,ok=()=>tok===OFX.tok,F=ofFetchers(),LIM={bnF:1500,bnS:1000,by:1000,okx:1200,cb:1200};
   await Promise.all([
-    ...OFK.map(ex=>(async()=>{const m=new Map();let good=true;try{await F[ex](m,LIM[ex])}catch(e){good=false}
+    ...OFK.map(ex=>(async()=>{const m=new Map();let good=true;try{await F[ex](m,LIM[ex])}catch(e){good=false;if(ok()&&NA_RE.test(e.message||'')){ofNA(ex);return}}
       if(!ok())return;m.forEach((v,k)=>OFX.h[ex].set(k,v));OFX.st[ex]=good?(OFX.st[ex]==='live'?'live':'ok'):(OFX.st[ex]==='live'?'live':'fail');OFX.dirty=1;ofChip()})()),
-    (async()=>{try{const q=await ofGet(`https://www.okx.com/api/v5/public/liquidation-orders?instType=SWAP&uly=${b}-USDT&state=filled&limit=100`);
-        if(!OFX.ct){const ins=await ofGet(`https://www.okx.com/api/v5/public/instruments?instType=SWAP&instId=${b}-USDT-SWAP`);OFX.ct=+((ins.data||[])[0]||{}).ctVal||0}
-        if(ok())((q.data||[])[0]||{details:[]}).details.forEach(x=>ofLiq('okx',+x.ts,(x.posSide||(x.side==='sell'?'long':'short'))==='long'?1:-1,+x.sz*(OFX.ct||0),+x.bkPx,true))}catch(e){}})(),
+    (async()=>{try{const V=OFX.v,q=await ofGet(`https://www.okx.com/api/v5/public/liquidation-orders?instType=SWAP&uly=${V.okxU}&state=filled&limit=100`);
+        if(!OFX.ct){const ins=await ofGet(`https://www.okx.com/api/v5/public/instruments?instType=SWAP&instId=${V.okx}`);OFX.ct=+((ins.data||[])[0]||{}).ctVal||0}
+        if(ok())((q.data||[])[0]||{details:[]}).details.forEach(x=>ofLiq('okx',+x.ts,(x.posSide||(x.side==='sell'?'long':'short'))==='long'?1:-1,+x.sz*(OFX.ct||0)/V.mult,+x.bkPx*V.mult,true))}catch(e){}})(),
     (async()=>{const P={60:'5m',300:'5m',900:'15m',3600:'1h',14400:'4h',86400:'1d',604800:'1d'}[sec],BP={60:'5min',300:'5min',900:'15min',3600:'1h',14400:'4h',86400:'1d',604800:'1d'}[sec];
       try{const a=await ofGet(`https://fapi.binance.com/futures/data/openInterestHist?symbol=${b}USDT&period=${P}&limit=500`);if(ok())OFX.oi.bn=a.map(x=>[x.timestamp/1000,+x.sumOpenInterest]).sort((p,q)=>p[0]-q[0])}catch(e){}
       try{const j=await ofGet(`https://api.bybit.com/v5/market/open-interest?category=linear&symbol=${b}USDT&intervalTime=${BP}&limit=200`);if(ok())OFX.oi.by=(j.result&&j.result.list||[]).map(x=>[+x.timestamp/1000,+x.openInterest]).sort((p,q)=>p[0]-q[0])}catch(e){}
@@ -3645,7 +3896,7 @@ async function ofRest(tok){
    (or while a stream was reconnecting) ends up complete instead of a partial snapshot. */
 async function ofRefresh(tok){
   if(tok!==OFX.tok||document.hidden)return;const F=ofFetchers(),n=3;
-  await Promise.all(OFK.filter(ex=>OFX.st[ex]!=='fail').map(async ex=>{const m=new Map();try{await F[ex](m,n)}catch(e){return}
+  await Promise.all(OFK.filter(ex=>OFX.st[ex]!=='fail'&&OFX.st[ex]!=='na').map(async ex=>{const m=new Map();try{await F[ex](m,n)}catch(e){return}
     if(tok!==OFX.tok)return;const keys=[...m.keys()].sort((p,q)=>p-q);if(ex==='cb'&&keys.length)m.delete(keys[0]); // the oldest Coinbase piece may be partial
     m.forEach((v,k)=>OFX.h[ex].set(k,v));OFX.dirty=1}))}
 async function ofPollOI(tok){ // live open interest, so the forming candles get an OI change too
@@ -3671,28 +3922,30 @@ function ofLiq(ex,tMs,side,q,px,quiet){ // side 1 = longs liquidated (forced sel
 function ofLoadLiq(b){try{const a=JSON.parse(localStorage.getItem('tickline-liq-'+b)||'[]'),cut=Date.now()/1000-7*86400;return a.filter(e=>e[0]>=cut)}catch(e){return[]}}
 function ofSaveLiq(){try{const cut=Date.now()/1000-7*86400;let a=OFX.liq.filter(e=>e[0]>=cut);if(a.length>20000)a=a.slice(-20000);OFX.liq=a;localStorage.setItem('tickline-liq-'+OFX.base,JSON.stringify(a))}catch(e){}}
 function ofWS(ex,url,tok,onOpen,onMsg,ping){
-  const go=()=>{if(tok!==OFX.tok)return;let w;try{w=new WebSocket(url)}catch(e){OFX.st[ex]='fail';ofChip();return}
+  const go=()=>{if(tok!==OFX.tok||OFX.st[ex]==='na')return;let w;try{w=new WebSocket(url)}catch(e){OFX.st[ex]='fail';ofChip();return}
     OFX.ws[ex]=w;let pt=0;
-    w.onopen=()=>{try{onOpen&&onOpen(w)}catch(e){}if(ping)pt=setInterval(()=>{try{w.send(ping)}catch(e){}},20000)};
-    w.onmessage=e=>{if(tok!==OFX.tok)return;let m;try{m=JSON.parse(e.data)}catch(x){return}try{onMsg(m)}catch(x){}};
+    w.onopen=()=>{try{onOpen&&onOpen(w)}catch(e){}if(ping)pt=setInterval(()=>{try{w.send(ping)}catch(e){}},20000);
+      if(OFX.st[ex]!=='na'){OFX.st[ex]='live';ofChip()}}; // connected: quiet markets can go a while without a trade
+    w.onmessage=e=>{if(tok!==OFX.tok)return;let m;try{m=JSON.parse(e.data)}catch(x){return}
+      if(m.type==='error'&&/valid product|not.*(found|exist)/i.test((m.reason||'')+(m.message||''))){ofNA(ex);return}try{onMsg(m)}catch(x){}};
     w.onclose=()=>{clearInterval(pt);if(tok!==OFX.tok)return;OFX.since[ex]=0;if(OFX.st[ex]==='live')OFX.st[ex]='ok';ofChip();setTimeout(go,4000)}; // reconnect; coverage restarts
     w.onerror=()=>{}};
   go()}
 function ofOpenAll(tok){
-  const b=OFX.base,lb=b.toLowerCase();
-  ofWS('bnF',`wss://fstream.binance.com/market/stream?streams=${lb}usdt@aggTrade/${lb}usdt@forceOrder`,tok,null,m=>{const d=m.data||m;
+  const V=OFX.v,u=V.mult,lf=V.bnF.toLowerCase(),ls=V.bnS.toLowerCase();
+  ofWS('bnF',`wss://fstream.binance.com/market/stream?streams=${lf}@aggTrade/${lf}@forceOrder`,tok,null,m=>{const d=m.data||m;
     if(d.e==='aggTrade')ofTrade('bnF',d.T,+d.q,!d.m);
     else if(d.e==='forceOrder'){const o=d.o;ofLiq('bnF',o.T,o.S==='SELL'?1:-1,+(o.z||o.q),+(o.ap||o.p))}});
-  ofWS('bnS',`wss://stream.binance.com:9443/ws/${lb}usdt@aggTrade`,tok,null,d=>{if(d.e==='aggTrade')ofTrade('bnS',d.T,+d.q,!d.m)});
-  ofWS('by','wss://stream.bybit.com/v5/public/linear',tok,w=>w.send(JSON.stringify({op:'subscribe',args:[`publicTrade.${b}USDT`,`allLiquidation.${b}USDT`]})),m=>{
+  ofWS('bnS',`wss://stream.binance.com:9443/ws/${ls}@aggTrade`,tok,null,d=>{if(d.e==='aggTrade')ofTrade('bnS',d.T,+d.q/u,!d.m)});
+  ofWS('by','wss://stream.bybit.com/v5/public/linear',tok,w=>w.send(JSON.stringify({op:'subscribe',args:[`publicTrade.${V.by}`,`allLiquidation.${V.by}`]})),m=>{
     const tp=m.topic||'';if(tp.startsWith('publicTrade'))(m.data||[]).forEach(x=>ofTrade('by',+x.T,+x.v,x.S==='Buy'));
     else if(tp.startsWith('allLiquidation')||tp.startsWith('liquidation'))[].concat(m.data||[]).forEach(x=>ofLiq('by',+(x.T||x.updatedTime),x.S==='Buy'?1:-1,+(x.v||x.size),+(x.p||x.price)))},JSON.stringify({op:'ping'}));
-  ofWS('okx','wss://ws.okx.com:8443/ws/v5/public',tok,w=>w.send(JSON.stringify({op:'subscribe',args:[{channel:'trades',instId:`${b}-USDT-SWAP`},{channel:'liquidation-orders',instType:'SWAP'}]})),m=>{
-    const ch=m.arg&&m.arg.channel;if(!m.data||!OFX.ct)return;
-    if(ch==='trades')m.data.forEach(x=>ofTrade('okx',+x.ts,+x.sz*OFX.ct,x.side==='buy'));
-    else if(ch==='liquidation-orders')m.data.forEach(r=>{if(r.instId!==`${b}-USDT-SWAP`)return;(r.details||[]).forEach(x=>ofLiq('okx',+x.ts,(x.posSide||(x.side==='sell'?'long':'short'))==='long'?1:-1,+x.sz*OFX.ct,+x.bkPx))})},'ping');
-  ofWS('cb','wss://ws-feed.exchange.coinbase.com',tok,w=>w.send(JSON.stringify({type:'subscribe',product_ids:[`${b}-USD`],channels:['matches']})),m=>{
-    if(m.type==='match'||m.type==='last_match')ofTrade('cb',Date.parse(m.time),+m.size,m.side==='sell')}); // Coinbase reports the maker's side
+  ofWS('okx','wss://ws.okx.com:8443/ws/v5/public',tok,w=>w.send(JSON.stringify({op:'subscribe',args:[{channel:'trades',instId:V.okx},{channel:'liquidation-orders',instType:'SWAP'}]})),m=>{
+    const ch=m.arg&&m.arg.channel;if(m.event==='error'&&/doesn't exist|not exist/i.test(m.msg||'')){ofNA('okx');return}if(!m.data||!OFX.ct)return;
+    if(ch==='trades')m.data.forEach(x=>ofTrade('okx',+x.ts,+x.sz*OFX.ct/u,x.side==='buy'));
+    else if(ch==='liquidation-orders')m.data.forEach(r=>{if(r.instId!==V.okx)return;(r.details||[]).forEach(x=>ofLiq('okx',+x.ts,(x.posSide||(x.side==='sell'?'long':'short'))==='long'?1:-1,+x.sz*OFX.ct/u,+x.bkPx*u))})},'ping');
+  ofWS('cb','wss://ws-feed.exchange.coinbase.com',tok,w=>w.send(JSON.stringify({type:'subscribe',product_ids:[V.cb],channels:['matches']})),m=>{
+    if(m.type==='match'||m.type==='last_match')ofTrade('cb',Date.parse(m.time),+m.size/u,m.side==='sell')}); // Coinbase reports the maker's side
 }
 /* ---------- arrays for scripts, aligned with the chart's candles ---------- */
 function ofArrays(D){
@@ -3737,7 +3990,7 @@ function ofChip(flash){
     c.onclick=e=>{e.stopPropagation();const p=$('#ofPop');p.hidden=!p.hidden;if(!p.hidden)ofPop()};
     const p=document.createElement('div');p.id='ofPop';p.hidden=true;$('#wrap').appendChild(p);document.addEventListener('pointerdown',e=>{if(!p.hidden&&!p.contains(e.target)&&e.target!==c)p.hidden=true})}
   c.hidden=!on;if(!on){$('#ofPop').hidden=true;return}
-  const dot=k=>`<i class="ofd ${OFX.st[k]==='live'?'live':OFX.st[k]==='ok'?'ok':OFX.st[k]==='fail'?'fail':''}" title="${OFEX[k]}: ${OFX.st[k]==='live'?'live trades':OFX.st[k]==='ok'?'history only':OFX.st[k]==='fail'?'not reachable':'connecting'}"></i>`;
+  const dot=k=>`<i class="ofd ${OFX.st[k]==='live'?'live':OFX.st[k]==='ok'?'ok':OFX.st[k]==='fail'?'fail':OFX.st[k]==='na'?'na':''}" title="${OFEX[k]}: ${OFX.st[k]==='na'?'this coin is not listed there':OFX.st[k]==='live'?(OFX.since[k]?'live trades':'connected, waiting for the first trade'):OFX.st[k]==='ok'?'history only':OFX.st[k]==='fail'?'not reachable':'connecting'}"></i>`;
   const cut=Date.now()/1000-300;let l=0,s=0;for(let i=OFX.liq.length-1;i>=0&&OFX.liq[i][0]>=cut;i--){const e=OFX.liq[i];if(e[1]>0)l+=e[2]*e[3];else s+=e[2]*e[3]}
   const fn=OFX.fundNow!=null?OFX.fundNow:(OFX.fund.length?OFX.fund[OFX.fund.length-1][1]:null),lsr=OFX.ls.length?OFX.ls[OFX.ls.length-1][1]:null;
   c.innerHTML=`Order flow ${OFK.map(dot).join('')}<span class="ofl">Liq 5m <b class="dn">${usdK(l)}</b>/<b class="up">${usdK(s)}</b></span>${fn!=null?`<span class="ofl" title="Binance funding per 8 hours; above 0.05% or below -0.03% means one side is crowded">Fund <b class="${fn>=.05?'dn':fn<=-.03?'up':''}">${fn.toFixed(4)}%</b></span>`:''}${lsr!=null?`<span class="ofl" title="Binance long/short account ratio">L/S <b>${lsr.toFixed(2)}</b></span>`:''}`;
@@ -3746,7 +3999,7 @@ function ofChip(flash){
 const usdK=v=>v>=1e6?'$'+(v/1e6).toFixed(1)+'M':v>=1e3?'$'+(v/1e3).toFixed(0)+'K':'$'+Math.round(v);
 function ofPop(){
   const p=$('#ofPop'),tm=t=>new Date(t*1000).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'});
-  const src=OFK.map(k=>`<div class="ofr"><span>${OFEX[k]}</span><span class="m">${OFX.st[k]==='live'?'live trades'+(OFX.since[k]?' since '+tm(OFX.since[k]/1000):''):OFX.st[k]==='ok'?'history only':OFX.st[k]==='fail'?'not reachable':'connecting…'}</span></div>`).join('');
+  const src=OFK.map(k=>`<div class="ofr"><span>${OFEX[k]}</span><span class="m">${OFX.st[k]==='na'?'not listed for this coin':OFX.st[k]==='live'?(OFX.since[k]?'live trades since '+tm(OFX.since[k]/1000):'connected, no trades yet'):OFX.st[k]==='ok'?'history only':OFX.st[k]==='fail'?'not reachable':'connecting…'}</span></div>`).join('');
   const lq=OFX.feed.length?OFX.feed.map(e=>`<div class="ofr"><span class="${e[1]>0?'dn':'up'}">${e[1]>0?'Long':'Short'} ${usdK(e[2]*e[3])}</span><span class="m">${fmt(e[3])} · ${OFEX[e[4]].split(' ')[0]} · ${tm(e[0])}</span></div>`).join(''):'<div class="m">No liquidations since the page connected.</div>';
   p.innerHTML=`<h4>Sources · ${OFX.base}</h4>${src}<h4>Liquidations (live)</h4>${lq}<p class="m">Binance sends at most one liquidation per second per symbol, so its totals run low during cascades.</p>`}
 
@@ -4076,7 +4329,7 @@ function updWL(flash){
     if(flash&&flash[s]){r.classList.remove('fu','fd');void r.offsetWidth;r.classList.add(flash[s]>0?'fu':'fd')}})}
 $('#wlQ').oninput=renderWL;
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
-  $('#paneWl').hidden=b.dataset.tab!=='wl';$('#paneTr').hidden=b.dataset.tab!=='tr';$('#paneAl').hidden=b.dataset.tab!=='al';$('#paneOb').hidden=b.dataset.tab!=='ob';if(b.dataset.tab==='ob')renderObjs(true);
+  $('#paneWl').hidden=b.dataset.tab!=='wl';$('#paneTr').hidden=b.dataset.tab!=='tr';$('#paneAl').hidden=b.dataset.tab!=='al';$('#paneOb').hidden=b.dataset.tab!=='ob';if(b.dataset.tab==='ob')renderObjs(true);$('#paneNw').hidden=b.dataset.tab!=='nw';if(b.dataset.tab==='nw'){nwRender();nwFetch(false)}
   if(b.dataset.tab==='tr')renderAcct();
   if(b.dataset.tab==='al'){$('#alSym').textContent=S.sym;$('#alP').value=live[S.sym].toFixed(dec());renderAlerts()}});
 
@@ -4143,7 +4396,7 @@ function shiftRes(r,k){
   const st=r.strat;if(st){if(st.equity)st.equity=pad(st.equity);(st.trades||[]).forEach(t=>{t.eb+=k;t.xb+=k});(st.markers||[]).forEach(m=>{m.i+=k});(st.open||[]).forEach(l=>{if(l.bar!=null)l.bar+=k})}
 }
 function tick(){
-  tickN++;const flash={};liveWatch();try{sigCheck()}catch(e){}if(FP.on)try{fpHead();fpPanel()}catch(e){}try{whHead();ovStack()}catch(e){}
+  tickN++;const flash={};liveWatch();if(NW.on)try{nwFetch(false)}catch(e){}if(FF.on)try{ffFetch(false)}catch(e){}if(tickN%30===0&&(NW.on||FF.on))try{nwRender()}catch(e){}try{sigCheck()}catch(e){}if(FP.on)try{fpHead();fpPanel()}catch(e){}try{whHead();ovStack()}catch(e){}
   SYMS.filter(m=>!m.der).concat(SYMS.filter(m=>m.der)).forEach(m=>{const old=live[m.s];
     if(m.der)live[m.s]=m.der();else if(!(S.real&&m.s===S.sym)&&!MWS.live.has(m.s))live[m.s]=old*(1+gauss(Math.random)*m.v*.008+(Math.random()<.01?gauss(Math.random)*m.v*.03:0));
     flash[m.s]=live[m.s]>old?1:-1;if(tickN%3===0){hist[m.s].push(live[m.s]);hist[m.s].shift()}
@@ -4157,7 +4410,7 @@ function tick(){
     b.c=p;b.h=Math.max(b.h,p);b.l=Math.min(b.l,p);if(!S.real)b.v+=BY[S.sym].vb*(S.sec/3600)*Math.random()*.004;
     calcTail();scriptTick(newBar);
   }
-  updWL(flash);quote();renderAcct();v2tick();if(tickN%3===0)renderReport();
+  updWL(flash);quote();renderAcct();v2tick();if(tickN%3===0)renderReport();if(tickN%60===0&&S.real&&!RP.on)idbSave(dcKey(S.sym,S.sec,BY[S.sym].fut||S.src==='fut'));
   const d=new Date();$('#clock').textContent=`${p2(d.getHours())}:${p2(d.getMinutes())}:${p2(d.getSeconds())}`;
   req();
 }
@@ -8461,7 +8714,7 @@ function stepMini(p){
 function drawMini(p){
   const cv=p.cv;if(!cv||!cv.isConnected)return;
   const par=cv.parentElement,W=par.clientWidth,H=par.clientHeight;if(!W||!H)return;
-  const dpr=window.devicePixelRatio||1,PW=Math.round(W*dpr),PH=Math.round(H*dpr);
+  const dpr=Math.min(2,window.devicePixelRatio||1),PW=Math.round(W*dpr),PH=Math.round(H*dpr);
   if(cv.width!==PW||cv.height!==PH){cv.width=PW;cv.height=PH}
   const g=p.ctx,C=COL;
   if(p.loading){g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle=C.bg;g.fillRect(0,0,W,H);g.fillStyle=C.muted;g.font='600 12px Inter,system-ui,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(`Loading ${p.sym} · ${p.tf}…`,W/2,H/2);g.textAlign='left';return}
