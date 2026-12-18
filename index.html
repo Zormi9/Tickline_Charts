@@ -524,6 +524,12 @@ body.fs #ofChip{top:8px}
 #fpPanel tr.va td{background:rgba(245,165,36,.08)}#fpPanel tr.poc td{outline:1px solid #f5a524;outline-offset:-1px}#fpPanel .b{font-weight:700}#fpPanel .up{color:var(--up)}#fpPanel .dn{color:var(--down)}
 #fpPanel .fpm{color:var(--muted);margin:6px 0}#fpPanel .fpr{display:flex;justify-content:space-between;gap:8px;padding:4px 2px;border-bottom:1px solid var(--line);cursor:pointer}#fpPanel .fpr span{color:var(--muted)}
 #mtfPanel{position:absolute;z-index:6;top:70px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:12px Inter,system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.08);opacity:.95}
+#fgPanel{position:absolute;z-index:6;left:8px;top:70px;width:min(330px,calc(100% - 90px));max-height:calc(100% - 140px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 9px;font:12px/1.4 Inter,system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.08);opacity:.96}#fgPanel[hidden]{display:none}
+#fgPanel .fgh{display:flex;gap:6px;align-items:center;cursor:pointer;white-space:nowrap}#fgPanel .fgh b{overflow:hidden;text-overflow:ellipsis}#fgPanel .fgh .m{color:var(--muted);font-size:11px}#fgPanel .tog{margin-left:auto;padding-left:6px;color:var(--muted)}
+#fgPanel .fgd{width:9px;height:9px;border-radius:50%;flex:none}#fgPanel p{margin:5px 0}#fgPanel p.m{color:var(--muted)}#fgPanel .fgt{font-weight:600;margin-top:4px}#fgPanel ul{margin:3px 0 4px;padding-left:16px}#fgPanel li{margin:2px 0}
+#fgPanel ul.fgw{list-style:none;padding-left:0}#fgPanel ul.fgw li{display:flex;gap:6px;align-items:baseline}#fgPanel ul.fgw i{width:7px;height:7px;border-radius:50%;flex:none;transform:translateY(-1px)}
+#fgPanel .fgn{display:grid;grid-template-columns:repeat(3,1fr);gap:3px 8px;margin-top:5px;padding-top:5px;border-top:1px solid var(--line)}#fgPanel .fgn span{display:flex;flex-direction:column}#fgPanel .fgn em{font-style:normal;color:var(--muted);font-size:10.5px}#fgPanel .fgn b{font-weight:600;font-variant-numeric:tabular-nums}#fgPanel .fgn .up{color:var(--up,#089981)}#fgPanel .fgn .dn{color:var(--down,#f23645)}#fgPanel .fgn .w{color:#f5a524}
+#fgPanel .fgf{color:var(--muted);font-size:10.5px;margin-top:5px}
 #mtfPanel.tr{right:74px}#mtfPanel.tl{left:8px;top:64px}#mtfPanel[hidden]{display:none}
 #mtfPanel .mtfh{display:flex;gap:6px;align-items:center;cursor:pointer;font-weight:600;white-space:nowrap}#mtfPanel .tog{margin-left:auto;padding-left:8px}
 #mtfPanel table{border-collapse:collapse;margin-top:4px}#mtfPanel th,#mtfPanel td{padding:2px 6px;text-align:center;font-weight:500}#mtfPanel th{color:var(--muted);font-size:11px}
@@ -1459,7 +1465,7 @@ const fpNum=(v,usd,p)=>{const x=usd?v*p:v,a=Math.abs(x),s=x<0?'-':'',pre=usd?'$'
 const FPTC=new Map();const fpTint=(hex,al)=>{const k=hex+(Math.round(al*20));let v=FPTC.get(k);if(!v){v=colorWithAlpha(hex,Math.round(al*20)/20);FPTC.set(k,v)}return v};
 function drawFP(i0,i1,y,plotW,mainH){
   FPX.txt=null;FPX.shown=false;
-  if(!FP.on||FP.hide||!fpMine()||FPX.key.split('|')[1]!==binSym(S.sym))return;
+  if(!FP.on||FP.hide||S.hideInd||!fpMine()||FPX.key.split('|')[1]!==binSym(S.sym))return;
   if(FP.zoomHide&&S.barW<FP.minBar){if(i1-i0<900)fpLazy(Math.max(0,i0),Math.min(S.data.length-1,i1));return} // zoomed out: plain candles, like Coinglass Legend (history keeps loading)
   FPX.shown=true;
   const D=S.data,n=D.length,rs=FPX.rs,bw=S.barW,rowPx=Math.abs(y(0)-y(rs)),C=COL,a0=Math.max(0,i0),a1=Math.min(n-1,i1);if(a1<a0)return;
@@ -1545,7 +1551,7 @@ function fpHead(){
 /* Footprint and whale headers sit under the chart legend (and its indicator chips), never on top of them */
 function ovStack(){
   const lg=$('#legend');if(!lg)return;let top=lg.offsetTop+lg.offsetHeight+6;
-  for(const id of ['fpHead','whHead']){const e=$('#'+id);if(!e||e.hidden)continue;e.style.top=top+'px';top+=e.offsetHeight+4}
+  for(const id of ['fpHead','whHead','fgPanel']){const e=$('#'+id);if(!e||e.hidden)continue;e.style.top=top+'px';top+=e.offsetHeight+4}
   const m=$('#mtfPanel');if(m){if(!m.hidden&&m.classList.contains('tl'))m.style.top=Math.max(64,top)+'px';else m.style.top=''}}
 function fpClick(x){
   if(!FP.on||FP.hide||!FPX.key)return false;const i=Math.round(idxOfX(x));const c=fpStats(i);if(!c)return false;
@@ -1652,7 +1658,7 @@ function whOpen(tok){
 function whVisible(t0,t1){const A=WHX.ev,mn=whMin();let lo=0,hi=A.length;while(lo<hi){const m=(lo+hi)>>1;if(A[m][0]<t0)lo=m+1;else hi=m}
   const out=[];for(let k=lo;k<A.length&&A[k][0]<t1;k++){const e=A[k];if(e[2]>=mn&&WH[e[4]])out.push(e)}return out}
 function drawWH(i0,i1,y,plotW,mainH){
-  WHX.hit=[];if(!WH.on||WH.hide||!WHX.key||WHX.base!==ofBase(S.sym))return;const D=S.data,n=D.length;if(!n)return;
+  WHX.hit=[];if(!WH.on||WH.hide||S.hideInd||!WHX.key||WHX.base!==ofBase(S.sym))return;const D=S.data,n=D.length;if(!n)return;
   const a0=Math.max(0,i0),a1=Math.min(n-1,i1);if(a1<a0)return;const sec=S.sec,bw=S.barW,C=COL,mn=whMin();
   const ev=whVisible(D[a0].t,a1<n-1?D[a1+1].t:Infinity);if(!ev.length&&!WH.strip)return;
   ctx.save();ctx.beginPath();ctx.rect(0,0,plotW,mainH);ctx.clip();
@@ -1678,7 +1684,7 @@ function whHead(){
   let h=$('#whHead');if(!h){h=document.createElement('div');h.id='whHead';$('#wrap').appendChild(h);h.addEventListener('pointerdown',e=>e.stopPropagation());
     h.addEventListener('click',e=>{const b=e.target.closest('[data-wh]');if(b){const a=b.dataset.wh;if(a==='eye')WH.hide=!WH.hide;else if(a==='feed')WH.feed=!WH.feed;whSave2();renderWH();return}
       const g=e.target.closest('[data-t]');if(g){const i=Math.round(idxOfT(ofBarOf(+g.dataset.t)));S.off=Math.max(0,i-vis()/2);req()}})}
-  const show=WH.on&&!WH.hide&&WH.feed&&!!WHX.key;if(h.hidden===show)h.hidden=!show;if(!show){ovStack();return}
+  const show=WH.on&&!WH.hide&&!S.hideInd&&WH.feed&&!!WHX.key;if(h.hidden===show)h.hidden=!show;if(!show){ovStack();return}
   let html;
   if(show){const now=Date.now()/1000,L=whVisible(now-86400,Infinity).slice(-30).reverse();
     html=`<div class="whr"><b>Whale feed</b><span>≥ ${whK(whMin())} · last 24h</span><button data-wh="feed" class="fpb" title="Close the feed">×</button></div><div class="whf">${L.length?L.map(e=>`<div class="whi" data-t="${e[0]}"><span>${new Date(e[0]*1000).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'})}</span><b class="${e[3]>0?'up':'dn'}">${e[3]>0?'BUY':'SELL'} ${whK(e[2])}</b><span>${WHEX[e[4]][0]}</span><span>${fmt(e[1])}</span></div>`).join(''):'<div class="whi"><span>No orders this size in the last 24 hours yet. Tickline records them while it is open.</span></div>'}</div>`}
@@ -1758,7 +1764,7 @@ function sdShown(){ // the nearest live zones below price (demand) and above it 
 function sdLabel(z){const k=z.kind.map(x=>x==='flow'?(z.side>0?'big buying '+whK(z.usd):'big selling '+whK(z.usd)):x==='high'?'15m high':'15m low').join(' + ');
   return`${z.side>0?'Demand':'Supply'} · ${k}${z.spent?' · used up':z.broke?' · broken':z.tests?` · ${z.tests} test${z.tests>1?'s':''}`:' · fresh'}`}
 function drawSD(i0,i1,y,plotW,mainH){
-  SDX.drawn=[];if(!SDZ.on||SDZ.hide||!SDX.key||SDX.key.split('|')[1]!==binSym(S.sym)||!S.data.length)return;const C=COL;
+  SDX.drawn=[];if(!SDZ.on||SDZ.hide||S.hideInd||!SDX.key||SDX.key.split('|')[1]!==binSym(S.sym)||!S.data.length)return;const C=COL;
   ctx.save();ctx.beginPath();ctx.rect(0,0,plotW,mainH);ctx.clip();ctx.textBaseline='top';ctx.font='600 10px Inter,system-ui,sans-serif';
   for(const z of sdShown()){let x0=xOfT(z.t),x1=z.broke?xOfT(z.broke+900):plotW;if(x1<0||x0>plotW)continue;x0=Math.max(-2,x0);x1=Math.min(plotW,x1);
     const yt=y(z.hi),yb=y(z.lo);if(yb<0||yt>mainH)continue;const col=z.side>0?SDZ.cDem:SDZ.cSup,al=z.broke?.06:z.tests?.13:.2;
@@ -1827,7 +1833,7 @@ function drawNews(i0,i1,y,plotW,mainH){
   NWX.flags=[];if(!NW.on||!NW.flags||!NWX.coin.length||!S.data.length)return;const D=S.data,n=D.length,a0=Math.max(0,i0),a1=Math.min(n-1,i1);if(a1<a0)return;
   const t0=D[a0].t,t1=a1<n-1?D[a1+1].t:Infinity,G=new Map();
   for(const x of NWX.coin){if(x.t<t0||x.t>=t1)continue;const i=Math.round(idxOfT(ofBarOf(x.t)));let g=G.get(i);if(!g){g=[];G.set(i,g)}g.push(x)}
-  if(!G.size)return;const off=(FPX.shown&&FP.stats?30:0)+(WH.on&&!WH.hide&&WH.strip&&WHX.key?42:0),yy=mainH-12-off,C=COL;let hov=null;
+  if(!G.size)return;const off=(FPX.shown&&FP.stats?30:0)+(WH.on&&!WH.hide&&!S.hideInd&&WH.strip&&WHX.key?42:0),yy=mainH-12-off,C=COL;let hov=null;
   ctx.save();ctx.font='700 9px Inter,system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
   const K=[];[...G.keys()].sort((p,q)=>p-q).forEach(i=>{const x=xOfIdx(i),c=K[K.length-1];if(c&&x-c.x<18){c.g=c.g.concat(G.get(i));c.x=(c.x+x)/2}else K.push({i,x,g:G.get(i)})}); // flags too close together share one
   K.forEach(({i,x,g})=>{if(x<-8||x>plotW+8)return;const r=g.length>1?8:7;
@@ -1890,7 +1896,7 @@ const ffX=t=>{const D=S.data,n=D.length,lt=D[n-1].t;return t>lt?xOfIdx(n-1+(t-lt
 function drawFF(i0,i1,y,plotW,mainH){
   FFX.marks=[];FFX.pin=null;if(!FF.on||!FF.chart||!FFX.ev.length||!S.data.length)return;const D=S.data,n=D.length,a0=Math.max(0,i0),t0=D[a0].t,lt=D[n-1].t,tR=lt+(idxOfX(plotW)-(n-1))*S.sec,now=Date.now()/1000;
   const all=FFX.ev.filter(ffShown),E=all.filter(e=>e.t>=t0&&e.t<=tR+S.sec);
-  const off=(FPX.shown&&FP.stats?30:0)+(WH.on&&!WH.hide&&WH.strip&&WHX.key?42:0)+(NW.on&&NW.flags&&NWX.flags.length?22:0),yy=mainH-12-off,C=COL;
+  const off=(FPX.shown&&FP.stats?30:0)+(WH.on&&!WH.hide&&!S.hideInd&&WH.strip&&WHX.key?42:0)+(NW.on&&NW.flags&&NWX.flags.length?22:0),yy=mainH-12-off,C=COL;
   ctx.save();let hov=null,hovPin=false;
   const K=[];for(const e of E){const x=ffX(e.t),c=K[K.length-1];if(c&&x-c.x<24){c.e.push(e);continue}K.push({x,e:[e]})}
   // upcoming: dashed line at the release time
@@ -2124,6 +2130,126 @@ async function fpExactBar(bt,et,tok){
   catch(e){FPOD.done.delete(FPS.key+'|'+S.sec+'|'+bt);FPOD.last=Date.now()+15000} // try again later
   finally{FPOD.busy=false;req()}}
 
+/* ================= CVD & OI guide =================
+   Reads the last N candles of exchange order flow (price change, open interest change, CVD, spot vs perp CVD,
+   funding, liquidations) and says in plain words what traders are doing and what the trading plan allows. */
+const FGDEF=()=>({on:false,hide:false,win:20,card:true,min:innerWidth<640}); // on a phone the card starts minimised
+function fgSan(v){const d=FGDEF();if(!v||typeof v!=='object')return d;d.on=!!v.on;d.hide=!!v.hide;d.card=v.card!==false;if('min' in v)d.min=!!v.min;
+  const w=+v.win;d.win=[10,20,30,50,100].includes(w)?w:20;return d}
+let FG=FGDEF();try{const j=localStorage.getItem('tickline-fg');if(j)FG=fgSan(JSON.parse(j))}catch(e){FG=FGDEF()}
+const FGX={r:null,at:0,html:''};
+const FGCOL={bull:'#089981',bear:'#f23645',warn:'#f5a524',neutral:'#787b86'};
+function fgNum(x,d){if(!Number.isFinite(x))return'–';const a=Math.abs(x),s=x<0?'−':'+';return s+(a>=1e9?(a/1e9).toFixed(2)+'B':a>=1e6?(a/1e6).toFixed(2)+'M':a>=1e3?(a/1e3).toFixed(1)+'K':a.toFixed(d==null?2:d))}
+const fgPct=(x,d)=>Number.isFinite(x)?(x>=0?'+':'−')+Math.abs(x).toFixed(d==null?2:d)+'%':'–';
+function fgCalc(){
+  const D=S.data,n=D.length;
+  if(!isCrypto(S.sym)&&!BY[S.sym].fut)return{err:'Needs a crypto symbol: it reads order flow from Binance, Bybit, OKX and Coinbase.'};
+  if(!S.real)return{err:'Needs live exchange data (the chart is showing simulated candles).'};
+  if(!BIV[S.sec])return{err:'Not available on this timeframe.'};
+  if(!OFX.key||!n)return{err:'Loading exchange data…'};
+  const W=FG.win,sl=D.slice(-(W+30)),o=ofArrays(sl);if(!o)return{err:'Loading exchange data…'};
+  const m=sl.length,e=m-1,s=Math.max(0,e-W);
+  let tr=0,c=0;for(let i=Math.max(1,m-15);i<m;i++){tr+=Math.max(sl[i].h-sl[i].l,Math.abs(sl[i].h-sl[i-1].c),Math.abs(sl[i].l-sl[i-1].c));c++}
+  const atr=c?tr/c:0,dP=sl[e].c-sl[s].c,pPct=dP/sl[s].c*100;
+  let oa=NaN,ob=NaN;for(let i=s;i<=e;i++)if(Number.isFinite(o.oi[i])){if(!Number.isFinite(oa))oa=o.oi[i];ob=o.oi[i]}
+  const oiPct=oa>0?(ob-oa)/oa*100:NaN;
+  let cvd=0,vol=0,sp=0,pp=0,est=0,estN=0,ll=0,ls=0,cum=0,cvN=0,cmax=-Infinity,cmin=Infinity,hiI=s+1,loI=s+1;const cv=[];
+  for(let i=s+1;i<=e;i++){
+    if(Number.isFinite(o.buy[i])){const d=o.buy[i]-o.sell[i];cvd+=d;vol+=o.vol[i];cum+=d;cvN++}
+    cv.push(cum);if(cum>cmax)cmax=cum;if(cum<cmin)cmin=cum;
+    if(sl[i].h>=sl[hiI].h)hiI=i;if(sl[i].l<=sl[loI].l)loI=i;
+    if(Number.isFinite(o.spot_buy[i]))sp+=o.spot_buy[i]-o.spot_sell[i];if(Number.isFinite(o.perp_buy[i]))pp+=o.perp_buy[i]-o.perp_sell[i];
+    if(Number.isFinite(o.est[i])){est+=o.est[i];estN++}
+    if(Number.isFinite(o.liq_long[i]))ll+=o.liq_long[i]*sl[i].c;if(Number.isFinite(o.liq_short[i]))ls+=o.liq_short[i]*sl[i].c}
+  if(cvN<W*.5)return{err:'Not enough order flow yet for the last '+W+' candles. Give it a minute.'};
+  const span=W*S.sec,oiTh=Math.max(.05,.1*Math.sqrt(span/3600)),cr=vol>0?cvd/vol:0;
+  const pDir=dP>.5*atr?1:dP<-.5*atr?-1:0,oDir=!Number.isFinite(oiPct)?null:oiPct>oiTh?1:oiPct<-oiTh?-1:0,cDir=cr>.03?1:cr<-.03?-1:0;
+  const fund=OFX.fundNow!=null?OFX.fundNow:(OFX.fund.length?OFX.fund[OFX.fund.length-1][1]:NaN),lsr=OFX.ls.length?OFX.ls[OFX.ls.length-1][1]:NaN;
+  const cw=cDir>0?'rising':cDir<0?'falling':'flat';
+  let title,tone,meaning,todo=[];
+  const P=(a,b)=>pDir===a&&oDir===b;
+  if(oDir===null){
+    title=pDir>0?(cDir>0?'Buyers pushing price up':'Price up, buyers not leading'):pDir<0?(cDir<0?'Sellers pushing price down':'Price down, sellers not leading'):'Quiet';
+    tone=pDir>0&&cDir>0?'bull':pDir<0&&cDir<0?'bear':'neutral';
+    meaning='Open interest is not available for this coin, so this reads price and CVD only.';
+    todo.push(pDir!==0&&cDir===pDir?'The move has real market orders behind it. Trade only in its direction, at your marked levels.':'No clear order-flow edge. Wait for price to reach a marked level and a trigger.');
+  }else if(P(1,1)){title='Long build-up';
+    meaning='Price is rising and new positions are opening. '+(cDir>0?'Market buyers are driving it (CVD rising), so there is real demand behind the move.':`But market buyers aren't leading (CVD ${cw}): sellers may be absorbing, or shorts are opening into the rise.`);
+    tone=cDir>0?'bull':'warn';
+    todo.push(cDir>0?'Favours longs. Setup B: buy the first retest of a broken level that holds, or Setup A at a long zone. Don\'t short against it.':'Don\'t chase it. Wait for CVD to confirm, and watch for a "Trap?" marker at the high.');
+  }else if(P(1,-1)){title='Short covering';tone='warn';
+    meaning='Price is rising while positions close: shorts are buying back or being liquidated (a squeeze).';
+    todo.push('Don\'t short into it; your plan forbids shorting a squeeze.','Don\'t chase longs either: once the shorts are cleared the push often fades. Wait for OI to stop falling and for price to pull back to a level.');
+  }else if(P(-1,1)){title='Short build-up';
+    meaning='Price is falling and new positions are opening. '+(cDir<0?'Market sellers are driving it (CVD falling), so there is real supply behind the move.':`But market sellers aren't leading (CVD ${cw}): buyers may be absorbing the drop.`);
+    tone=cDir<0?'bear':'warn';
+    todo.push(cDir<0?'Favours shorts. Setup B: sell the first retest that rejects a broken level, or Setup A at a short zone. Avoid longs unless a sweep and flush happen at a long zone.':'Don\'t chase shorts. Watch your long zones for absorption (ABS) and a close back above the level.');
+  }else if(P(-1,-1)){title='Long liquidation';tone='warn';
+    meaning='Price is falling while positions close: longs are selling out or being liquidated (a flush).';
+    todo.push('Don\'t open shorts late into a flush.','Watch your long zones (PDL, PWL, order blocks) for Setup A: a sweep, LIQ L or ABS, then a candle closing back above the level.');
+  }else if(pDir===0&&oDir===1){title='Leverage building';tone='neutral';
+    meaning='Positions are opening while price goes nowhere, so fuel is building for a bigger move. '+(cDir>0?'Market buyers are pressing without lifting price: sellers are absorbing them.':cDir<0?'Market sellers are pressing without pushing price down: buyers are absorbing them.':'Neither side is pressing yet.');
+    todo.push('Wait for a Breakout or Breakdown arrow with CVD and OI behind it. The side that gets trapped when it breaks adds fuel.');
+  }else if(pDir===0&&oDir===-1){title='Positions closing';tone='neutral';
+    meaning='Traders are closing positions and price is quiet. Conviction is low.';
+    todo.push('No edge from order flow. Wait for price to reach a marked level.');
+  }else if(pDir!==0&&oDir===0){title=pDir>0?'Rally, little new money':'Drop, little new money';tone='neutral';
+    meaning=`Price is ${pDir>0?'rising':'falling'} but open interest is flat, so positioning isn't changing much. CVD is ${cw}.`;
+    todo.push(cDir===pDir?'Market orders support the move, but without new positions it may not travel far. Trade it only from a level, with your usual trigger.':'Weak move. Wait for a level and a trigger.');
+  }else{title='Quiet';tone='neutral';meaning='Little change in price or positioning.';todo.push('No edge from order flow now. Wait for price at a marked level.')}
+  const warn=[];
+  // divergence and absorption over the window
+  const rngC=cmax-cmin;
+  if(hiI>=e-2&&pDir>=0&&rngC>0&&cv[cv.length-1]<cmax-.25*rngC)warn.push(['bear','Price made a new high but CVD did not: buying is weakening (bearish divergence).']);
+  if(loI>=e-2&&pDir<=0&&rngC>0&&cv[cv.length-1]>cmin+.25*rngC)warn.push(['bull','Price made a new low but CVD did not: selling is weakening (bullish divergence).']);
+  if(pDir>=0&&cr<-.06)warn.push(['bull','Heavy market selling but price held: passive buyers are absorbing it (bullish at support).']);
+  if(pDir<=0&&cr>.06)warn.push(['bear','Heavy market buying but price held: passive sellers are absorbing it (bearish at resistance).']);
+  // who led: spot or perp
+  if(pDir!==0){const sA=Math.sign(sp)===pDir&&Math.abs(sp)>.01*vol,pA=Math.sign(pp)===pDir&&Math.abs(pp)>.01*vol;
+    if(sA&&!pA)warn.push(['bull','Spot-led: real buying or selling of the coin, the more durable kind.']);
+    else if(pA&&!sA)warn.push(['warn','Perp-led: driven by leveraged futures, more prone to traps and squeezes.'])}
+  if(fund>.05)warn.push(['warn',`Funding ${fgPct(fund,3)}: longs are crowded. Your plan skips new longs above 0.05% unless a flush just cleared them.`]);
+  if(fund<-.03)warn.push(['warn',`Funding ${fgPct(fund,3)}: shorts are crowded. Your plan skips new shorts below −0.03% unless a flush just cleared them.`]);
+  if(ll+ls>0){const big=Math.max(ll,ls);if(big>=1e5)warn.push(['neutral',`Liquidations in this window: longs $${fgNum(ll).slice(1)}, shorts $${fgNum(ls).slice(1)}${ll>2*ls?' (long flush)':ls>2*ll?' (short squeeze)':''}.`])}
+  if(estN&&est/estN>.5)warn.push(['warn','More than half of this volume is estimated (before the live streams connected), so read CVD loosely.']);
+  if(OFX.st.bnF==='fail'||OFX.st.bnS==='fail')warn.push(['warn','Binance data is incomplete right now: don\'t base a decision on this.']);
+  return{title,tone,meaning,todo,warn,W,nums:{pPct,oiPct,oiCoins:ob-oa,cvd,sp,pp,fund,lsr,cr}}}
+function fgInfo(){const r=FGX.r;return r&&!r.err?`<span class="ci" style="color:${FGCOL[r.tone]}">${esc(r.title)}</span>`:''}
+function fgRender(force){
+  const show=FG.on&&!FG.hide&&!S.hideInd;let p=$('#fgPanel');
+  if(!FG.on){FGX.r=null;if(p)p.hidden=true;return}
+  if(force||Date.now()-FGX.at>1500){FGX.at=Date.now();try{FGX.r=fgCalc()}catch(e){FGX.r={err:'Could not read the order flow.'}}}
+  const r=FGX.r;
+  if(!p){p=document.createElement('div');p.id='fgPanel';$('#wrap').appendChild(p);p.addEventListener('pointerdown',e=>e.stopPropagation());
+    p.addEventListener('click',e=>{if(e.target.closest('[data-fgmin]')){FG.min=!FG.min;fgSave()}})}
+  const vis=show&&FG.card;if(p.hidden===vis)p.hidden=!vis;
+  if(vis){const tfl=(TFS.find(t=>t[1]===S.sec)||[S.tf])[0]||S.tf;
+    let h;
+    if(!r||r.err)h=`<div class="fgh" data-fgmin><i class="fgd" style="background:${FGCOL.neutral}"></i><b>CVD &amp; OI guide</b><span class="tog">${FG.min?'▸':'▾'}</span></div>${FG.min?'':`<p class="m">${esc(r?r.err:'Loading…')}</p>`}`;
+    else{const N=r.nums,cell=(k,v,cl)=>`<span><em>${k}</em><b class="${cl||''}">${v}</b></span>`,sg=x=>x>0?'up':x<0?'dn':'';
+      h=`<div class="fgh" data-fgmin title="${FG.min?'Expand':'Minimise'}"><i class="fgd" style="background:${FGCOL[r.tone]}"></i><b>${esc(r.title)}</b><span class="m">${r.W} × ${esc(tfl)}</span><span class="tog">${FG.min?'▸':'▾'}</span></div>`;
+      if(!FG.min){
+        h+=`<p>${esc(r.meaning)}</p><div class="fgt">What to do</div><ul>${r.todo.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`;
+        if(r.warn.length)h+=`<ul class="fgw">${r.warn.map(([t,s])=>`<li><i style="background:${FGCOL[t]}"></i>${esc(s)}</li>`).join('')}</ul>`;
+        h+=`<div class="fgn">${cell('Price',fgPct(N.pPct),sg(N.pPct))}${cell('OI',Number.isFinite(N.oiPct)?fgPct(N.oiPct):'n/a',sg(N.oiPct))}${cell('CVD',fgNum(N.cvd,1),sg(N.cvd))}${cell('Spot CVD',fgNum(N.sp,1),sg(N.sp))}${cell('Perp CVD',fgNum(N.pp,1),sg(N.pp))}${cell('Funding',Number.isFinite(N.fund)?fgPct(N.fund,4):'–',N.fund>.05||N.fund<-.03?'w':'')}</div>`;
+        h+=`<div class="fgf">Last ${r.W} candles. A reading of your plan's rules, not a signal.</div>`}}
+    if(h!==FGX.html){FGX.html=h;p.innerHTML=h;ovStack()}}
+  else if(FGX.html){FGX.html='';ovStack()}
+  const inf=fgInfo();if(inf!==FGX.inf){FGX.inf=inf;req()}}
+function fgSave(){lsSet('tickline-fg',FG);touch('fg');FGX.html='';try{ofSync()}catch(e){}fgRender(true);req()}
+setInterval(()=>{if(FG.on&&!document.hidden)fgRender()},2000);
+const fgBox=document.createElement('div');fgBox.className='mabox klbox sesbox smcbox';
+function renderFG(){
+  {const q=ip.querySelector('label[data-k=fg] input');if(q)q.checked=FG.on}
+  fgBox.innerHTML='';const mk=(tag,props)=>Object.assign(document.createElement(tag),props);
+  fgBox.appendChild(mk('div',{className:'mah',textContent:'CVD & OI guide'}));
+  const top=mk('label',{className:'klmain'}),on=mk('input',{type:'checkbox',checked:FG.on});on.onchange=()=>{FG.on=on.checked;FG.hide=false;fgSave();renderFG()};
+  top.append(on,' Explains what price, open interest and CVD are saying, and what your plan allows');fgBox.appendChild(top);if(!FG.on)return;
+  const row=mk('div',{className:'marow kl2'}),sel=mk('select',{className:'smcn'});[10,20,30,50,100].forEach(v=>sel.append(mk('option',{value:v,textContent:v+' candles',selected:FG.win===v})));
+  sel.onchange=()=>{FG.win=+sel.value;fgSave()};row.append(mk('span',{className:'kln',textContent:'Read the last'}),sel);fgBox.appendChild(row);
+  const row2=mk('div',{className:'marow kl2'}),cl=mk('label',{className:'klchk'}),cc=mk('input',{type:'checkbox',checked:FG.card});cc.onchange=()=>{FG.card=cc.checked;fgSave()};cl.append(cc,' Show the guide card on the chart');row2.append(cl);fgBox.appendChild(row2);
+  fgBox.appendChild(mk('div',{className:'kln',style:'opacity:.8;margin-top:4px',textContent:'Open interest comes from Binance and Bybit (every 20 seconds live; 5-minute readings in history), CVD from all five exchanges. Fewer candles react faster; more candles give the bigger picture.'}))}
+
 /* ================= Signal alerts =================
    Alerts when a script marker (Breakout, Trap?, ABS, LIQ L ...) or a key-level sweep appears on the chart's
    symbol, on the last closed candle (or the live one). Toast + sound + optional desktop notification. */
@@ -2237,7 +2363,7 @@ function mtfPlan(rows){
 function mtfRender(){
   let p=$('#mtfPanel');
   if(!p){p=document.createElement('div');p.id='mtfPanel';$('#wrap').appendChild(p);p.addEventListener('click',e=>{if(e.target.closest('[data-min]')){MTF.min=!MTF.min;mtfSave()}})}
-  p.hidden=!MTF.on||!S.data.length;if(p.hidden)return;p.className='mtf '+MTF.pos+(MTF.min?' min':'');
+  p.hidden=!MTF.on||S.hideInd||!S.data.length;if(p.hidden){ovStack();return}p.className='mtf '+MTF.pos+(MTF.min?' min':'');
   const ar=(v,tip)=>`<td class="${v>0?'up':v<0?'dn':'m'}" title="${tip||''}">${v==null?'–':v>0?'▲':v<0?'▼':'•'}</td>`,word=v=>v>0?'<b class="up">Bullish</b>':v<0?'<b class="dn">Bearish</b>':'<b class="m">Neutral</b>';
   const pl=MTFX.plan,head=`<div class="mtfh" data-min title="Click to ${MTF.min?'expand':'collapse'}">Bias ${pl?word(pl.bias)+` <span class="m">${Math.max(pl.up,pl.dn)} of 5</span>`:`<span class="m">${Object.keys(MTFX.rows).length?'needs 1D, 4H and 1H data':'loading…'}</span>`}<span class="m tog">${MTF.min?'▸':'▾'}</span></div>`;
   if(MTF.min){p.innerHTML=head;return}
@@ -3674,6 +3800,7 @@ const INDS=[['vol','Volume','#8a93a8'],['sma','SMA 20','#f5a524'],['ema','EMA 50
 const ip=$('#indPop');
 const hideRow=document.createElement('label');hideRow.className='hideall';hideRow.innerHTML='<input type="checkbox"><span><b>Hide all indicators</b><small>Volume, moving averages, key levels, sessions, SMC, scripts and strategies. Settings are kept.</small></span>';ip.appendChild(hideRow);
 function setHideInd(v){S.hideInd=!!v;try{localStorage.setItem('tickline-hideind',S.hideInd?'1':'0')}catch(e){}
+  try{mtfRender()}catch(e){}try{whHead()}catch(e){}try{fgRender(true)}catch(e){}
   hideRow.querySelector('input').checked=S.hideInd;const b=$('#hideIndBtn');b.setAttribute('aria-pressed',S.hideInd);b.textContent=S.hideInd?'Show all':'Hide all';b.classList.toggle('on',S.hideInd);ip.classList.toggle('dim',S.hideInd);
   calc();if(typeof renderSel==='function')try{renderSel()}catch(e){}req()}
 hideRow.querySelector('input').onchange=e=>setHideInd(e.target.checked);$('#hideIndBtn').onclick=()=>setHideInd(!S.hideInd);
@@ -3684,7 +3811,8 @@ INDS.forEach(([k,n,c])=>{const l=document.createElement('label');l.dataset.k=k;l
 [['fp','Footprint','#f5a524',()=>FP.on,v=>{FP.on=v;FP.hide=false;fpSave();renderFP()},()=>fpBox],
  ['wh','Whale trades','#089981',()=>WH.on,v=>{WH.on=v;WH.hide=false;whSave2();renderWH()},()=>whBox],
  ['sd','Supply & demand zones','#2962ff',()=>SDZ.on,v=>{SDZ.on=v;SDZ.hide=false;sdSave();renderSDZ()},()=>sdBox],
- ['svp','Session volume profile','#f23645',()=>SVP.on,v=>{SVP.on=v;SVP.hide=false;svpSave();renderSVP()},()=>svpBox]].forEach(([k,n,c,get,set,box])=>{
+ ['svp','Session volume profile','#f23645',()=>SVP.on,v=>{SVP.on=v;SVP.hide=false;svpSave();renderSVP()},()=>svpBox],
+ ['fg','CVD & OI guide','#089981',()=>FG.on,v=>{FG.on=v;FG.hide=false;fgSave();renderFG()},()=>fgBox]].forEach(([k,n,c,get,set,box])=>{
   const l=document.createElement('label');l.dataset.k=k;l.className='indx';l.innerHTML=`<input type="checkbox" ${get()?'checked':''}><span class="sw" style="background:${c}"></span>${n}<button type="button" class="indset" title="${n} settings">Settings</button>`;
   l.querySelector('input').onchange=e=>set(e.target.checked);
   l.querySelector('.indset').onclick=e=>{e.preventDefault();e.stopPropagation();const b=box();if(b)b.scrollIntoView({block:'start',behavior:'smooth'})};ip.appendChild(l)});
@@ -3964,8 +4092,9 @@ function renderSDZ(){
 }
 renderSDZ();
 ip.appendChild(svpBox);svpBox.addEventListener('click',e=>e.stopPropagation());renderSVP();
+ip.appendChild(fgBox);fgBox.addEventListener('click',e=>e.stopPropagation());renderFG();
 function closePops(){$('#symPop').hidden=true;ip.hidden=true;$('#pnNewPop').hidden=true;document.querySelectorAll('.pop[data-auto]').forEach(p=>p.hidden=true)}
-$('#indBtn').onclick=e=>{e.stopPropagation();const o=ip.hidden;closePops();ip.hidden=!o;if(o){renderSES();renderSMC();renderVB();renderMTF();renderFP();renderWH();renderSDZ();renderSVP()}};
+$('#indBtn').onclick=e=>{e.stopPropagation();const o=ip.hidden;closePops();ip.hidden=!o;if(o){renderSES();renderSMC();renderVB();renderMTF();renderFP();renderWH();renderSDZ();renderSVP();renderFG()}};
 $('#symBtn').onclick=e=>{e.stopPropagation();const o=$('#symPop').hidden;closePops();$('#symPop').hidden=!o;if(o){$('#symQ').value='';renderSyms('');$('#symQ').focus()}};
 document.addEventListener('click',e=>{if(!e.target.closest('.pop'))closePops()});
 $('#symQ').oninput=e=>renderSyms(e.target.value);
@@ -4094,7 +4223,7 @@ function openWS(fut,sym){
    Only switched on while an active script calls orderflow(). */
 const OFEX={bnS:'Binance spot',bnF:'Binance perp',by:'Bybit perp',okx:'OKX perp',cb:'Coinbase spot'},OFK=Object.keys(OFEX);
 const OFX={key:'',tok:0,base:'',v:null,sec:0,h:{},oi:{bn:[],by:[]},fund:[],ls:[],liq:[],live:new Map(),ws:{},since:{},st:{},ct:0,timers:[],feed:[],saveT:0,dirty:0};
-const ofNeed=()=>S.real&&!RP.on&&(isCrypto(S.sym)||!!BY[S.sym].fut)&&!!BIV[S.sec]&&PS.list.some(q=>q.on&&/orderflow\(/.test(q.code||''));
+const ofNeed=()=>S.real&&!RP.on&&(isCrypto(S.sym)||!!BY[S.sym].fut)&&!!BIV[S.sec]&&(FG.on||PS.list.some(q=>q.on&&/orderflow\(/.test(q.code||'')));
 const ofBase=sym=>binSym(sym).replace(/USDT$/,'');
 function ofVen(sym){ // names per exchange, and how many coins one chart unit is (1000PEPE = 1,000 PEPE)
   const raw=ofBase(sym),m=raw.match(/^(1000000|100000|10000|1000|1M)([A-Z0-9]{2,})$/),mult=m?(m[1]==='1M'?1e6:+m[1]):1,coin=m?m[2]:raw;
@@ -4216,7 +4345,7 @@ function ofOpenAll(tok){
 /* ---------- arrays for scripts, aligned with the chart's candles ---------- */
 function ofArrays(D){
   if(!OFX.key||OFX.key!==ofBase(S.sym)+'|'+S.sec||!D.length)return null;
-  const n=D.length,NA=()=>new Float64Array(n).fill(NaN),o={buy:NA(),sell:NA(),bn_buy:NA(),bn_sell:NA(),vol:NA(),est:NA(),oi:NA(),liq_long:NA(),liq_short:NA(),cd_min:NA(),cd_max:NA(),live:new Float64Array(n),
+  const n=D.length,NA=()=>new Float64Array(n).fill(NaN),o={buy:NA(),sell:NA(),bn_buy:NA(),bn_sell:NA(),vol:NA(),est:NA(),oi:NA(),oi_new:NA(),liq_long:NA(),liq_short:NA(),cd_min:NA(),cd_max:NA(),live:new Float64Array(n),
     spot_buy:NA(),spot_sell:NA(),perp_buy:NA(),perp_sell:NA(),funding:NA(),ls_ratio:NA()};
   const exs=OFK.filter(k=>OFX.h[k].size||OFX.since[k]),cov=(k,t)=>OFX.since[k]&&t*1000>=OFX.since[k];
   for(let i=0;i<n;i++){
@@ -4238,8 +4367,9 @@ function ofArrays(D){
   }
   // open interest (Binance + Bybit, in coins), carried forward to each candle's close
   const A=OFX.oi.bn,B=OFX.oi.by;
-  if(A.length){let p=0,q=0;for(let i=0;i<n;i++){const te=D[i].t+S.sec;while(p<A.length&&A[p][0]<=te)p++;while(q<B.length&&B[q][0]<=te)q++;
-    if(p>0&&A[p-1][0]>=D[i].t-4*S.sec-3600)o.oi[i]=A[p-1][1]+(B.length?(q>0?B[q-1][1]:NaN):0)}}
+  // oi_new = 1 where a fresh reading landed inside the candle (history has 5-minute readings, so on 1m charts most candles have none)
+  if(A.length){let p=0,q=0;for(let i=0;i<n;i++){const te=D[i].t+S.sec,p0=p;while(p<A.length&&A[p][0]<=te)p++;while(q<B.length&&B[q][0]<=te)q++;
+    if(p>0&&A[p-1][0]>=D[i].t-4*S.sec-3600){o.oi[i]=A[p-1][1]+(B.length?(q>0?B[q-1][1]:NaN):0);o.oi_new[i]=p>p0&&A[p-1][0]>D[i].t?1:0}}}
   // funding (% per 8 hours) and long/short account ratio, carried forward to each candle
   for(const [arr,dst] of [[OFX.fund,o.funding],[OFX.ls,o.ls_ratio]]){if(!arr.length)continue;let p=0;for(let i=0;i<n;i++){const te=D[i].t+S.sec;while(p<arr.length&&arr[p][0]<=te)p++;if(p>0)dst[i]=arr[p-1][1]}}
   // liquidations: zero where the record covers the candle, unknown (NaN) before it
@@ -4431,6 +4561,7 @@ function trayItems(){
   if(VB.on)L.push({id:'vb',name:'Volume bubbles',color:VB.cBuy,hidden:!!VB.hide});
   if(MTF.on)L.push({id:'mtf',name:'Bias panel',color:'#2962ff',hidden:false});
   if(FP.on)L.push({id:'fp',name:'Footprint',color:FP.cPoc,hidden:!!FP.hide,cfg:'set',info:FP.hide?'':fpInfo()});
+  if(FG.on)L.push({id:'fg',name:'CVD & OI guide',color:FGX.r&&!FGX.r.err?FGCOL[FGX.r.tone]:'#787b86',hidden:!!FG.hide,cfg:'set',info:FG.hide?'':fgInfo()});
   if(SVP.on)L.push({id:'svp',name:'Session volume profile',color:SVP.cPoc,hidden:!!SVP.hide,cfg:'set',info:SVP.hide?'':svpInfo()});
   if(SDZ.on)L.push({id:'sd',name:'Supply & demand',color:SDZ.cDem,hidden:!!SDZ.hide,cfg:'set',info:SDZ.hide?'':sdInfo()});
   if(WH.on)L.push({id:'wh',name:'Whale trades',color:WH.cBuy,hidden:!!WH.hide,cfg:'set',feed:!WH.hide,info:WH.hide?'':whInfo()});
@@ -4443,7 +4574,7 @@ function trayHTML(){
   const open=!!S.trayOpen,dots=L.slice(0,8).map(i=>`<i style="background:${esc(i.color)}"></i>`).join('');
   const head=`<button class="trayb" data-a="tray" aria-expanded="${open}" title="${open?'Collapse':'Expand'} the indicator list"><svg viewBox="0 0 24 24"><path d="${open?'M6 9l6 6 6-6':'M9 6l6 6-6 6'}"/></svg><span>Indicators</span><b>${L.length}</b>${open?'':dots}</button>`;
   if(!open)return '<div class="l3h">'+head+'</div>';
-  return '<div class="l3h">'+head+'</div><div class="l3" role="list" aria-label="Applied indicators">'+L.map(i=>`<span class="chip${i.hidden?' off':''}${i.err?' bad':''}" role="listitem" data-id="${esc(i.id)}"><i style="background:${esc(i.color)}"></i><span class="cn">${esc(i.name)}</span>${i.info||''}<button data-a="eye" title="${i.hidden?'Show':'Hide'}" aria-label="${i.hidden?'Show':'Hide'} ${esc(i.name)}">${eye(i.hidden)}</button>${i.feed?`<button data-a="feed" title="${WH.feed?'Close':'Open'} the whale feed" aria-label="Whale feed"${WH.feed?' class="on"':''}><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>`:''}${i.cfg==='set'?'<button data-a="cfg" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button>':i.cfg?'<button data-a="cfg" title="Edit script" aria-label="Edit script"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/></svg></button>':''}<button data-a="x" title="Remove from chart" aria-label="Remove ${esc(i.name)}"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span>`).join('')+'</div>';
+  return '<div class="l3h">'+head+'</div><div class="l3" role="list" aria-label="Applied indicators">'+L.map(i=>`<span class="chip${i.hidden||S.hideInd?' off':''}${i.err?' bad':''}" role="listitem" data-id="${esc(i.id)}"><i style="background:${esc(i.color)}"></i><span class="cn">${esc(i.name)}</span>${S.hideInd?'':i.info||''}<button data-a="eye" title="${i.hidden?'Show':'Hide'}" aria-label="${i.hidden?'Show':'Hide'} ${esc(i.name)}">${eye(i.hidden)}</button>${i.feed?`<button data-a="feed" title="${WH.feed?'Close':'Open'} the whale feed" aria-label="Whale feed"${WH.feed?' class="on"':''}><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>`:''}${i.cfg==='set'?'<button data-a="cfg" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button>':i.cfg?'<button data-a="cfg" title="Edit script" aria-label="Edit script"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/></svg></button>':''}<button data-a="x" title="Remove from chart" aria-label="Remove ${esc(i.name)}"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span>`).join('')+'</div>';
 }
 function indOpenBox(box){ // open the Indicators panel at this indicator's settings (after the click that would close it)
   const go=()=>{clearTimeout(tm);document.removeEventListener('click',go);if(ip.hidden)$('#indBtn').click();setTimeout(()=>box.scrollIntoView({block:'start'}),60)},tm=setTimeout(go,700);
@@ -4475,6 +4606,10 @@ $('#legend').addEventListener('pointerdown',e=>{
     if(a==='cfg'){indOpenBox(sdBox);return}
     if(a==='eye')SDZ.hide=!SDZ.hide;else if(a==='x'){SDZ.on=false;SDZ.hide=false}
     sdSave();renderSDZ();
+  }else if(id==='fg'){
+    if(a==='cfg'){indOpenBox(fgBox);return}
+    if(a==='eye')FG.hide=!FG.hide;else if(a==='x'){FG.on=false;FG.hide=false}
+    fgSave();renderFG();
   }else if(id==='svp'){
     if(a==='cfg'){indOpenBox(svpBox);return}
     if(a==='eye')SVP.hide=!SVP.hide;else if(a==='x'){SVP.on=false;SVP.hide=false}
@@ -4508,7 +4643,7 @@ const tplSan=v=>{const o={chart:[],draw:{}};if(!v||typeof v!=='object')return o;
   return o};
 let TPL=tplSan(null);try{TPL=tplSan(JSON.parse(localStorage.getItem('tickline-tpl')||'null'))}catch(e){}
 function tplSave(){lsSet('tickline-tpl',TPL);touch('tpl')}
-function tplSnap(){return{ind:Object.assign({},S.ind),ih:Object.assign({},S.indHide),mas:cloneObj(MAS),kl:cloneObj(KL),ses:cloneObj(SES),smc:cloneObj(SMC),vb:cloneObj(VB),mtf:cloneObj(MTF),fp:cloneObj(FP),wh:cloneObj(WH),sd:cloneObj(SDZ),svp:cloneObj(SVP),
+function tplSnap(){return{ind:Object.assign({},S.ind),ih:Object.assign({},S.indHide),mas:cloneObj(MAS),kl:cloneObj(KL),ses:cloneObj(SES),smc:cloneObj(SMC),vb:cloneObj(VB),mtf:cloneObj(MTF),fp:cloneObj(FP),wh:cloneObj(WH),sd:cloneObj(SDZ),svp:cloneObj(SVP),fg:cloneObj(FG),
   scripts:PS.list.filter(x=>x.on).map(x=>({name:x.name,code:x.code,over:cloneObj(x.over||{}),hide:!!x.hide}))}}
 function tplApply(t){
   const sn=t.snap;
@@ -4524,6 +4659,7 @@ function tplApply(t){
   if(sn.wh){WH=whSan(sn.wh);whSave2();renderWH()}
   if(sn.sd){SDZ=sdSan(sn.sd);sdSave();renderSDZ()}
   if(sn.svp){SVP=svpSan(sn.svp);svpSave();renderSVP()}
+  if(sn.fg){FG=fgSan(sn.fg);fgSave();renderFG()}
   PS.list.forEach(x=>{x.on=false;x.hide=false});
   (sn.scripts||[]).forEach(x=>{let q=PS.list.find(y=>y.name===x.name&&y.code===x.code);
     if(!q){q={id:Math.random().toString(36).slice(2,8),name:x.name,code:x.code,on:true,over:{},prog:null,res:null,err:null};PS.list.push(q)}
@@ -6142,7 +6278,7 @@ function run(prog,bars,opts){
     // ---- statistics table: one row of numbers per stat_row(), one column per bar, drawn in its own pane ----
     orderflow:(a,k)=>{ // exchange order flow for the chart's coin; NaN where it is not available
       const nm=String(arg(a,k,0,'name','buy')),A=opts.of&&opts.of[nm],o=new Float64Array(n).fill(NAN);
-      if(!opts.of)R.ofMissing=true;else if(!A)throw PyErr('orderflow() knows: buy, sell, bn_buy, bn_sell, spot_buy, spot_sell, perp_buy, perp_sell, vol, est, oi, funding, ls_ratio, liq_long, liq_short, cd_min, cd_max, live');
+      if(!opts.of)R.ofMissing=true;else if(!A)throw PyErr('orderflow() knows: buy, sell, bn_buy, bn_sell, spot_buy, spot_sell, perp_buy, perp_sell, vol, est, oi, oi_new, funding, ls_ratio, liq_long, liq_short, cd_min, cd_max, live');
       if(A&&A.length===n)o.set(A);return S(o)},
     stat_table:(a,k)=>{const hm=arg(a,k,2,'highlight','heat'),mode=hm===true?'heat':hm===false||hm===null?'off':String(hm).toLowerCase();
       if(!['heat','sign','off'].includes(mode))throw PyErr('stat_table(highlight=...) must be "heat", "sign" or "off"');
@@ -6535,7 +6671,8 @@ delta_pct = np.where(vol > 0, delta / vol * 100, 0.0)
 delta_chg = delta.diff()
 
 oi = orderflow("oi")
-oi_chg = oi.diff()
+# open interest is read every 20 s live and every 5 minutes in history: show a change only on candles with a new reading
+oi_chg = np.where(orderflow("oi_new") > 0, oi.diff(), np.nan)
 oi_pct = np.where(oi.shift(1) > 0, oi_chg / oi.shift(1) * 100, np.nan)
 liq_long = orderflow("liq_long")
 liq_short = orderflow("liq_short")
@@ -7868,6 +8005,11 @@ function loadPS(){
     const ofHash=x=>{let h=0x811c9dc5;for(let i=0;i<x.length;i++){h^=x.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h};
     let ch=false;if(t)PS.list.forEach(q=>{if(ofHash(q.code||'')===3905784358){q.code=t.code;q.prog=null;q.res=null;q.err=null;ch=true}});
     localStorage.setItem('tickline-of4','1');if(ch)savePSraw()}}catch(e){}
+  try{if(!localStorage.getItem('tickline-of5')){ // OI change left blank between readings instead of 0: refresh the unedited copy
+    const t=TEMPL.find(x=>x.name==='Order Flow Statistics (Buy, Sell, Delta, OI, Liquidations)');
+    const ofHash=x=>{let h=0x811c9dc5;for(let i=0;i<x.length;i++){h^=x.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h};
+    let ch=false;if(t)PS.list.forEach(q=>{if(ofHash(q.code||'')===2424668925){q.code=t.code;q.prog=null;q.res=null;q.err=null;ch=true}});
+    localStorage.setItem('tickline-of5','1');if(ch)savePSraw()}}catch(e){}
   try{if(!localStorage.getItem('tickline-seed-ps')){ // the plan strategy, added to the chart once
     const t=TEMPL.find(x=>x.name==='Tickline Plan Strategy (bias, location, trigger)');
     if(t&&!PS.list.some(q=>q.name==='Tickline Plan Strategy'))PS.list.push({id:'ps'+Date.now(),name:'Tickline Plan Strategy',code:t.code,on:true,over:{},prog:null,res:null,err:null});
@@ -8622,6 +8764,7 @@ const payload={
   wh:()=>WH,
   sd:()=>SDZ,
   svp:()=>SVP,
+  fg:()=>FG,
   sig:()=>SIG,
   al:()=>ALERTS,
   acct:()=>acct,
@@ -8647,6 +8790,7 @@ const apply={
   ses(v){SES=sesSan(v);lsSet('tickline-ses',SES);renderSES();req()},
   smc(v){SMC=smcSan(v);lsSet('tickline-smc',SMC);SMCC.key='';renderSMC();calc(true);req()},
   vb(v){VB=vbSan(v);lsSet('tickline-vb',VB);renderVB();try{vbSync()}catch(e){}req()},
+  fg(v){FG=fgSan(v);lsSet('tickline-fg',FG);renderFG();fgRender(true)},
   svp(v){SVP=svpSan(v);lsSet('tickline-svp',SVP);renderSVP();SVPX.cache.clear();req()},
   sd(v){SDZ=sdSan(v);lsSet('tickline-sd',SDZ);renderSDZ();try{sdSync()}catch(e){}req()},
   wh(v){WH=whSan(v);lsSet('tickline-wh',WH);renderWH();try{whSync()}catch(e){}req()},
